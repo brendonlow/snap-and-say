@@ -12,6 +12,7 @@
 //   --scale/--min-score/--min-margin   softmax scale and "confident" rule; if omitted they are kept from the
 //                            existing embeddings.json in --out, else taken from the table below
 //   --no-copy                do not copy the vision .onnx and preprocessor config next to the embeddings
+//   (the copy is renamed vision_<model>_<dtype>.onnx, e.g. vision_mobileclip_s0_fp16.onnx)
 //
 // Output rows: one L2-normalised Float32 row per word (vocab order), then one per colour. Prompt templates are the
 // same ones server/recogniser.mjs uses; prompts for a word are averaged then re-normalised.
@@ -29,9 +30,9 @@ env.cacheDir = MODEL_CACHE_DIR;
 env.allowLocalModels = false;
 
 // ---- Defaults (the chosen model; see README "On-device recogniser") ---------------------------------------------
-const DEFAULT_MODEL = 'Xenova/mobileclip_s1';
+const DEFAULT_MODEL = 'Xenova/mobileclip_s0';
 const DEFAULT_VISION_DTYPE = 'fp16';
-const DEFAULT_RULE = { scale: 50, minScore: 0.6, minMargin: 0.5 }; // calibrated with ../.context/ondevice-bench.mjs --junk
+const DEFAULT_RULE = { scale: 50, minScore: 0.6, minMargin: 0.5 }; // starting point; the shipped values were recalibrated for S0 with ../.context/ondevice-bench.mjs --junk (README)
 // kind: tokenizer/model family. padLen: pad to fixed length (SigLIP needs 64; the MobileCLIP graph wants 77).
 const FAMILY = {
   'Xenova/clip-vit-base-patch32': { kind: 'clip' },
@@ -121,8 +122,11 @@ const preprocess = {
   std: pre.do_normalize ? pre.image_std : [1, 1, 1],
   resample: pre.resample === 3 ? 'bicubic' : 'bilinear',
 };
-const visionFile = `vision_model${SUFFIX[visionDtype]}.onnx`;
-const visionSrc = path.join(modelDir, 'onnx', visionFile);
+const srcName = `vision_model${SUFFIX[visionDtype]}.onnx`;
+const visionSrc = path.join(modelDir, 'onnx', srcName);
+// Shipped under a name that says which model it is (vision_mobileclip_s0_fp16.onnx), so two models never share a URL and a
+// stale HTTP/Cache copy of the old one can never be mistaken for the new one.
+const visionFile = `vision_${model.split('/').pop().replace(/[^\w.-]+/g, '_')}_${visionDtype}.onnx`;
 const visionBytes = (await stat(visionSrc)).size;
 
 const hash = createHash('sha256')

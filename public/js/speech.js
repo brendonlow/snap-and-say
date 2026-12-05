@@ -153,6 +153,7 @@ export function audioContext() {
 
 // iOS can leave speech output quiet after the microphone was in use: reset synthesis and the audio context.
 export function reviveAudio() {
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch { /* ignore */ }
   try { synth?.cancel(); synth?.resume(); } catch { /* ignore */ }
   try { audioCtx?.resume?.(); } catch { /* ignore */ }
 }

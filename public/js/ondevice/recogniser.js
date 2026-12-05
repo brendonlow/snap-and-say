@@ -6,7 +6,7 @@
 // Only the VISION encoder runs here. Word/colour text embeddings were precomputed on the Mac
 // (tools/build-embeddings.mjs -> model/embeddings.{bin,json}). Everything loads by URLs relative to this file, so it
 // works from any subpath; nothing is fetched from a CDN or Hugging Face.
-import { fetchBytes } from './fetchcache.js';
+import { fetchBytes, CACHE_PREFIX, META_CACHE, modelCacheName, pruneCaches } from './fetchcache.js';
 import { prepare } from './preprocess.js';
 
 const MODEL_BASE = new URL('../../model/', import.meta.url);
@@ -23,6 +23,9 @@ const RUNTIMES = {
 
 let state = null;        // { meta, rows, worker|engine, offscreen, backend, inWorker }
 let initPromise = null;
+let lastOpts = null;     // what init() was called with, so a suspended recogniser can wake itself up
+let hideTimer = 0;
+const HIDDEN_RELEASE_MS = 30000;
 
 export const status = () => ({
   ready: !!state,
@@ -46,22 +49,42 @@ export function assetUrls({ modelBase = MODEL_BASE, backend = 'wasm' } = {}) {
 }
 
 export function init(opts = {}) {
+  lastOpts = { modelBase: opts.modelBase, backend: opts.backend };
   if (!initPromise) {
     initPromise = doInit(opts).catch((e) => { initPromise = null; throw e; });
   }
   return initPromise.then(() => { opts.onProgress?.({ loaded: 1, total: 1, stage: 'ready' }); return status(); });
 }
 
+async function buildTag() {
+  try {
+    const r = await fetch(new URL('../../version.json', import.meta.url), { cache: 'no-cache' });
+    const v = r.ok ? await r.json() : null;
+    return v && typeof v.hash === 'string' && /^\w{4,}$/.test(v.hash) ? v.hash : null;
+  } catch { return null; }
+}
+
 async function doInit({ onProgress = () => {}, modelBase = MODEL_BASE, backend = 'wasm' } = {}) {
   modelBase = new URL(modelBase, location.href);
-  const metaBytes = await fetchBytes(new URL('embeddings.json', modelBase).href);
+  // embeddings.json / .bin are small but can change at a fixed URL, so their cache is tied to the build: version.json (written by
+  // tools/build-static.mjs, revalidated, and served offline by the service worker) names it. A new deploy therefore re-reads
+  // them once; between deploys a reload makes no request for them. Where there is no version.json (dev server) they are
+  // simply fetched network-first.
+  const tag = await buildTag();
+  const metaCache = tag ? `${CACHE_PREFIX}meta-${tag}` : META_CACHE;
+  const metaBytes = await fetchBytes(new URL('embeddings.json', modelBase).href, { cacheName: metaCache, fresh: !tag });
   const meta = JSON.parse(new TextDecoder().decode(metaBytes));
-  const binBytes = await fetchBytes(new URL(meta.bin.file, modelBase).href);
-  const rows = new Float32Array(binBytes.buffer.slice(binBytes.byteOffset, binBytes.byteOffset + binBytes.byteLength));
-  if (rows.length !== meta.bin.rows * meta.dim) throw new Error('embeddings.bin does not match embeddings.json');
 
   if (!RUNTIMES[backend] || (backend === 'webgpu' && !(typeof navigator !== 'undefined' && navigator.gpu && await navigator.gpu.requestAdapter().catch(() => null)))) backend = 'wasm';
   const rt = RUNTIMES[backend];
+  // One cache per model build; everything else this app cached for the recogniser earlier (older models) is deleted.
+  const cacheName = modelCacheName(`${meta.model}|${meta.vision.file}|${meta.vision.dtype}|${meta.vision.bytes}|${rt.wasm}|${rt.bytes}`);
+  await pruneCaches([metaCache, cacheName]);
+  const binUrl = new URL(meta.bin.file, modelBase); binUrl.searchParams.set('v', meta.vocabHash || '0');
+  const binBytes = await fetchBytes(binUrl.href, { cacheName: metaCache, fresh: !tag });
+  const rows = new Float32Array(binBytes.buffer.slice(binBytes.byteOffset, binBytes.byteOffset + binBytes.byteLength));
+  if (rows.length !== meta.bin.rows * meta.dim) throw new Error('embeddings.bin does not match embeddings.json');
+
   const cfg = {
     ortUrl: new URL(rt.ort, VENDOR_BASE).href,
     mjsUrl: new URL(rt.mjs, VENDOR_BASE).href,
@@ -70,8 +93,15 @@ async function doInit({ onProgress = () => {}, modelBase = MODEL_BASE, backend =
     modelUrl: new URL(meta.vision.file, modelBase).href,
     modelBytes: meta.vision.bytes,
     backend,
+    cacheName,
     size: meta.vision.preprocess.size,
   };
+
+  // Test-only: ?memtrace=1 records WASM memory per stage; ?memtrace={"tune":{...}} also overrides session options (see engine.js).
+  try {
+    const mt = new URLSearchParams(location.search).get('memtrace');
+    if (mt) { cfg.trace = true; const o = mt.startsWith('{') ? JSON.parse(mt) : {}; if (o.tune) { cfg.tune = o.tune; if (o.tune.modelUrl) cfg.modelUrl = new URL(o.tune.modelUrl, location.href).href; } }
+  } catch { /* ignore a malformed test parameter */ }
 
   let engine = null, worker = null, ready;
   if (typeof Worker !== 'undefined') {
@@ -81,6 +111,7 @@ async function doInit({ onProgress = () => {}, modelBase = MODEL_BASE, backend =
     engine = await import('./engine.js');
     ready = await engine.load(cfg, onProgress);
   }
+  watchVisibility();
   state = {
     meta, rows, worker, engine, backend: ready.backend, inWorker: !!worker,
     offscreen: worker ? !!ready.offscreen : false, load: ready, nextId: 1, pending: new Map(),
@@ -93,6 +124,28 @@ async function doInit({ onProgress = () => {}, modelBase = MODEL_BASE, backend =
     worker.onerror = (e) => { for (const p of state.pending.values()) p.reject(new Error(e.message || 'worker error')); state.pending.clear(); };
   }
   return state;
+}
+
+// Give the memory back: WebAssembly memory never shrinks, so the only way to free the ~150 MB the runtime holds is to end the
+// worker. The next recognise() wakes it again (the model comes from the Cache API, about a second). Called automatically after
+// the page has been hidden for HIDDEN_RELEASE_MS; a phone that jetsams tabs kills the biggest background tab first.
+export function suspend() {
+  if (!state?.worker) return false; // nothing to free (or running on the main thread)
+  const { worker, pending } = state;
+  worker.terminate();
+  for (const p of pending.values()) p.reject(new Error('recogniser suspended'));
+  state = null; initPromise = null;
+  return true;
+}
+
+let watching = false;
+function watchVisibility() {
+  if (watching || typeof document === 'undefined') return;
+  watching = true;
+  document.addEventListener('visibilitychange', () => {
+    clearTimeout(hideTimer);
+    if (document.hidden) hideTimer = setTimeout(() => { if (document.hidden && !state?.pending.size) suspend(); }, HIDDEN_RELEASE_MS);
+  });
 }
 
 function startWorker(cfg, onProgress) {
@@ -149,6 +202,12 @@ function similarities(emb, from, to) {
   return out;
 }
 
+// Test-only (see ?memtrace): the worker's per-stage WASM memory log.
+export async function traceLog() {
+  if (!state) return [];
+  return state.worker ? (await call({ type: 'trace' })).log : (await import('./engine.js')).traceLog();
+}
+
 export function isConfident(sorted, c) {
   const [a, b] = sorted;
   return !!a && a.score >= c.minScore && a.score - (b ? b.score : 0) >= c.minMargin;
@@ -156,7 +215,10 @@ export function isConfident(sorted, c) {
 
 // Full similarity vectors (used by the benchmark to sweep thresholds offline).
 export async function embedImage(blob) {
-  if (!state) throw new Error('recogniser not initialised: call init() first');
+  if (!state) {
+    if (!lastOpts) throw new Error('recogniser not initialised: call init() first');
+    await init(lastOpts); // woke up after suspend()
+  }
   if (!(blob instanceof Blob)) blob = new Blob([blob], { type: 'image/jpeg' });
   const pre = state.meta.vision.preprocess;
   let r;

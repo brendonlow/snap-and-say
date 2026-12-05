@@ -2,8 +2,9 @@
 //
 // - App shell (HTML / JS / CSS / JSON / icons): NETWORK-FIRST. A fresh copy is always preferred; the cached one is used only
 //   when the network fails (or is very slow), so an update is never stuck behind a stale cache.
-// - The recogniser's 43 MB model, its wasm runtime and the embeddings are NOT touched here: ondevice/fetchcache.js already keeps
-//   them in the Cache API ("snap-and-say-ondevice-v1"). Those requests pass straight through, so nothing is stored twice.
+// - The recogniser's model, its wasm runtime and the embeddings are NOT touched here: ondevice/fetchcache.js keeps them in the
+//   Cache API ("snap-and-say-ondevice-m-<model hash>" and "snap-and-say-ondevice-meta-<build>"; caches of superseded models
+//   are deleted when the recogniser starts). Those requests pass straight through, so nothing is stored twice.
 // - Everything is relative to the worker's scope, so a sub-path deployment (/snap-and-say/) works.
 // tools/build-static.mjs fills in the two placeholders below.
 const VERSION = '__BUILD_VERSION__';

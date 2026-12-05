@@ -86,40 +86,36 @@ worker (`createImageBitmap` + `OffscreenCanvas`) with a main-thread canvas fallb
 thread if module workers are missing.
 
 Layout: `public/js/ondevice/` (module, worker, engine, preprocess, fetchcache), `public/model/` (`embeddings.bin`,
-`embeddings.json`, `vision_model_fp16.onnx`, `preprocessor_config.json`), `public/vendor/` (see its README),
+`embeddings.json`, `vision_mobileclip_s0_fp16.onnx`, `preprocessor_config.json`), `public/vendor/` (see its README),
 `public/dev/ondevice-test.html` (pick a photo, see guesses/timings; `window.ondeviceTest` is the bench hook).
 
 Rebuild the model folder (needs the text model in `.models/`, downloaded on first run):
 
-    node tools/build-embeddings.mjs      # embeddings.bin/json (L2-normalised word rows then colour rows) + copies the vision .onnx
+    node tools/build-embeddings.mjs      # embeddings.bin/json (L2-normalised word rows then colour rows) + copies the vision .onnx as vision_<model>_<dtype>.onnx
     node ../.context/ondevice-bench.mjs [--junk] [--offline] [--cand "Xenova/mobileclip_s1:fp16,..."]   # headless Chrome benchmark
 
-### Chosen model: `Xenova/mobileclip_s1`, vision fp16 (43.2 MB)
+### Chosen model: `Xenova/mobileclip_s0`, vision fp16 (22.9 MB), ORT `graphOptimizationLevel: 'basic'`
 
-Shipped run through `recogniser.js` in headless Chrome 157 (Apple silicon, static server under `/pages/snap-and-say/`,
-no special headers, single-threaded WASM): top-1 96.3%, top-3 99.1% (108 word photos), colour top-1/top-2 100% / 100%,
-median 280 ms per photo (decode + inference + scoring), p95 ~305 ms, cold start 0.8 s from a local server, peak renderer
-RSS about 635 MB. Mac SigLIP q8 was 95.4% / 100.0% (Node, original methodology) and 97.2% / 100.0% in this browser run,
-so the gap is about 1 point top-1 and 1 photo in top-3. Total added to `public/`: model 43.9 MB + vendor 14.3 MB.
+Chosen for memory (see "Memory" below). Through `recogniser.js` in headless Chrome 159 (Apple silicon, static server under
+`/pages/snap-and-say/`, single-threaded WASM, 121 photos): top-1 91.7%, top-3 99.1% (108 word photos), colour top-1/top-2
+100% / 100%, median 144 ms per photo (decode + inference + scoring), p95 ~175 ms, cold start 0.4 s from a local server,
+peak renderer RSS about 430 MB in that isolated bench. Total added to `public/`: model 22.9 MB + vendor 14.3 MB (was 43.9 + 14.3).
+The previous choice was MobileCLIP-S1 fp16 (43.2 MB, top-1 96.3%, same top-3, 280 ms, 635 MB): S1 cannot get under about
+500 MB however it is tuned, S0 loses 4.6 points of top-1 and keeps top-3 (the "Not right?" picker shows the top guesses).
 
-Selection rule: best top-3 among vision files <= 60 MB with desktop WASM median <= 700 ms. Top-3 ties at 99.1% between
-MobileCLIP S0 (fp32/fp16), S1 fp16 and the SigLIP/SigLIP2 4-bit files miss the speed limit (720-780 ms). I broke the S0
-vs S1 tie on top-1 (96.3% vs 91.7%) rather than on size, a judgement call: S0 fp16 is 22.9 MB and 155 ms if a smaller,
-faster download matters more (`node tools/build-embeddings.mjs --model Xenova/mobileclip_s0 --vision-dtype fp16`, then
-recalibrate). Target (top-1 >= 80%, top-3 >= 92%) is met by every non-broken candidate.
+Confident rule (recalibrated for S0 with `--junk`; softmax scale 50, `minScore` 0.5, `minMargin` 0.4): 81.5% of the 108 clean
+word photos marked confident at 97.7% precision (88 photos), with 24.7% of the 174 rejected "junk" photos marked confident
+(same <= 25% budget as before; the old S1 numbers were 81.5% at 98.9%). These thresholds were swept on the test set itself,
+so expect lower coverage and precision on real snaps.
 
-Confident rule (recalibrated with `--junk`; softmax scale 50, `minScore` 0.6, `minMargin` 0.5): 81.5% of the 108 clean
-word photos marked confident at 98.9% precision (88 photos), with 24.7% of the 174 rejected "junk" photos marked
-confident (same <= 25% budget as the Mac rule). Tuned on the test set itself, so expect lower coverage on real snaps.
-
-### Candidates (121 photos, WASM, single thread, desktop Chrome; machine shared with other jobs, +-10% timing noise)
+### Candidates (measured with ORT `graphOptimizationLevel: 'all'`, before the memory work; 121 photos, WASM, single thread, desktop Chrome; machine shared with other jobs, +-10% timing noise)
 
 | model | vision dtype | MB | top-1 | top-3 | colour 1 / 2 | median ms | p95 ms | cold s | peak RSS MB |
 |---|---|---|---|---|---|---|---|---|---|
 | mobileclip_s0 | fp32 | 45.5 | 91.7% | 99.1% | 100% / 100% | 146 | 158 | 0.6 | 461 |
-| mobileclip_s0 | fp16 | 22.9 | 91.7% | 99.1% | 100% / 100% | 155 | 166 | 0.5 | 492 |
+| **mobileclip_s0 (shipped)** | **fp16** | **22.9** | **91.7%** | **99.1%** | 100% / 100% | 155 | 166 | 0.5 | 492 |
 | mobileclip_s0 | q8 | 11.8 | 0.9% | 0.9% | 7.7% / 23.1% | 171 | 177 | 0.5 | 408 |
-| **mobileclip_s1** | **fp16** | **43.2** | **96.3%** | **99.1%** | 100% / 100% | 280 | 305 | 0.8 | 634 |
+| mobileclip_s1 (previous choice) | fp16 | 43.2 | 96.3% | 99.1% | 100% / 100% | 280 | 305 | 0.8 | 634 |
 | mobileclip_s1 | fp32 | 86.0 | 96.3% | 99.1% | 100% / 100% | 259 | 276 | 0.9 | 627 |
 | mobileclip_s1 | q8 | 22.4 | 0.0% | 0.0% | 23.1% / 30.8% | 304 | 308 | 0.6 | 452 |
 | mobileclip_s2 | fp32 | 143.0 | 96.3% | 99.1% | 100% / 100% | 438 | 453 | 1.3 | 869 |
@@ -133,6 +129,58 @@ confident (same <= 25% budget as the Mac rule). Tuned on the test set itself, so
 | siglip-base-patch16-224 | bnb4 | 57.5 | 97.2% | 99.1% | 100% / 100% | 721 | 740 | 1.0 | 505 |
 | siglip-base-patch16-224 | q4f16 | 54.6 | 96.3% | 100.0% | 100% / 100% | 778 | 798 | 1.2 | 596 |
 | siglip2-base-patch16-224 (onnx-community) | q4f16 | 54.6 | 96.3% | 99.1% | 100% / 100% | 774 | 788 | 1.2 | 595 |
+
+### Memory (why S0, and what each fix did)
+
+`node ../.context/memory-bench.mjs` (repo `.context/`): one continuous session of 15 different snaps in a fresh headless Chrome 159
+profile, photos shrunk to 640 px like `camera.js` does, renderer RSS from `ps`, WASM memory = size of every
+`WebAssembly.Memory` in the worker. `?memtrace=1` on the app URL makes the worker log WASM memory per stage (test-only; also
+`?memtrace={"tune":{...}}` for session-option experiments). Same machine, same run:
+
+| config | WASM MB | RSS ready | after 1 / 5 / 10 / 15 snaps | peak RSS | median ms |
+|---|---|---|---|---|---|
+| before (S1 fp16, ORT `all`, as live) | 216 | 646 | 655 / 670 / 678 / 683 | 684 | 268 |
+| S1 + release bytes, 1-copy fetch, reused canvases (still `all`) | 216 | 547 | 445* / 438* / 420* / 424* | 553 | 320 |
+| S1 tuned: + `basic` | 150 | 501 | 512 / 522 / 526 / 530 | 530 | 269 |
+| S1 tuned + CPU arena + mem pattern on | 150 -> 180 | 507 | 560 / 572 / 575 / 578 | 578 | 268 |
+| S1 tuned + prepacking off | 150 | 507 | 518 / 528 / 532 / 535 | 535 | 267 |
+| S1 tuned + batch pinned to 1 (`freeDimensionOverrides`) | 180 | 519 | 530 / 541 / 545 / 549 | 549 | 265 |
+| S1 fp32 file + `basic` (86 MB download) | 189 | 483 | 495 / 506 / 510 / 514 | 526 | 258 |
+| S0 fp16 + `all` | 111 | 478 | 487 / 498 / 502 / 505 | 505 | 138 |
+| **S0 fp16 + `basic` (shipped)** | **92** | **450** | **461 / 472 / 477 / 479** | **479** | **140** |
+
+*macOS compressed the idle renderer mid-run (RSS fell); use the peak column for that row.
+Target (peak <= ~400 MB) was NOT reached in this harness: S1 bottoms out near 500-530 MB, shipped S0 at 480 MB, so the rule
+"lowest memory with top-3 >= 97%" picked S0. Growth is flat after the first few snaps (+4 MB from snap 5 to 15).
+
+Where the ~650 MB went (S1, desktop Chrome): the bare page is ~115 MB. The worker thread plus embeddings add ~45 MB. The
+fetched model and runtime bytes were still referenced from JS (~57 MB; first visit also held every chunk plus a joined copy).
+Starting the 14 MB WASM runtime costs ~75 MB (compiled code plus its 16 MB heap). Building the session with ORT's default
+`all` level grew the WASM heap to 216 MB for a 43 MB model (the optimiser keeps extra copies of the weights while rewriting
+the graph; `basic` needs 104 MB at creation and 150 MB after the first inference, whose activations are ~46 MB). The first
+inference adds tens of MB of code and buffers; per snap, the main thread's image decode and canvas work is most of the growth
+(~26 MB over 15 snaps with no recogniser call at all), the worker ~10 MB before the canvas/buffer reuse. The model is held once
+in WASM and the main thread only ever loads the 0.7 MB embeddings, so nothing is loaded twice.
+
+What mattered: ORT `basic` instead of `all` (-66 MB WASM, -60 MB RSS), releasing the JS model/runtime copies the moment the
+session exists (`ArrayBuffer.transfer`, -50 to -100 MB), then the model itself (S1 -> S0: -58 MB WASM, -50 MB RSS, halves the
+download and the inference time), reusing the output canvas and float buffer and shrinking intermediate canvases (-18 MB by snap
+15), and one buffer instead of chunks plus a joined copy while downloading (first visit only). What did nothing or hurt:
+prepacking off, CPU arena / memory pattern on (worse: 180 MB WASM), pinning the batch (worse), an fp32 file (no better peak,
+twice the download), `numThreads` and `executionMode` (left at single-threaded / sequential), disposing
+tensors (already done). Not tried: an `.ort`-format model (needs onnxruntime tooling not installed here).
+
+Release when hidden: WASM memory never shrinks, so `recogniser.suspend()` ends the worker; it runs automatically 30 s after the
+page is hidden and the next snap wakes it (model from the Cache API: S0 ~0.5 s, S1 ~2 s on this Mac). Measured: renderer RSS
+after suspend 376 MB for S0 (261 MB for S1) versus ~480 MB. It only helps where timers keep running while hidden (desktop,
+Android); iOS freezes a hidden page before the timer fires, which is why it is not done immediately (the native camera hides
+the page on every snap). Out-of-memory during load or recognition shows the retry card with "This phone ran out of memory -
+close other tabs and try again", recycles the worker, and writes an `out-of-memory` entry (kind `memory`) to the diagnostics
+ring buffer (`snapsay.diag.v1`).
+
+Caches: `fetchcache.js` keeps the model and runtime in `snap-and-say-ondevice-m-<hash of model id/file/dtype/size/runtime>` and
+embeddings in `snap-and-say-ondevice-meta-<build hash from version.json>`; on start every other `snap-and-say-ondevice-*` cache
+(including the old `-v1` with the 43 MB S1) is deleted. static-e2e step 13 seeds old caches and checks they are gone.
 
 Not benchmarked: TinyCLIP (onnx-community repos ship one combined text+vision graph, no vision-only file; extracting it
 needs onnx tooling not installed here), MobileCLIP-B, SigLIP2 patch32 (1.1 GB text model download each). Cold start
@@ -149,10 +197,11 @@ but no speedup for this model (279 vs 291 ms median, higher memory), so the 28 M
 the shipped path is WASM only. Unverified whether every op ran on the GPU. Threads: not measured; GitHub Pages cannot
 send COOP/COEP, so single-threaded is assumed.
 
-Expectation for an iPhone: first visit downloads about 58 MB (43 MB model + 14 MB runtime, cached afterwards); a photo
-should take roughly 0.6 to 1.2 s (desktop 280 ms times 2-4). Not verified on any phone: Safari EXIF orientation
-handling in `createImageBitmap`, module-worker support on old iOS, Cache API eviction, and memory (about 635 MB peak
-renderer RSS on desktop, which could be tight on older iPhones).
+Expectation for an iPhone: first visit downloads about 37 MB (23 MB model + 14 MB runtime, cached afterwards); a photo
+should take roughly 0.3 to 0.6 s (desktop 140 ms times 2-4). Not verified on any phone: Safari EXIF orientation
+handling in `createImageBitmap`, module-worker support on old iOS, `ArrayBuffer.transfer` / structured-clone release of the
+model bytes, Cache API eviction, whether iOS Safari's memory use tracks Chrome's RSS at all (about 480 MB peak renderer RSS
+on desktop Chrome, down from 684 MB), and the hidden-page release (iOS freezes hidden pages, so it may never fire).
 
 ## Static build (no server, for GitHub Pages)
 
