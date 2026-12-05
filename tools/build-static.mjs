@@ -2,8 +2,8 @@
 //
 //   node tools/build-static.mjs
 //
-// dist/ = public/ minus everything dev-only or server-only (dev/, mock-api.js, score.js + readings, which only the Mac's speech
-// grader uses), plus data/vocab.json, a config.js that selects the 'local' backend, the manifest/icon tags in index.html, a
+// dist/ = public/ minus everything dev-only or server-only (dev/, mock-api.js; score.js, the readings and listen.js ship because
+// local mode grades speech on the phone), plus data/vocab.json, a config.js that selects the 'local' backend, the manifest/icon tags in index.html, a
 // service worker with its precache list, .nojekyll and version.json (build time + content hash, shown under "About this device").
 // It refuses to build when the on-device embeddings do not match data/vocab.json (fix: node tools/build-embeddings.mjs), when any
 // file is 95 MB or more (GitHub's limit is 100 MB), or when anything that looks like personal data ends up in dist/.
@@ -24,7 +24,7 @@ const mb = (n) => (n / 1048576).toFixed(2) + ' MB';
 
 // Left out of dist: only server mode (or development) needs them.
 const SKIP_DIRS = new Set(['dev']);
-const SKIP_FILES = new Set(['js/mock-api.js', 'js/score.js', 'data/readings-yue.json', 'data/readings-zh.json', 'config.js', '.DS_Store']);
+const SKIP_FILES = new Set(['js/mock-api.js', 'config.js', '.DS_Store']);
 const skip = (relPath) => SKIP_FILES.has(relPath) || relPath.split('/').some((s) => SKIP_DIRS.has(s) || s === '.DS_Store');
 
 async function walk(dir) {
@@ -121,7 +121,7 @@ for (const [r, n] of sizes) {
   if (/['"`(]\/(api|photos)\b/.test(text) && r !== 'js/api.js') rootAbs.push(r);
 }
 if (rootAbs.length) fail('root-absolute /api or /photos paths outside the server backend in: ' + rootAbs.join(', '));
-for (const bad of ['js/mock-api.js', 'js/score.js']) if (sizes.has(bad)) fail(bad + ' must not ship');
+for (const bad of ['js/mock-api.js']) if (sizes.has(bad)) fail(bad + ' must not ship');
 if (sizes.has('dev/ondevice-test.html')) fail('dev/ must not ship');
 
 // ---- 5. report ----------------------------------------------------------------------------------------------------------------

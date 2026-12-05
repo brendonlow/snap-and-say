@@ -29,6 +29,10 @@ async function decode(blob) {
 
 // Draw the source rectangle into a size x size canvas. Big photos are halved repeatedly first so every output pixel
 // averages a full neighbourhood (a single drawImage from 4000 px aliases on some mobile browsers).
+// One output canvas and one float buffer are kept and reused for every photo (a new canvas + 3 MB array per snap is what
+// made the heap creep). Intermediate half-size canvases are shrunk to 0x0 as soon as they are used so their pixels go back at once.
+let outCanvas = null, outCtx = null, outSize = 0, outF32 = null;
+
 function resample(img, sx, sy, sw, sh, size) {
   let cur = img, cx = sx, cy = sy, cw = sw, ch = sh;
   while (cw >= size * 4 && ch >= size * 4) {
@@ -37,13 +41,19 @@ function resample(img, sx, sy, sw, sh, size) {
     const g = c.getContext('2d');
     g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
     g.drawImage(cur, cx, cy, cw, ch, 0, 0, nw, nh);
+    if (cur !== img) { cur.width = 0; cur.height = 0; }
     cur = c; cx = 0; cy = 0; cw = nw; ch = nh;
   }
-  const out = makeCanvas(size, size);
-  const g = out.getContext('2d', { willReadFrequently: true });
-  g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
-  g.drawImage(cur, cx, cy, cw, ch, 0, 0, size, size);
-  return g.getImageData(0, 0, size, size).data;
+  if (!outCanvas || outSize !== size) {
+    outCanvas = makeCanvas(size, size);
+    outCtx = outCanvas.getContext('2d', { willReadFrequently: true });
+    outSize = size;
+  }
+  outCtx.imageSmoothingEnabled = true; outCtx.imageSmoothingQuality = 'high';
+  outCtx.clearRect(0, 0, size, size);
+  outCtx.drawImage(cur, cx, cy, cw, ch, 0, 0, size, size);
+  if (cur !== img) { cur.width = 0; cur.height = 0; }
+  return outCtx.getImageData(0, 0, size, size).data;
 }
 
 export async function prepare(blob, pre) {
@@ -59,7 +69,9 @@ export async function prepare(blob, pre) {
       sw = sh = side; sx = (w - side) / 2; sy = (h - side) / 2;
     } // else squash the whole picture to size x size (SigLIP)
     const px = resample(d.img, sx, sy, sw, sh, size);
-    const n = size * size, out = new Float32Array(3 * n);
+    const n = size * size;
+    // Reuse last time's buffer unless it was transferred away (the main-thread-decode path hands it to the worker).
+    const out = outF32 && outF32.length === 3 * n && outF32.buffer.byteLength ? outF32 : (outF32 = new Float32Array(3 * n));
     const [mr, mg, mb] = pre.mean, [sr, sg, sb] = pre.std;
     for (let i = 0; i < n; i++) {
       out[i] = (px[4 * i] / 255 - mr) / sr;
