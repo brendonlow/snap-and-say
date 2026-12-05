@@ -1,6 +1,6 @@
 // Snap & Say: boot, routing and global wiring.
 import { api, useApi } from './api.js';
-import { h, sleep, notice, errorCard } from './ui.js';
+import { h, sleep, notice, errorCard, installTouchFeel } from './ui.js';
 import { register, startRouter, go, parse } from './router.js';
 import { S, indexVocab } from './state.js';
 import { unlock, onNoVoice } from './speech.js';
@@ -16,6 +16,7 @@ const cfgBackend = (window.SNAPSAY && window.SNAPSAY.backend) === 'local' ? 'loc
 const qBackend = params.get('backend');
 const backend = qBackend === 'local' || qBackend === 'server' ? qBackend : cfgBackend;
 const screen = document.getElementById('screen');
+installTouchFeel();
 
 register('who', whoScreen);
 register('add', addScreen);
