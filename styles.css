@@ -379,3 +379,13 @@ h1, h2, p { margin: 0; }
 .mb-reason { font-size: 17px; line-height: 1.35; margin: 0; }
 .modelbar .btn { width: 100%; }
 .modelbar-snap .progress { width: 100%; }
+
+/* ---- local mode: speech test + grown-up cards ---- */
+.sc-stage { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.sc-prompt { font-size: 28px; font-weight: 900; }
+.sc-verdict-box { display: flex; flex-direction: column; gap: 8px; text-align: center; -webkit-user-select: text; user-select: text; }
+.sc-verdict { font-size: 26px; font-weight: 900; line-height: 1.2; }
+.sc-code { font-size: 22px; font-weight: 800; }
+.sc-code b { font-size: 34px; letter-spacing: 1px; }
+.sc-row { white-space: pre-wrap; }
+.say-status .hint-card { margin-top: 6px; }

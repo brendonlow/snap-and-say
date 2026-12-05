@@ -14,4 +14,4 @@ Everything the on-device recogniser needs to run, copied unmodified from `node_m
 - The WebGPU build (`ort.webgpu.min.mjs` + `ort-wasm-simd-threaded.jsep.{mjs,wasm}`, 28 MB extra) is deliberately not vendored; see the README.
 - Refresh: `cp node_modules/onnxruntime-web/dist/{ort.wasm.min.mjs,ort-wasm-simd-threaded.mjs,ort-wasm-simd-threaded.wasm} public/vendor/ort/`.
 
-Model weights are in `../model/` (MobileCLIP-S1 vision encoder, Apple, `apple-amlr` licence per the upstream model card, ONNX export by Xenova on Hugging Face; check the licence terms suit your distribution).
+Model weights are in `../model/` (MobileCLIP-S0 vision encoder, Apple, `apple-amlr` licence per the upstream model card, ONNX export by Xenova on Hugging Face; check the licence terms suit your distribution).

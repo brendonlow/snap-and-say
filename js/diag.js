@@ -5,7 +5,7 @@ import { api } from './api.js';
 
 const KEY = 'snapsay.diag.v1';
 const MAX = 50;
-const MAX_EVENTS = 60;
+const MAX_EVENTS = 80;
 const MAX_BYTES = 14000; // the server accepts 16 KB
 
 const clip = (v) => (typeof v === 'string' && v.length > 120 ? v.slice(0, 120) + '…' : v);
@@ -57,7 +57,12 @@ export function startAttempt({ lang, wordId, hasApi, kind = 'say' }) {
       if (data) for (const [k, v] of Object.entries(data)) e[k] = Array.isArray(v) ? v.map(clip) : clip(v);
       entry.events.push(e);
     },
-    // path: graded | silent | no-grader | denied | error | abandoned
+    // Extra top-level facts about the attempt (local mode: mode, order, recorder summary, playback outcome). No audio.
+    set(obj) {
+      if (done) return;
+      for (const [k, v] of Object.entries(obj || {})) entry[k] = v;
+    },
+    // path: graded | silent | no-grader | denied | error | abandoned | recorded | conflict | dictation
     end(path, stars = null) {
       if (done) return;
       done = true;
