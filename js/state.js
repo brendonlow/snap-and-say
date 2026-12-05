@@ -36,6 +36,9 @@ export function setProfile(id) {
   } catch { /* ignore */ }
 }
 
+// The profile we already hold for the signed-in child, if any (no waiting, no fetching).
+export const cachedProfile = () => (S.profile && S.profile.id === S.profileId ? S.profile : null);
+
 export async function ensureProfile(fresh = false) {
   if (S.pendingFind) { try { await S.pendingFind; } catch { /* already reported */ } }
   if (!S.profileId) return null;

@@ -2,7 +2,7 @@
 import { api, isLocal } from './api.js';
 import { h, openModal, notice, shuffle } from './ui.js';
 import { go, back } from './router.js';
-import { S, setProfile, ensureProfile, totalStars, lang } from './state.js';
+import { S, setProfile, ensureProfile, cachedProfile, totalStars, lang } from './state.js';
 import { cancelSpeech } from './speech.js';
 import { speechCheck } from './screens-speechcheck.js';
 import { aboutDevice } from './screens-about.js';
@@ -164,10 +164,17 @@ export async function homeScreen(el) {
   S.snapCtx = { mode: 'free' };
   cancelSpeech();
   if (!S.profileId) { go('who', null, true); return; }
-  const p = await ensureProfile(true);
+  // Draw at once from the profile we already hold; a find still being saved (leaving the reveal) would otherwise keep a blank screen
+  // up. The numbers are refreshed in place afterwards (only the stats row is replaced, never a button, so no tap is ever lost).
+  const cached = cachedProfile();
+  const p = cached || await ensureProfile(true);
   if (!p) { go('who', null, true); return; }
   const l = lang();
-  const found = Object.keys(p.finds).length;
+  let dead = false;
+  const statsRow = () => h('div', { class: 'stats' },
+    h('span', { class: 'chip', id: 'stat-found' }, `🧩 ${Object.keys(S.profile.finds).length} found`),
+    (!isLocal() || totalStars() > 0) && h('span', { class: 'chip', id: 'stat-stars' }, `⭐ ${totalStars()}`));
+  let stats = statsRow();
   el.replaceChildren(
     h('div', { class: 'topbar' },
       h('button', { class: 'chip chip-btn', type: 'button', id: 'btn-switch', onclick: () => { setProfile(null); go('who'); } }, '🔄', h('span', { class: 'chip-av' }, p.avatar)),
@@ -176,10 +183,17 @@ export async function homeScreen(el) {
     ...modelBar(),
     h('button', { class: 'snapbtn', type: 'button', id: 'btn-snap', onclick: () => go('snap') },
       h('span', { class: 'snap-ico' }, '📸'), h('span', { class: 'snap-txt' }, 'SNAP!')),
-    h('div', { class: 'stats' },
-      h('span', { class: 'chip', id: 'stat-found' }, `🧩 ${found} found`),
-      (!isLocal() || totalStars() > 0) && h('span', { class: 'chip', id: 'stat-stars' }, `⭐ ${totalStars()}`)),
+    stats,
     h('div', { class: 'row2' },
       h('button', { class: 'btn btn-teal btn-tall', type: 'button', id: 'btn-quests', onclick: () => go('quests') }, h('span', { class: 'bi' }, '🗺️'), 'Quests'),
       h('button', { class: 'btn btn-sun btn-tall', type: 'button', id: 'btn-album', onclick: () => go('album') }, h('span', { class: 'bi' }, '📒'), 'Album')));
+  if (cached) {
+    ensureProfile(true).then((fresh) => {
+      if (dead || !fresh || !stats.isConnected) return;
+      const next = statsRow();
+      stats.replaceWith(next);
+      stats = next;
+    }).catch(() => { /* keep what we have */ });
+  }
+  return () => { dead = true; };
 }

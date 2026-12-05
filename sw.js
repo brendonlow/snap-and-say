@@ -7,7 +7,7 @@
 //   are deleted when the recogniser starts). Those requests pass straight through, so nothing is stored twice.
 // - Everything is relative to the worker's scope, so a sub-path deployment (/snap-and-say/) works.
 // tools/build-static.mjs fills in the two placeholders below.
-const VERSION = '14b7e87b9b32';
+const VERSION = 'd6d5c9c81981';
 const PRECACHE = ["./", "config.js", "data/readings-yue.json", "data/readings-zh.json", "data/vocab.json", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png", "index.html", "js/api.js", "js/app.js", "js/camera.js", "js/diag.js", "js/listen.js", "js/local-api.js", "js/model-status.js", "js/modelbar.js", "js/ondevice/engine.js", "js/ondevice/fetchcache.js", "js/ondevice/preprocess.js", "js/ondevice/recogniser.js", "js/ondevice/worker.js", "js/quests.js", "js/recorder-worklet.js", "js/recorder.js", "js/router.js", "js/score.js", "js/screens-about.js", "js/screens-album.js", "js/screens-profile.js", "js/screens-quests.js", "js/screens-say.js", "js/screens-snap.js", "js/screens-speechcheck.js", "js/speech.js", "js/state.js", "js/ui.js", "manifest.webmanifest", "styles.css", "vendor/README.md", "vendor/ort/ort-wasm-simd-threaded.mjs", "vendor/ort/ort.wasm.min.mjs"];
 const SHELL = `snapsay-shell-${VERSION}`;
 const SCOPE = new URL(self.registration.scope);
