@@ -2,7 +2,7 @@
 // profiles / finds / stars / quests live in IndexedDB on this phone. Same return shapes, error semantics and validation as
 // server/server.mjs, so the screens cannot tell the difference. Only imported in local mode (see app.js).
 import { ApiError } from './api.js';
-import { init as initRecogniser, recognise as recogniseOnDevice, status as recogniserStatus } from './ondevice/recogniser.js';
+import { init as initRecogniser, recognise as recogniseOnDevice, status as recogniserStatus, suspend as suspendRecogniser } from './ondevice/recogniser.js';
 import { setModelStatus, modelStatus, onRetry } from './model-status.js';
 
 const DB_NAME = 'snapsay-local';
@@ -165,15 +165,28 @@ function askPersistOnce() {
 }
 
 // ---- recogniser ----------------------------------------------------------------------------------------------------------
+// Out-of-memory in a browser shows up in many wordings: wasm allocation failures, aborted runtime, failed ArrayBuffer/canvas allocs.
+const OOM_RE = /out of memory|\boom\b|alloc|memory|aborted|RangeError/i;
+const isOom = (e) => OOM_RE.test(String((e && e.message) || e || '')) || (e && e.name === 'RangeError');
+const OOM_REASON = 'This phone ran out of memory \u2014 close other tabs and try again.';
+
+// Low-memory events go into the same on-device diagnostics ring buffer as the speech attempts (last 50, localStorage).
+async function logLowMemory(where, e) {
+  try {
+    const { startAttempt } = await import('./diag.js');
+    const a = startAttempt({ lang: null, wordId: null, hasApi: false, kind: 'memory' });
+    a.ev('out-of-memory', { where, message: String((e && e.message) || e || '') });
+    a.end('error');
+  } catch { /* diagnostics are best effort */ }
+}
+
 function explain(e) {
   const msg = String((e && e.message) || e || '');
   const offline = typeof navigator !== 'undefined' && navigator.onLine === false;
   if (typeof WebAssembly === 'undefined') {
     return { reason: "This browser can't run the picture brain. Try Safari or Chrome on a newer phone.", detail: 'WebAssembly is not available.' };
   }
-  if (/memory|alloc|abort|RangeError/i.test(msg) || (e && e.name === 'RangeError')) {
-    return { reason: 'This phone ran out of memory while waking the picture brain. Close other apps and tabs, then try again.', detail: msg };
-  }
+  if (isOom(e)) return { reason: OOM_REASON, detail: msg };
   if (offline || /failed to fetch|network|load failed|TypeError/i.test(msg) || (e && e.name === 'TypeError')) {
     return { reason: "There's no internet right now, and Snap & Say hasn't saved its picture brain on this phone yet. Connect to Wi-Fi once, then try again.", detail: msg };
   }
@@ -195,7 +208,7 @@ export function startModel() {
     },
   })).then(() => { setModelStatus({ state: 'ready', stage: 'ready' }); });
   modelP = p;
-  p.catch((e) => { if (modelP === p) modelP = null; setModelStatus({ state: 'error', ...explain(e) }); console.warn('[snap-and-say] recogniser failed:', e && e.message); });
+  p.catch((e) => { if (modelP === p) modelP = null; if (isOom(e)) logLowMemory('load', e); setModelStatus({ state: 'error', ...explain(e) }); console.warn('[snap-and-say] recogniser failed:', e && e.message); });
   return p;
 }
 onRetry(() => { modelP = null; startModel(); });
@@ -221,6 +234,12 @@ export function createLocalApi() {
       try { await modelReady(); } catch (e) { throw new ApiError(explain(e).reason, 503); }
       try { return await recogniseOnDevice(blob); } catch (e) {
         console.warn('[snap-and-say] recognise failed:', e && e.message);
+        if (isOom(e)) {
+          // The wasm runtime may be left aborted: drop the worker so "Try again" starts from a clean one.
+          suspendRecogniser();
+          logLowMemory('recognise', e);
+          throw new ApiError(OOM_REASON, 503);
+        }
         throw new ApiError('Could not read that image', 422);
       }
     },

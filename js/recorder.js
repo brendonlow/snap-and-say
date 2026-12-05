@@ -105,7 +105,9 @@ function loadWorklet(ctx) {
 // done resolves (never rejects) to either { error: 'denied'|'no-mic'|'unsupported'|'cancelled'|'error', name }
 // or { reason: 'speech-end'|'max'|'none'|'stopped'|'hidden', heardSpeech, samples (16 kHz, trimmed), wav, ms,
 //      peak, rms, sampleRate, worklet }.
-export function record({ onLevel, maxMs = 5000, noSpeechMs = 4000, endMs = 700, startDelayMs = 150 } = {}) {
+// hold: true = do not endpoint by itself (energy-based end of speech / no speech) until ctrl.release() is called; only maxMs or
+// stop() end it. Used while the speech recogniser is running, so the microphone is never cut under it.
+export function record({ onLevel, maxMs = 5000, noSpeechMs = 4000, endMs = 700, startDelayMs = 150, hold = false } = {}) {
   const t0 = performance.now();
   let finish;
   const done = new Promise((res) => { finish = res; });
@@ -116,7 +118,9 @@ export function record({ onLevel, maxMs = 5000, noSpeechMs = 4000, endMs = 700, 
     done,
     stop: (why = 'stopped') => { stopReason ||= why; end(why); },
     cancel: () => { cancelled = true; end('cancelled'); },
+    release: () => { holding = false; },
   };
+  let holding = hold;
   let ctx = null;
   try { ctx = audioContext(); } catch { ctx = null; }
   if (!ctx || !navigator.mediaDevices?.getUserMedia) { finish({ error: 'unsupported' }); return ctrl; }
@@ -134,6 +138,11 @@ export function record({ onLevel, maxMs = 5000, noSpeechMs = 4000, endMs = 700, 
   });
 
   gum.then(async (stream) => {
+    // What the phone did to the capture (a second capture can mute this one): reported by the speech check.
+    const gumMs = Math.round(performance.now() - t0);
+    const mutedEver = [];
+    stream.getAudioTracks().forEach((tr, i) => { mutedEver[i] = tr.muted; tr.addEventListener('mute', () => { mutedEver[i] = true; }); });
+    const trackInfo = () => stream.getAudioTracks().map((tr, i) => ({ muted: tr.muted, mutedEver: !!mutedEver[i], state: tr.readyState }));
     const release = () => { try { stream.getTracks().forEach((t) => t.stop()); } catch { /* ignore */ } };
     try {
       await ctx.resume().catch(() => {});
@@ -179,9 +188,9 @@ export function record({ onLevel, maxMs = 5000, noSpeechMs = 4000, endMs = 700, 
           if (startIdx < 0 && loudRun >= 0.06) startIdx = Math.max(0, before - Math.round((loudRun - dur) * rate));
           lastLoudEnd = total;
         } else loudRun = 0;
-        if (startIdx >= 0 && (total - lastLoudEnd) / rate >= endMs / 1000) over = 'speech-end';
+        if (!holding && startIdx >= 0 && (total - lastLoudEnd) / rate >= endMs / 1000) over = 'speech-end';
         else if (elapsed * 1000 >= maxMs) over = 'max';
-        else if (startIdx < 0 && elapsed * 1000 >= noSpeechMs) over = 'none';
+        else if (!holding && startIdx < 0 && elapsed * 1000 >= noSpeechMs) over = 'none';
         if (over) finishNow(over);
       };
       try {
@@ -202,6 +211,7 @@ export function record({ onLevel, maxMs = 5000, noSpeechMs = 4000, endMs = 700, 
         try { node.disconnect(); src.disconnect(); sink.disconnect(); } catch { /* ignore */ }
         if (node.port) node.port.onmessage = null;
         if (node.onaudioprocess) node.onaudioprocess = null;
+        const tracks = trackInfo();
         release(); // mic off before anything plays (iOS plays quietly through the earpiece otherwise)
         setSession('playback');
         if (current === ctrl) current = null;
@@ -217,9 +227,9 @@ export function record({ onLevel, maxMs = 5000, noSpeechMs = 4000, endMs = 700, 
           part = all.subarray(Math.max(0, startIdx - pad), Math.min(total, lastLoudEnd + pad));
         } else reason = 'none';
         const lv = levels(all);
-        if (!heard) return finish({ reason, heardSpeech: false, samples: new Float32Array(0), ms: Math.round((total / rate) * 1000), peak: lv.peak, rms: lv.rms, sampleRate: rate, worklet });
+        if (!heard) return finish({ reason, heardSpeech: false, samples: new Float32Array(0), ms: Math.round((total / rate) * 1000), peak: lv.peak, rms: lv.rms, sampleRate: rate, worklet, tracks, gumMs });
         const s16 = resample(part, rate);
-        finish({ reason, heardSpeech: true, samples: s16, orig: part, wav: encodeWav(s16), ms: Math.round((s16.length / TARGET_RATE) * 1000), peak: levels(part).peak, rms: levels(part).rms, sampleRate: rate, worklet });
+        finish({ reason, heardSpeech: true, samples: s16, orig: part, wav: encodeWav(s16), ms: Math.round((s16.length / TARGET_RATE) * 1000), peak: levels(part).peak, rms: levels(part).rms, sampleRate: rate, worklet, tracks, gumMs });
       }
       end = (why) => finishNow(why);
       if (stopReason) end(stopReason);

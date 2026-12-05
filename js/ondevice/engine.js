@@ -2,12 +2,53 @@
 // main thread if module workers are unavailable. Single-threaded WASM works without cross-origin isolation.
 import { fetchBytes } from './fetchcache.js';
 
+let runs = 0, failAfter; // failAfter: test-only, makes inference throw an out-of-memory error after N runs (static-e2e)
 let ort = null, session = null, inputName = '', inputFp16 = false, outputName = '', backendUsed = 'wasm', info = {};
+
+// ---- memory trace (test-only: runs only when the page URL has ?memtrace=...; see recogniser.js) -----------------------------
+// Records the size of every WebAssembly.Memory this worker creates (onnxruntime's heap) at named stages, so a benchmark can
+// tell where the memory goes. Costs nothing when off. window/worker globals are touched only when cfg.trace is set.
+const trace = { on: false, mems: [], log: [] };
+function installTrace() {
+  if (trace.on) return;
+  trace.on = true;
+  const Mem = WebAssembly.Memory;
+  const seen = (m) => { if (m instanceof Mem && !trace.mems.includes(m)) trace.mems.push(m); return m; };
+  const instantiate = WebAssembly.instantiate.bind(WebAssembly);
+  WebAssembly.instantiate = async (...a) => {
+    const r = await instantiate(...a);
+    for (const v of Object.values((r.instance || r).exports || {})) seen(v);
+    mark('wasm-instantiated');
+    return r;
+  };
+  if (WebAssembly.instantiateStreaming) {
+    const inst = WebAssembly.instantiateStreaming.bind(WebAssembly);
+    WebAssembly.instantiateStreaming = async (...a) => {
+      const r = await inst(...a);
+      for (const v of Object.values(r.instance.exports || {})) seen(v);
+      mark('wasm-instantiated');
+      return r;
+    };
+  }
+  WebAssembly.Memory = new Proxy(Mem, { construct(t, args) { return seen(new t(...args)); } });
+}
+const wasmMB = () => trace.mems.reduce((n, m) => n + m.buffer.byteLength, 0) / 1048576;
+export function mark(stage, extra = {}) {
+  if (!trace.on) return;
+  trace.log.push({ stage, t: Date.now(), wasmMB: +wasmMB().toFixed(1), jsHeapMB: +((performance.memory?.usedJSHeapSize || 0) / 1048576).toFixed(1), ...extra });
+}
+export const traceLog = () => trace.log.slice();
+// Trace-only pause after a stage so an external RSS sampler sees the settled value before the next step starts.
+const settle = async (stage, extra) => { if (trace.on) { mark(stage, extra); await new Promise((r) => setTimeout(r, 250)); } };
 
 // cfg: { ortUrl, mjsUrl, wasmUrl, wasmBytes, modelUrl, modelBytes, backend: 'wasm'|'webgpu', size }
 // onProgress({ loaded, total, stage })
 export async function load(cfg, onProgress = () => {}) {
   const t0 = performance.now();
+  if (cfg.trace) { installTrace(); await settle('worker-start'); }
+  const tune = cfg.tune || {};
+  failAfter = tune.failAfter;
+  if (tune.stopAt === 'start') return { backend: 'wasm', inputName: '', outputName: '', inputFp16: false };
   const parts = { wasm: [0, cfg.wasmBytes || 0], model: [0, cfg.modelBytes || 0] };
   const report = (stage) => {
     let loaded = 0, total = 0;
@@ -16,14 +57,20 @@ export async function load(cfg, onProgress = () => {}) {
   };
   const track = (key) => (l, t) => { parts[key] = [l, t]; report(key === 'wasm' ? 'runtime' : 'model'); };
   report('start');
-  const [wasmBinary, modelBytes] = await Promise.all([
-    fetchBytes(cfg.wasmUrl, { declared: cfg.wasmBytes, onBytes: track('wasm') }),
-    fetchBytes(cfg.modelUrl, { declared: cfg.modelBytes, onBytes: track('model') }),
+  let [wasmBinary, modelBytes] = await Promise.all([
+    fetchBytes(cfg.wasmUrl, { declared: cfg.wasmBytes, onBytes: track('wasm'), cacheName: cfg.cacheName }),
+    fetchBytes(cfg.modelUrl, { declared: cfg.modelBytes, onBytes: track('model'), cacheName: cfg.cacheName }),
   ]);
   const tFetch = performance.now();
+  await settle('bytes-fetched', { modelBytesHeld: modelBytes.byteLength, wasmBytesHeld: wasmBinary.byteLength });
 
+  // Test-only stop points (tune.stopAt = bytes | import | runtime | session): measure what each load step costs by itself.
+  const stopped = () => ({ backend: 'wasm', inputName: '', outputName: '', inputFp16: false, stoppedAt: tune.stopAt });
+  if (tune.stopAt === 'bytes') { release(modelBytes); release(wasmBinary); return stopped(); }
   onProgress({ loaded: 1, total: 1, stage: 'starting' });
   ort = await import(cfg.ortUrl);
+  await settle('ort-imported');
+  if (tune.stopAt === 'import') { release(modelBytes); release(wasmBinary); return stopped(); }
   const w = ort.env.wasm;
   w.numThreads = 1;      // no SharedArrayBuffer / cross-origin isolation needed
   w.proxy = false;
@@ -32,8 +79,21 @@ export async function load(cfg, onProgress = () => {}) {
 
   let eps = ['wasm'];
   if (cfg.backend === 'webgpu') eps = ['webgpu', 'wasm'];
-  const opts = { executionProviders: eps, graphOptimizationLevel: 'all' };
+  // 'basic' instead of the default 'all': the extra layout/fusion passes of 'all' keep a second copy of the weights while the
+  // session is built (WASM heap 216 MB vs 150 MB for S1, same accuracy and speed). enableCpuMemArena/enableMemPattern are
+  // already off in onnxruntime-web unless asked for; turning them on made things worse (see README memory table).
+  const opts = { executionProviders: eps, graphOptimizationLevel: 'basic', ...(tune.opts || {}) };
+  if (tune.stopAt === 'runtime') { // a 1-node Identity model: starts the WASM runtime without any real model
+    await ort.InferenceSession.create(Uint8Array.from(atob('CAhCBAoAEA06NwoQCgF4EgF5IghJZGVudGl0eRIBZ1oPCgF4EgoKCAgBEgQKAggBYg8KAXkSCgoICAESBAoCCAE='), (c) => c.charCodeAt(0)), opts);
+    await settle('runtime-started');
+    release(modelBytes); release(wasmBinary);
+    return stopped();
+  }
   session = await ort.InferenceSession.create(modelBytes, opts);
+  // Give the JS copies of the model and the runtime back now (detaching frees the backing store at once; waiting for GC does not).
+  if (!tune.noRelease) { w.wasmBinary = undefined; release(modelBytes); release(wasmBinary); modelBytes = wasmBinary = null; }
+  await settle('session-created', { inputs: JSON.stringify(session.inputMetadata) });
+  if (tune.stopAt === 'session') return stopped();
   backendUsed = cfg.backend === 'webgpu' ? 'webgpu' : 'wasm';
   const tSession = performance.now();
 
@@ -46,8 +106,18 @@ export async function load(cfg, onProgress = () => {}) {
   const size = cfg.size;
   await embed(new Float32Array(3 * size * size), size);
   const tFirst = performance.now();
+  await settle('first-run');
   info = { fetchMs: tFetch - t0, sessionMs: tSession - tFetch, firstRunMs: tFirst - tSession, totalMs: tFirst - t0 };
   return { backend: backendUsed, inputName, outputName, inputFp16, ...info };
+}
+
+// Detach an ArrayBuffer's memory immediately. transfer() where it exists, else a structured-clone transfer.
+function release(u8) {
+  try {
+    const b = u8?.buffer;
+    if (!b || b.detached) return;
+    if (typeof b.transfer === 'function') b.transfer(0); else structuredClone(b, { transfer: [b] });
+  } catch { /* not detachable: leave it to the GC */ }
 }
 
 function toHalf(f32) {
@@ -75,6 +145,7 @@ function fromHalf(u16) {
 
 // data: Float32Array 3*size*size (CHW, already normalised) -> Float32Array embedding (not normalised)
 export async function embed(data, size) {
+  if (failAfter !== undefined && runs >= failAfter) throw new RangeError('WebAssembly.Memory(): could not allocate memory (simulated)');
   const tensor = inputFp16
     ? new ort.Tensor('float16', toHalf(data), [1, 3, size, size])
     : new ort.Tensor('float32', data, [1, 3, size, size]);
@@ -86,6 +157,7 @@ export async function embed(data, size) {
   const emb = Float32Array.from(v.subarray ? v.subarray(0, dim) : v);
   tensor.dispose?.();
   for (const k of Object.keys(out)) out[k].dispose?.();
+  mark('run', { n: ++runs });
   return emb;
 }
 

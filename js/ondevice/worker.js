@@ -1,7 +1,7 @@
 // Module worker: owns the ONNX session so inference never blocks the UI thread.
 // Messages in:  { id, type:'init', cfg } | { id, type:'embed', blob, pre } | { id, type:'embed-tensor', data, size }
 // Messages out: { type:'progress', ... } | { id, ok:true, ... } | { id, ok:false, error }
-import { load, embed } from './engine.js';
+import { load, embed, traceLog } from './engine.js';
 import { prepare, canDecodeOffscreen } from './preprocess.js';
 
 self.onmessage = async (e) => {
@@ -16,6 +16,8 @@ self.onmessage = async (e) => {
       const t1 = performance.now();
       const emb = await embed(data, e.data.pre.size);
       self.postMessage({ id, ok: true, emb, prepMs: t1 - t0, runMs: performance.now() - t1 }, [emb.buffer]);
+    } else if (type === 'trace') {
+      self.postMessage({ id, ok: true, log: traceLog() });
     } else if (type === 'embed-tensor') {
       const t1 = performance.now();
       const emb = await embed(e.data.data, e.data.size);

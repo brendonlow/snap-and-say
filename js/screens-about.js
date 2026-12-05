@@ -10,6 +10,7 @@ export function aboutDevice(body, onBack) {
   body.replaceChildren(
     h('h2', { class: 'sheet-title' }, '📱 About this device'),
     list,
+    h('p', { class: 'sc-note', id: 'about-speech' }, "Say it uses this phone's built-in speech recognition (Apple on iPhone, Google on Android); what is said may be sent to them to be recognised. Nothing is sent to Snap & Say."),
     h('p', { class: 'sc-note' }, 'Everything stays on this phone: profiles, stickers and photos are saved in this browser, and the picture brain runs here too. Nothing is sent anywhere.'),
     h('button', { class: 'btn btn-white', type: 'button', id: 'about-back', onclick: onBack }, '← Back'));
   import('./local-api.js').then((m) => m.aboutInfo()).then((a) => {
