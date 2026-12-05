@@ -232,7 +232,12 @@ export function createLocalApi() {
     async vocab() { return (await ids()).vocab; },
     async recognise(blob) {
       try { await modelReady(); } catch (e) { throw new ApiError(explain(e).reason, 503); }
-      try { return await recogniseOnDevice(blob); } catch (e) {
+      try {
+        const out = await recogniseOnDevice(blob);
+        // test/diagnostic hook: what the recogniser last answered (read by the e2e and smoke tests)
+        if (window.__snapsay) window.__snapsay.last = { top: out.guesses[0]?.id, confident: out.confident, guesses: out.guesses.slice(0, 3) };
+        return out;
+      } catch (e) {
         console.warn('[snap-and-say] recognise failed:', e && e.message);
         if (isOom(e)) {
           // The wasm runtime may be left aborted: drop the worker so "Try again" starts from a clean one.
