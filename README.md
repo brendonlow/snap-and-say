@@ -2,7 +2,7 @@
 
 A kids' language game: photograph something, hear its word in Cantonese, Mandarin, English and five other languages, say it back, and collect stickers.
 
-**Play:** https://brendonlow.github.io/snap-and-say/ (runs entirely in the phone's browser; nothing is uploaded).
+**Play:** https://brendonlow.github.io/snap-and-say/ (runs in the phone's browser; photos and progress stay on the phone. Say it uses the phone's built-in speech recognition, so speech may go to Apple or Google to be recognised).
 
 The published site is the static build (`node tools/build-static.mjs` writes `dist/`, which is pushed to the `gh-pages` branch). The rest of this README covers the optional Node server mode.
 
