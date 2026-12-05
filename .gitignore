@@ -1,0 +1,6 @@
+node_modules
+.models
+data/store
+test/photos
+test/speech
+dist/

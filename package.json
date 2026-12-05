@@ -1,0 +1,15 @@
+{
+  "name": "snap-and-say",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Snap & Say kids' language game server",
+  "scripts": {
+    "start": "node server/server.mjs",
+    "bench": "node test/bench.mjs",
+    "test": "node --test test/api.test.mjs"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^4.3.2"
+  }
+}

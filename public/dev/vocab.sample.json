@@ -1,0 +1,1201 @@
+{
+ "version": 1,
+ "languages": [
+  {
+   "id": "yue",
+   "name": "Cantonese",
+   "native": "廣東話",
+   "bcp47": "zh-HK",
+   "flag": "🇭🇰"
+  },
+  {
+   "id": "zh",
+   "name": "Mandarin",
+   "native": "中文",
+   "bcp47": "zh-CN",
+   "flag": "🇨🇳"
+  },
+  {
+   "id": "en",
+   "name": "English",
+   "native": "English",
+   "bcp47": "en-AU",
+   "flag": "🇦🇺"
+  },
+  {
+   "id": "es",
+   "name": "Spanish",
+   "native": "Español",
+   "bcp47": "es-ES",
+   "flag": "🇪🇸"
+  },
+  {
+   "id": "fr",
+   "name": "French",
+   "native": "Français",
+   "bcp47": "fr-FR",
+   "flag": "🇫🇷"
+  },
+  {
+   "id": "ja",
+   "name": "Japanese",
+   "native": "日本語",
+   "bcp47": "ja-JP",
+   "flag": "🇯🇵"
+  },
+  {
+   "id": "ko",
+   "name": "Korean",
+   "native": "한국어",
+   "bcp47": "ko-KR",
+   "flag": "🇰🇷"
+  },
+  {
+   "id": "it",
+   "name": "Italian",
+   "native": "Italiano",
+   "bcp47": "it-IT",
+   "flag": "🇮🇹"
+  }
+ ],
+ "phrases": {
+  "yue": {
+   "itIs": "呢個係{w}！",
+   "yourTurn": "到你喇！講：{w}",
+   "find": "你搵唔搵到{w}呀？",
+   "findColour": "搵啲{c}嘅嘢！",
+   "praise": [
+    "好叻！",
+    "好嘢！",
+    "好正！"
+   ],
+   "tryAgain": "再嚟一次！",
+   "r": {
+    "itIs": "ni1 go3 hai6 {w}!",
+    "yourTurn": "dou3 nei5 laa3! gong2: {w}",
+    "find": "nei5 wan2 m4 wan2 dou2 {w} aa3?",
+    "findColour": "wan2 di1 {c} ge3 je5!",
+    "praise": [
+     "hou2 lek1!",
+     "hou2 je5!",
+     "hou2 zing3!"
+    ],
+    "tryAgain": "zoi3 lai4 jat1 ci3!"
+   }
+  },
+  "zh": {
+   "itIs": "这是{w}！",
+   "yourTurn": "轮到你啦！说：{w}",
+   "find": "你能找到{w}吗？",
+   "findColour": "找一个{c}的东西！",
+   "praise": [
+    "太棒了！",
+    "真厉害！",
+    "好极了！"
+   ],
+   "tryAgain": "再试一次！",
+   "r": {
+    "itIs": "Zhè shì {w}!",
+    "yourTurn": "Lún dào nǐ la! Shuō: {w}",
+    "find": "Nǐ néng zhǎodào {w} ma?",
+    "findColour": "Zhǎo yí ge {c} de dōngxi!",
+    "praise": [
+     "Tài bàng le!",
+     "Zhēn lìhai!",
+     "Hǎo jí le!"
+    ],
+    "tryAgain": "Zài shì yí cì!"
+   }
+  },
+  "en": {
+   "itIs": "It's {a}!",
+   "yourTurn": "Your turn! Say: {w}",
+   "find": "Can you find {a}?",
+   "findColour": "Find something {c}!",
+   "praise": [
+    "Great job!",
+    "Well done!",
+    "Awesome!"
+   ],
+   "tryAgain": "One more time!"
+  },
+  "es": {
+   "itIs": "¡Es {w}!",
+   "yourTurn": "¡Tu turno! Di: {w}",
+   "find": "¿Puedes encontrar {w}?",
+   "findColour": "¡Busca algo {c}!",
+   "praise": [
+    "¡Genial!",
+    "¡Muy bien!",
+    "¡Fantástico!"
+   ],
+   "tryAgain": "¡Una vez más!"
+  },
+  "fr": {
+   "itIs": "C'est {w} !",
+   "yourTurn": "À toi ! Dis : {w}",
+   "find": "Peux-tu trouver {w} ?",
+   "findColour": "Trouve quelque chose de {c} !",
+   "praise": [
+    "Bravo !",
+    "Super !",
+    "Génial !"
+   ],
+   "tryAgain": "Encore une fois !"
+  },
+  "ja": {
+   "itIs": "{w}だよ！",
+   "yourTurn": "つぎはきみのばん！いってみよう：{w}",
+   "find": "{w}をみつけられるかな？",
+   "findColour": "{c}のものをさがそう！",
+   "praise": [
+    "すごい！",
+    "じょうず！",
+    "やったね！"
+   ],
+   "tryAgain": "もういちど！",
+   "r": {
+    "itIs": "{w} da yo!",
+    "yourTurn": "Tsugi wa kimi no ban! Itte miyō: {w}",
+    "find": "{w} o mitsukerareru kana?",
+    "findColour": "{c} no mono o sagasō!",
+    "praise": [
+     "Sugoi!",
+     "Jōzu!",
+     "Yatta ne!"
+    ],
+    "tryAgain": "Mō ichido!"
+   }
+  },
+  "ko": {
+   "itIs": "이건 {w}!",
+   "yourTurn": "네 차례야! 말해 봐: {w}",
+   "find": "{w} 찾을 수 있어?",
+   "findColour": "{c} 물건을 찾아봐!",
+   "praise": [
+    "최고야!",
+    "잘했어!",
+    "대단해!"
+   ],
+   "tryAgain": "한 번 더!",
+   "r": {
+    "itIs": "Igeon {w}!",
+    "yourTurn": "Ne charyeya! Malhae bwa: {w}",
+    "find": "{w} chajeul su isseo?",
+    "findColour": "{c} mulgeoneul chajabwa!",
+    "praise": [
+     "Choegoya!",
+     "Jalhaesseo!",
+     "Daedanhae!"
+    ],
+    "tryAgain": "Han beon deo!"
+   }
+  },
+  "it": {
+   "itIs": "È {w}!",
+   "yourTurn": "Tocca a te! Dì: {w}",
+   "find": "Riesci a trovare {w}?",
+   "findColour": "Trova qualcosa di {c}!",
+   "praise": [
+    "Bravo!",
+    "Fantastico!",
+    "Evviva!"
+   ],
+   "tryAgain": "Ancora una volta!"
+  }
+ },
+ "categories": [
+  {
+   "id": "kitchen",
+   "en": "Kitchen",
+   "emoji": "🍳"
+  },
+  {
+   "id": "food",
+   "en": "Food",
+   "emoji": "🍎"
+  },
+  {
+   "id": "home",
+   "en": "Home",
+   "emoji": "🏠"
+  },
+  {
+   "id": "toys",
+   "en": "Toys",
+   "emoji": "🧸"
+  },
+  {
+   "id": "animals",
+   "en": "Animals",
+   "emoji": "🐾"
+  },
+  {
+   "id": "nature",
+   "en": "Nature",
+   "emoji": "🌳"
+  },
+  {
+   "id": "things",
+   "en": "Things",
+   "emoji": "🎒"
+  }
+ ],
+ "colours": [
+  {
+   "id": "red",
+   "en": "red",
+   "hex": "#E53935",
+   "t": {
+    "yue": {
+     "w": "紅色",
+     "r": "hung4 sik1"
+    },
+    "zh": {
+     "w": "红色",
+     "r": "hóngsè"
+    },
+    "en": {
+     "w": "red"
+    },
+    "es": {
+     "w": "rojo"
+    },
+    "fr": {
+     "w": "rouge"
+    },
+    "ja": {
+     "w": "あか",
+     "r": "aka"
+    },
+    "ko": {
+     "w": "빨간색",
+     "r": "ppalgansaek"
+    },
+    "it": {
+     "w": "rosso"
+    }
+   }
+  },
+  {
+   "id": "blue",
+   "en": "blue",
+   "hex": "#1E88E5",
+   "t": {
+    "yue": {
+     "w": "藍色",
+     "r": "laam4 sik1"
+    },
+    "zh": {
+     "w": "蓝色",
+     "r": "lánsè"
+    },
+    "en": {
+     "w": "blue"
+    },
+    "es": {
+     "w": "azul"
+    },
+    "fr": {
+     "w": "bleu"
+    },
+    "ja": {
+     "w": "あお",
+     "r": "ao"
+    },
+    "ko": {
+     "w": "파란색",
+     "r": "paransaek"
+    },
+    "it": {
+     "w": "blu"
+    }
+   }
+  },
+  {
+   "id": "yellow",
+   "en": "yellow",
+   "hex": "#FDD835",
+   "t": {
+    "yue": {
+     "w": "黃色",
+     "r": "wong4 sik1"
+    },
+    "zh": {
+     "w": "黄色",
+     "r": "huángsè"
+    },
+    "en": {
+     "w": "yellow"
+    },
+    "es": {
+     "w": "amarillo"
+    },
+    "fr": {
+     "w": "jaune"
+    },
+    "ja": {
+     "w": "きいろ",
+     "r": "kiiro"
+    },
+    "ko": {
+     "w": "노란색",
+     "r": "noransaek"
+    },
+    "it": {
+     "w": "giallo"
+    }
+   }
+  },
+  {
+   "id": "green",
+   "en": "green",
+   "hex": "#43A047",
+   "t": {
+    "yue": {
+     "w": "綠色",
+     "r": "luk6 sik1"
+    },
+    "zh": {
+     "w": "绿色",
+     "r": "lǜsè"
+    },
+    "en": {
+     "w": "green"
+    },
+    "es": {
+     "w": "verde"
+    },
+    "fr": {
+     "w": "vert"
+    },
+    "ja": {
+     "w": "みどり",
+     "r": "midori"
+    },
+    "ko": {
+     "w": "초록색",
+     "r": "choroksaek"
+    },
+    "it": {
+     "w": "verde"
+    }
+   }
+  },
+  {
+   "id": "orange",
+   "en": "orange",
+   "hex": "#FB8C00",
+   "t": {
+    "yue": {
+     "w": "橙色",
+     "r": "caang2 sik1"
+    },
+    "zh": {
+     "w": "橙色",
+     "r": "chéngsè"
+    },
+    "en": {
+     "w": "orange"
+    },
+    "es": {
+     "w": "naranja"
+    },
+    "fr": {
+     "w": "orange"
+    },
+    "ja": {
+     "w": "オレンジ",
+     "r": "orenji"
+    },
+    "ko": {
+     "w": "주황색",
+     "r": "juhwangsaek"
+    },
+    "it": {
+     "w": "arancione"
+    }
+   }
+  },
+  {
+   "id": "purple",
+   "en": "purple",
+   "hex": "#8E24AA",
+   "t": {
+    "yue": {
+     "w": "紫色",
+     "r": "zi2 sik1"
+    },
+    "zh": {
+     "w": "紫色",
+     "r": "zǐsè"
+    },
+    "en": {
+     "w": "purple"
+    },
+    "es": {
+     "w": "morado"
+    },
+    "fr": {
+     "w": "violet"
+    },
+    "ja": {
+     "w": "むらさき",
+     "r": "murasaki"
+    },
+    "ko": {
+     "w": "보라색",
+     "r": "borasaek"
+    },
+    "it": {
+     "w": "viola"
+    }
+   }
+  },
+  {
+   "id": "pink",
+   "en": "pink",
+   "hex": "#F48FB1",
+   "t": {
+    "yue": {
+     "w": "粉紅色",
+     "r": "fan2 hung4 sik1"
+    },
+    "zh": {
+     "w": "粉色",
+     "r": "fěnsè"
+    },
+    "en": {
+     "w": "pink"
+    },
+    "es": {
+     "w": "rosa"
+    },
+    "fr": {
+     "w": "rose"
+    },
+    "ja": {
+     "w": "ピンク",
+     "r": "pinku"
+    },
+    "ko": {
+     "w": "분홍색",
+     "r": "bunhongsaek"
+    },
+    "it": {
+     "w": "rosa"
+    }
+   }
+  },
+  {
+   "id": "white",
+   "en": "white",
+   "hex": "#FAFAFA",
+   "t": {
+    "yue": {
+     "w": "白色",
+     "r": "baak6 sik1"
+    },
+    "zh": {
+     "w": "白色",
+     "r": "báisè"
+    },
+    "en": {
+     "w": "white"
+    },
+    "es": {
+     "w": "blanco"
+    },
+    "fr": {
+     "w": "blanc"
+    },
+    "ja": {
+     "w": "しろ",
+     "r": "shiro"
+    },
+    "ko": {
+     "w": "하얀색",
+     "r": "hayansaek"
+    },
+    "it": {
+     "w": "bianco"
+    }
+   }
+  }
+ ],
+ "words": [
+  {
+   "id": "spoon",
+   "en": "spoon",
+   "emoji": "🥄",
+   "category": "kitchen",
+   "where": [
+    "indoor"
+   ],
+   "prompts": [
+    "spoon"
+   ],
+   "t": {
+    "yue": {
+     "w": "匙羹",
+     "r": "ci4 gang1"
+    },
+    "zh": {
+     "w": "勺子",
+     "r": "sháozi"
+    },
+    "en": {
+     "w": "spoon",
+     "a": "a spoon"
+    },
+    "es": {
+     "w": "la cuchara"
+    },
+    "fr": {
+     "w": "la cuillère"
+    },
+    "ja": {
+     "w": "スプーン",
+     "r": "supūn",
+     "alt": [
+      "すぷーん"
+     ]
+    },
+    "ko": {
+     "w": "숟가락",
+     "r": "sutgarak"
+    },
+    "it": {
+     "w": "il cucchiaio"
+    }
+   }
+  },
+  {
+   "id": "cup",
+   "en": "cup",
+   "emoji": "☕",
+   "category": "kitchen",
+   "where": [
+    "indoor"
+   ],
+   "prompts": [
+    "cup"
+   ],
+   "t": {
+    "yue": {
+     "w": "杯",
+     "r": "bui1"
+    },
+    "zh": {
+     "w": "杯子",
+     "r": "bēizi"
+    },
+    "en": {
+     "w": "cup",
+     "a": "a cup"
+    },
+    "es": {
+     "w": "la taza"
+    },
+    "fr": {
+     "w": "la tasse"
+    },
+    "ja": {
+     "w": "コップ",
+     "r": "koppu"
+    },
+    "ko": {
+     "w": "컵",
+     "r": "keop"
+    },
+    "it": {
+     "w": "la tazza"
+    }
+   }
+  },
+  {
+   "id": "apple",
+   "en": "apple",
+   "emoji": "🍎",
+   "category": "food",
+   "where": [
+    "indoor"
+   ],
+   "prompts": [
+    "apple"
+   ],
+   "t": {
+    "yue": {
+     "w": "蘋果",
+     "r": "ping4 gwo2"
+    },
+    "zh": {
+     "w": "苹果",
+     "r": "píngguǒ"
+    },
+    "en": {
+     "w": "apple",
+     "a": "an apple"
+    },
+    "es": {
+     "w": "la manzana"
+    },
+    "fr": {
+     "w": "la pomme"
+    },
+    "ja": {
+     "w": "りんご",
+     "r": "ringo"
+    },
+    "ko": {
+     "w": "사과",
+     "r": "sagwa"
+    },
+    "it": {
+     "w": "la mela"
+    }
+   }
+  },
+  {
+   "id": "banana",
+   "en": "banana",
+   "emoji": "🍌",
+   "category": "food",
+   "where": [
+    "indoor"
+   ],
+   "prompts": [
+    "banana"
+   ],
+   "t": {
+    "yue": {
+     "w": "香蕉",
+     "r": "hoeng1 ziu1"
+    },
+    "zh": {
+     "w": "香蕉",
+     "r": "xiāngjiāo"
+    },
+    "en": {
+     "w": "banana",
+     "a": "a banana"
+    },
+    "es": {
+     "w": "el plátano"
+    },
+    "fr": {
+     "w": "la banane"
+    },
+    "ja": {
+     "w": "バナナ",
+     "r": "banana"
+    },
+    "ko": {
+     "w": "바나나",
+     "r": "banana"
+    },
+    "it": {
+     "w": "la banana"
+    }
+   }
+  },
+  {
+   "id": "bed",
+   "en": "bed",
+   "emoji": "🛏️",
+   "category": "home",
+   "where": [
+    "indoor"
+   ],
+   "prompts": [
+    "bed"
+   ],
+   "t": {
+    "yue": {
+     "w": "床",
+     "r": "cong4"
+    },
+    "zh": {
+     "w": "床",
+     "r": "chuáng"
+    },
+    "en": {
+     "w": "bed",
+     "a": "a bed"
+    },
+    "es": {
+     "w": "la cama"
+    },
+    "fr": {
+     "w": "le lit"
+    },
+    "ja": {
+     "w": "ベッド",
+     "r": "beddo"
+    },
+    "ko": {
+     "w": "침대",
+     "r": "chimdae"
+    },
+    "it": {
+     "w": "il letto"
+    }
+   }
+  },
+  {
+   "id": "chair",
+   "en": "chair",
+   "emoji": "🪑",
+   "category": "home",
+   "where": [
+    "indoor"
+   ],
+   "prompts": [
+    "chair"
+   ],
+   "t": {
+    "yue": {
+     "w": "凳",
+     "r": "dang3"
+    },
+    "zh": {
+     "w": "椅子",
+     "r": "yǐzi"
+    },
+    "en": {
+     "w": "chair",
+     "a": "a chair"
+    },
+    "es": {
+     "w": "la silla"
+    },
+    "fr": {
+     "w": "la chaise"
+    },
+    "ja": {
+     "w": "いす",
+     "r": "isu"
+    },
+    "ko": {
+     "w": "의자",
+     "r": "uija"
+    },
+    "it": {
+     "w": "la sedia"
+    }
+   }
+  },
+  {
+   "id": "book",
+   "en": "book",
+   "emoji": "📖",
+   "category": "home",
+   "where": [
+    "indoor"
+   ],
+   "prompts": [
+    "book"
+   ],
+   "t": {
+    "yue": {
+     "w": "書",
+     "r": "syu1"
+    },
+    "zh": {
+     "w": "书",
+     "r": "shū"
+    },
+    "en": {
+     "w": "book",
+     "a": "a book"
+    },
+    "es": {
+     "w": "el libro"
+    },
+    "fr": {
+     "w": "le livre"
+    },
+    "ja": {
+     "w": "本",
+     "r": "hon",
+     "alt": [
+      "ほん"
+     ]
+    },
+    "ko": {
+     "w": "책",
+     "r": "chaek"
+    },
+    "it": {
+     "w": "il libro"
+    }
+   }
+  },
+  {
+   "id": "door",
+   "en": "door",
+   "emoji": "🚪",
+   "category": "home",
+   "where": [
+    "indoor",
+    "outdoor"
+   ],
+   "prompts": [
+    "door"
+   ],
+   "t": {
+    "yue": {
+     "w": "門",
+     "r": "mun4"
+    },
+    "zh": {
+     "w": "门",
+     "r": "mén"
+    },
+    "en": {
+     "w": "door",
+     "a": "a door"
+    },
+    "es": {
+     "w": "la puerta"
+    },
+    "fr": {
+     "w": "la porte"
+    },
+    "ja": {
+     "w": "ドア",
+     "r": "doa"
+    },
+    "ko": {
+     "w": "문",
+     "r": "mun"
+    },
+    "it": {
+     "w": "la porta"
+    }
+   }
+  },
+  {
+   "id": "ball",
+   "en": "ball",
+   "emoji": "⚽",
+   "category": "toys",
+   "where": [
+    "indoor",
+    "outdoor"
+   ],
+   "prompts": [
+    "ball"
+   ],
+   "t": {
+    "yue": {
+     "w": "波",
+     "r": "bo1"
+    },
+    "zh": {
+     "w": "球",
+     "r": "qiú"
+    },
+    "en": {
+     "w": "ball",
+     "a": "a ball"
+    },
+    "es": {
+     "w": "la pelota"
+    },
+    "fr": {
+     "w": "le ballon"
+    },
+    "ja": {
+     "w": "ボール",
+     "r": "bōru"
+    },
+    "ko": {
+     "w": "공",
+     "r": "gong"
+    },
+    "it": {
+     "w": "la palla"
+    }
+   }
+  },
+  {
+   "id": "dog",
+   "en": "dog",
+   "emoji": "🐶",
+   "category": "animals",
+   "where": [
+    "outdoor"
+   ],
+   "prompts": [
+    "dog"
+   ],
+   "t": {
+    "yue": {
+     "w": "狗",
+     "r": "gau2"
+    },
+    "zh": {
+     "w": "狗",
+     "r": "gǒu"
+    },
+    "en": {
+     "w": "dog",
+     "a": "a dog"
+    },
+    "es": {
+     "w": "el perro"
+    },
+    "fr": {
+     "w": "le chien"
+    },
+    "ja": {
+     "w": "いぬ",
+     "r": "inu",
+     "alt": [
+      "犬"
+     ]
+    },
+    "ko": {
+     "w": "강아지",
+     "r": "gangaji"
+    },
+    "it": {
+     "w": "il cane"
+    }
+   }
+  },
+  {
+   "id": "cat",
+   "en": "cat",
+   "emoji": "🐱",
+   "category": "animals",
+   "where": [
+    "indoor",
+    "outdoor"
+   ],
+   "prompts": [
+    "cat"
+   ],
+   "t": {
+    "yue": {
+     "w": "貓",
+     "r": "maau1"
+    },
+    "zh": {
+     "w": "猫",
+     "r": "māo"
+    },
+    "en": {
+     "w": "cat",
+     "a": "a cat"
+    },
+    "es": {
+     "w": "el gato"
+    },
+    "fr": {
+     "w": "le chat"
+    },
+    "ja": {
+     "w": "ねこ",
+     "r": "neko",
+     "alt": [
+      "猫"
+     ]
+    },
+    "ko": {
+     "w": "고양이",
+     "r": "goyangi"
+    },
+    "it": {
+     "w": "il gatto"
+    }
+   }
+  },
+  {
+   "id": "tree",
+   "en": "tree",
+   "emoji": "🌳",
+   "category": "nature",
+   "where": [
+    "outdoor"
+   ],
+   "prompts": [
+    "tree"
+   ],
+   "t": {
+    "yue": {
+     "w": "樹",
+     "r": "syu6"
+    },
+    "zh": {
+     "w": "树",
+     "r": "shù"
+    },
+    "en": {
+     "w": "tree",
+     "a": "a tree"
+    },
+    "es": {
+     "w": "el árbol"
+    },
+    "fr": {
+     "w": "l'arbre"
+    },
+    "ja": {
+     "w": "木",
+     "r": "ki",
+     "alt": [
+      "き"
+     ]
+    },
+    "ko": {
+     "w": "나무",
+     "r": "namu"
+    },
+    "it": {
+     "w": "l'albero"
+    }
+   }
+  },
+  {
+   "id": "flower",
+   "en": "flower",
+   "emoji": "🌸",
+   "category": "nature",
+   "where": [
+    "outdoor"
+   ],
+   "prompts": [
+    "flower"
+   ],
+   "t": {
+    "yue": {
+     "w": "花",
+     "r": "faa1"
+    },
+    "zh": {
+     "w": "花",
+     "r": "huā"
+    },
+    "en": {
+     "w": "flower",
+     "a": "a flower"
+    },
+    "es": {
+     "w": "la flor"
+    },
+    "fr": {
+     "w": "la fleur"
+    },
+    "ja": {
+     "w": "花",
+     "r": "hana",
+     "alt": [
+      "はな"
+     ]
+    },
+    "ko": {
+     "w": "꽃",
+     "r": "kkot"
+    },
+    "it": {
+     "w": "il fiore"
+    }
+   }
+  },
+  {
+   "id": "car",
+   "en": "car",
+   "emoji": "🚗",
+   "category": "things",
+   "where": [
+    "outdoor"
+   ],
+   "prompts": [
+    "car"
+   ],
+   "t": {
+    "yue": {
+     "w": "汽車",
+     "r": "hei3 ce1"
+    },
+    "zh": {
+     "w": "汽车",
+     "r": "qìchē"
+    },
+    "en": {
+     "w": "car",
+     "a": "a car"
+    },
+    "es": {
+     "w": "el coche"
+    },
+    "fr": {
+     "w": "la voiture"
+    },
+    "ja": {
+     "w": "くるま",
+     "r": "kuruma",
+     "alt": [
+      "車"
+     ]
+    },
+    "ko": {
+     "w": "자동차",
+     "r": "jadongcha"
+    },
+    "it": {
+     "w": "la macchina"
+    }
+   }
+  },
+  {
+   "id": "shoe",
+   "en": "shoe",
+   "emoji": "👟",
+   "category": "things",
+   "where": [
+    "indoor",
+    "outdoor"
+   ],
+   "prompts": [
+    "shoe"
+   ],
+   "t": {
+    "yue": {
+     "w": "鞋",
+     "r": "haai4"
+    },
+    "zh": {
+     "w": "鞋子",
+     "r": "xiézi"
+    },
+    "en": {
+     "w": "shoe",
+     "a": "a shoe"
+    },
+    "es": {
+     "w": "el zapato"
+    },
+    "fr": {
+     "w": "la chaussure"
+    },
+    "ja": {
+     "w": "くつ",
+     "r": "kutsu",
+     "alt": [
+      "靴"
+     ]
+    },
+    "ko": {
+     "w": "신발",
+     "r": "sinbal"
+    },
+    "it": {
+     "w": "la scarpa"
+    }
+   }
+  }
+ ]
+}
