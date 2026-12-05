@@ -6,6 +6,7 @@ export const $ = (s, r = document) => r.querySelector(s);
 
 export function h(tag, props, ...kids) {
   const el = document.createElement(tag);
+  if (tag === 'button') el._born = performance.now(); // see installTouchFeel: a tap landing on a button this new is a double tap
   for (const [k, v] of Object.entries(props || {})) {
     if (v == null || v === false) continue;
     if (k === 'class') el.className = v;
@@ -44,13 +45,78 @@ export function stars(n, cls = '') {
 
 export function sticker({ photo, emoji, id, cls = '' }) {
   const el = h('div', { class: 'sticker ' + cls, style: `--tilt:${tilt(id || emoji || 'x')}` });
-  if (photo) el.append(h('img', { src: photo, alt: '', draggable: 'false' }));
+  // Album tiles decode off the main thread and load as they scroll near, so a screen full of photos never stalls a tap.
+  if (photo) el.append(h('img', { src: photo, alt: '', draggable: 'false', decoding: 'async', loading: cls.includes('sticker-grid') ? 'lazy' : null }));
   else el.append(h('span', { class: 'sticker-emoji' }, emoji || '⭐'));
   return el;
 }
 
 export function iconBtn(label, onclick, cls = '') {
   return h('button', { class: 'iconbtn ' + cls, type: 'button', onclick, 'aria-label': label }, label);
+}
+
+// ---- touch feel ----
+// One delegated set of listeners, installed once from app.js.
+//  1. Instant pressed look: `.is-pressed` goes on the button on pointerdown (CSS :active is late or missing on touch screens: Chrome waits
+//     ~150 ms, iOS Safari only after a touch listener) and stays at least MIN_PRESS ms so even a very quick tap shows it. Cleared on
+//     pointerup / pointercancel / finger sliding off / page hidden.
+//  2. Double-tap guard (trusted taps only, never the first tap): a second tap within 350 ms on the same button is swallowed, and so is a
+//     tap on a button of a screen that was only just drawn (< 300 ms after the route changed) at the spot of the previous tap: that is the
+//     child's second tap landing on whatever appeared under the finger (e.g. 'Switch player' under the ✕ of the camera screen).
+// router.render() stamps this on every screen change.
+export const nav = { at: -1e9 };
+const PRESS_SEL = 'button:not(:disabled), label.btn';
+const MIN_PRESS = 80;
+export function installTouchFeel() {
+  let pressed = null;
+  let pressedAt = 0;
+  let timer = 0;
+  const release = () => {
+    clearTimeout(timer);
+    const b = pressed;
+    if (!b) return;
+    const wait = MIN_PRESS - (performance.now() - pressedAt);
+    const off = () => { b.classList.remove('is-pressed'); if (pressed === b) pressed = null; };
+    if (wait > 0) timer = setTimeout(off, wait); else off();
+  };
+  document.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    const b = e.target.closest?.(PRESS_SEL);
+    clearTimeout(timer);
+    if (pressed && pressed !== b) pressed.classList.remove('is-pressed');
+    pressed = null;
+    if (!b) return;
+    pressed = b;
+    pressedAt = performance.now();
+    b.classList.add('is-pressed');
+  }, { capture: true, passive: true });
+  document.addEventListener('pointerup', release, { capture: true, passive: true });
+  document.addEventListener('pointercancel', release, { capture: true, passive: true });
+  document.addEventListener('pointermove', (e) => {
+    if (!pressed) return;
+    const r = pressed.getBoundingClientRect();
+    const m = 14;
+    if (e.clientX < r.left - m || e.clientX > r.right + m || e.clientY < r.top - m || e.clientY > r.bottom + m) { pressed.classList.remove('is-pressed'); pressed = null; }
+  }, { capture: true, passive: true });
+  document.addEventListener('visibilitychange', () => { if (document.hidden && pressed) { pressed.classList.remove('is-pressed'); pressed = null; } });
+
+  let lastBtn = null;
+  let lastAt = -1e9;
+  let lastX = 0;
+  let lastY = 0;
+  document.addEventListener('click', (e) => {
+    if (!e.isTrusted || e.target.tagName === 'INPUT') return; // programmatic clicks (tests, el.click()) and a label's own input click are never swallowed
+    const b = e.target.closest?.('button, label.btn');
+    if (!b) return;
+    const now = performance.now();
+    const again = b === lastBtn && now - lastAt < 350;
+    const underFinger = b._born != null && b._born >= nav.at && now - nav.at < 300 && now - lastAt < 600 && Math.hypot(e.clientX - lastX, e.clientY - lastY) < 48;
+    if (again || underFinger) { e.stopImmediatePropagation(); e.preventDefault(); return; }
+    lastBtn = b;
+    lastAt = now;
+    lastX = e.clientX;
+    lastY = e.clientY;
+  }, true);
 }
 
 const COLORS = ['#FF6B4A', '#17B8A6', '#FFC83D', '#FF9EB5', '#1F2A44', '#fff'];
@@ -77,8 +143,9 @@ export function celebrate({ title, emoji, ms = 1800, sound = true }) {
         h('div', { class: 'pop-emoji' }, emoji || '⭐'),
         h('div', { class: 'pop-title' }, title)));
     let done = false;
-    const end = () => { if (done) return; done = true; o.remove(); resolve(); };
-    o.addEventListener('click', end);
+    const end = () => { if (done) return; done = true; window.removeEventListener('hashchange', end); o.remove(); resolve(); };
+    // The pop-up is only decoration (pointer-events: none in CSS): taps go straight to the buttons underneath, and leaving the screen ends it.
+    window.addEventListener('hashchange', end);
     document.body.append(o);
     setTimeout(end, ms);
   });

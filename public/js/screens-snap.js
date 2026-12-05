@@ -4,8 +4,8 @@ import { modelStatus, subscribe } from './model-status.js';
 import { drawModelStatus } from './modelbar.js';
 import { h, sticker, celebrate, errorCard } from './ui.js';
 import { go, render } from './router.js';
-import { S, ensureProfile, lang, wordT, showEn, say, sayWord, saveFind } from './state.js';
-import { startCamera, stopCamera, capture, fileToImage } from './camera.js';
+import { S, ensureProfile, cachedProfile, lang, wordT, showEn, say, sayWord, saveFind } from './state.js';
+import { startCamera, stopCamera, capture, grab, encode, fileToImage } from './camera.js';
 import { cancelSpeech } from './speech.js';
 import { handleQuestSnap } from './screens-quests.js';
 
@@ -13,7 +13,8 @@ const homeBtn = () => h('button', { class: 'iconbtn', type: 'button', id: 'btn-h
 
 // ---- Snap ----
 export async function snapScreen(el) {
-  if (!(await ensureProfile())) { go('who', null, true); return; }
+  // Do not wait for a find that is still being saved (leaving the reveal): the camera screen needs nothing from it.
+  if (!cachedProfile() && !(await ensureProfile())) { go('who', null, true); return; }
   cancelSpeech();
   const ctx = S.snapCtx || { mode: 'free' };
   let dead = false;
@@ -74,15 +75,22 @@ export async function snapScreen(el) {
   document.addEventListener('visibilitychange', onVis);
   window.addEventListener('pagehide', stopCamera);
 
-  async function submit(cap) {
+  // src is a grabbed canvas (shutter: shown at once, encoded behind it) or an encoded { blob, url } (retry, file picker).
+  async function submit(src) {
     frozen = true;
     stopCamera();
     shutter.disabled = true;
+    const isCanvas = src instanceof HTMLCanvasElement;
     const think = h('div', { class: 'thinking' },
-      h('div', { class: 'think-photo', style: 'transform:rotate(-3deg)' }, h('img', { src: cap.url, alt: '' })),
+      h('div', { class: 'think-photo', style: 'transform:rotate(-3deg)' }, isCanvas ? src : h('img', { src: src.url, alt: '' })),
       h('div', { class: 'think-dots' }, h('i'), h('i'), h('i')),
       h('div', { class: 'think-lens' }, '🔍'));
     el.append(think);
+    let cap = src;
+    if (isCanvas) {
+      try { cap = await encode(src); } catch { if (!dead) { think.remove(); frozen = false; start(); } return; }
+      if (dead) return;
+    }
     let recog;
     try {
       recog = await api.recognise(cap.blob);
@@ -113,9 +121,11 @@ export async function snapScreen(el) {
     submit(cap);
   };
 
-  shutter.addEventListener('click', async () => {
+  shutter.addEventListener('click', () => {
     if (frozen || !video.videoWidth) return;
-    try { submit(await capture(video)); } catch { /* frame not ready; let them tap again */ }
+    let frame;
+    try { frame = grab(video); } catch { return; } // frame not ready; let them tap again
+    submit(frame); // sets `frozen` and shows the frozen frame before returning: a second tap cannot take a second photo
   });
   file.addEventListener('change', async () => {
     const f = file.files && file.files[0];
