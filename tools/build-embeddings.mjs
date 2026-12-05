@@ -144,7 +144,8 @@ const meta = {
   scale: rule.scale,
   confident: { minScore: rule.minScore, minMargin: rule.minMargin },
   vocabHash: hash,
-  bin: { file: 'embeddings.bin', dtype: 'float32', rows: wordItems.length + colourItems.length, wordRows: wordItems.length },
+  // sha256 lets build-static.mjs and the browser refuse an embeddings.bin that does not belong to this json (same size, other model)
+  bin: { file: 'embeddings.bin', dtype: 'float32', rows: wordItems.length + colourItems.length, wordRows: wordItems.length, sha256: createHash('sha256').update(Buffer.from(all.buffer)).digest('hex').slice(0, 32) },
   vision: { file: visionFile, dtype: visionDtype, bytes: visionBytes, preprocess },
 };
 

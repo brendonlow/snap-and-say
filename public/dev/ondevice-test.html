@@ -30,6 +30,7 @@
 // Relative URLs only, so the page works from any subpath (GitHub Pages /snap-and-say/dev/ondevice-test.html).
 // Query: ?model=<dir url holding embeddings.json + the vision .onnx> &backend=wasm|webgpu &auto=0 (do not start loading)
 import * as rec from '../js/ondevice/recogniser.js';
+import { capture, fileToImage } from '../js/camera.js';
 
 const $ = (id) => document.getElementById(id);
 const q = new URLSearchParams(location.search);
@@ -77,6 +78,19 @@ window.ondeviceTest = {
     const blob = await (await fetch(url)).blob();
     const s = await rec.scores(blob);
     return { ms: s.ms, prepMs: s.prepMs, runMs: s.runMs, wordSims: s.wordSims, colourSims: s.colourSims };
+  },
+  // The path a child's snap takes: file input -> the app's own fileToImage + capture() (640 px longest side, JPEG 0.8) -> recogniser.
+  async runAppUrl(url) {
+    const f = new File([await (await fetch(url)).blob()], 'snap.jpg', { type: 'image/jpeg' });
+    const cap = await capture(await fileToImage(f));
+    URL.revokeObjectURL(cap.url);
+    const s = await rec.scores(cap.blob);
+    return { ms: s.ms, prepMs: s.prepMs, runMs: s.runMs, wordSims: s.wordSims, colourSims: s.colourSims, capBytes: cap.blob.size };
+  },
+  async runAppAll(urls) {
+    const out = [];
+    for (const u of urls) out.push({ url: u, ...(await this.runAppUrl(u)) });
+    return out;
   },
   async recogniseUrl(url) { return rec.recognise(await (await fetch(url)).blob()); },
   async runAll(urls) {

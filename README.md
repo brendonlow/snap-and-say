@@ -103,10 +103,28 @@ peak renderer RSS about 430 MB in that isolated bench. Total added to `public/`:
 The previous choice was MobileCLIP-S1 fp16 (43.2 MB, top-1 96.3%, same top-3, 280 ms, 635 MB): S1 cannot get under about
 500 MB however it is tuned, S0 loses 4.6 points of top-1 and keeps top-3 (the "Not right?" picker shows the top guesses).
 
-Confident rule (recalibrated for S0 with `--junk`; softmax scale 50, `minScore` 0.5, `minMargin` 0.4): 81.5% of the 108 clean
-word photos marked confident at 97.7% precision (88 photos), with 24.7% of the 174 rejected "junk" photos marked confident
-(same <= 25% budget as before; the old S1 numbers were 81.5% at 98.9%). These thresholds were swept on the test set itself,
-so expect lower coverage and precision on real snaps.
+Confident rule (calibrated for S0 on the APP path with `--junk`; softmax scale 50, `minScore` 0.5, `minMargin` 0.35): the bench
+now reports the path a child's snap takes by default (the same photos through the app's own `fileToImage` + `capture()`, 640 px
+longest side, JPEG 0.8, then the recogniser; `public/dev/ondevice-test.html` hook `runAppUrl`) next to raw files:
+
+| path (121 photos, 108 words) | top-1 | top-3 | confident coverage | precision | junk confident |
+|---|---|---|---|---|---|
+| S0, app path (shipped thresholds) | 92.6% | 99.1% | 81.5% (88) | 97.7% | 24.7% |
+| S0, raw files | 91.7% | 99.1% | 82.4% (89) | 97.8% | 25.3% |
+| S1 fp16, app path (old 0.6 / 0.5 thresholds) | 95.4% | 99.1% | 85.2% (92) | 98.9% | 27.0% |
+| S1 fp16, app path, best under the 25% junk budget (0.65 / 0.4) | 95.4% | 99.1% | 80.6% (87) | 98.9% | 21.8% |
+
+Downscaling to 640 px does not hurt S0 (it is marginally better). Thresholds were swept on the test set itself, so expect
+lower coverage and precision on real snaps.
+
+**Incident (build c027c1e86d62): every snap came back "unsure".** Cause: the published `embeddings.bin` was still the S1 text
+embeddings. S0 and S1 both have 512 dims and 327 rows, so the file is the same 669,696 bytes, and whatever copied the
+build to GitHub Pages skipped it (size/mtime comparison). S0 image vectors against S1 word vectors give near-random guesses
+(cow -> broom, banana -> worm), so nothing was ever confident while the benchmark, which uses the local file, looked fine.
+Reproduced by putting the S1 bin into `dist/`. Now `embeddings.json` carries `bin.sha256`; `tools/build-static.mjs` refuses to
+build when the bin or the model file does not match it, and the browser re-checks the downloaded bin (cache dropped, one retry
+past the caches, then the retry card) instead of silently scoring garbage. Publish with a checksum-based copy (git add, or
+`rsync -c`), never size/mtime. The smoke and e2e tests now assert the top guess is right and most snaps are confident.
 
 ### Candidates (measured with ORT `graphOptimizationLevel: 'all'`, before the memory work; 121 photos, WASM, single thread, desktop Chrome; machine shared with other jobs, +-10% timing noise)
 
