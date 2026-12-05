@@ -1,6 +1,5 @@
 // Tiny hash router. Screens are functions (el, arg) => cleanup | Promise<cleanup>.
-import { h } from './ui.js';
-import { errorCard } from './ui.js';
+import { h, errorCard, nav } from './ui.js';
 
 const routes = {};
 let cleanup = null;
@@ -30,6 +29,7 @@ export function back(fallback = 'home') {
 export async function render() {
   const my = ++token;
   renders++;
+  nav.at = performance.now();
   if (cleanup) { try { cleanup(); } catch { /* ignore */ } cleanup = null; }
   const { name, arg } = parse();
   const fn = routes[name] || routes.home;

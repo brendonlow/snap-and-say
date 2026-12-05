@@ -5,7 +5,7 @@
 import { api, isLocal } from './api.js';
 import { h, sticker, stars, confetti, sleep } from './ui.js';
 import { go, back } from './router.js';
-import { S, ensureProfile, lang, wordT, showEn, phrase, say, sayWord, photoFor } from './state.js';
+import { S, ensureProfile, cachedProfile, lang, wordT, showEn, phrase, say, sayWord, photoFor } from './state.js';
 import { speak, cancelSpeech, reviveAudio, chime } from './speech.js';
 import { record, playRecording, recorderSupported, testHooks } from './recorder.js';
 import { startAttempt } from './diag.js';
@@ -20,10 +20,12 @@ const noteOnce = (key) => { try { if (localStorage.getItem(key)) return false; l
 const card = (id, text) => h('div', { class: 'card hint-card', id }, h('p', { class: 'hint-title' }, '👩‍👧 Grown-ups'), h('p', null, text));
 
 const GRADE_TIMEOUT_MS = 25000;
+const STOP_GUARD_MS = 400; // the stop button appears where the start button was: a double tap on the mic must not stop the recording at once
 const withTimeout = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms))]);
 
 export async function sayScreen(el, wordId) {
-  if (!(await ensureProfile())) { go('who', null, true); return; }
+  // Do not wait for a find still being saved (leaving the reveal): photoFor() falls back to the snap's own photo, and finish() waits for the save itself.
+  if (!cachedProfile() && !(await ensureProfile())) { go('who', null, true); return; }
   const word = S.words.get(wordId);
   if (!word) { go('home', null, true); return; }
   const t = wordT(word);
@@ -58,10 +60,13 @@ export async function sayScreen(el, wordId) {
 
   async function round() {
     busy = false;
-    set(h('div', { class: 'big-emoji pulse' }, '🔊'), h('p', { class: 'say-msg' }, 'Listen…'));
+    // The mic is there from the start (a tap during the prompt cancels the speech first, see onTap); only the words change when the
+    // prompt ends. The button is never rebuilt under a finger.
+    tapStage('Listen…');
     await say('yourTurn', { word });
-    if (dead) return;
-    tapStage();
+    if (dead || busy) return;
+    const msg = status.querySelector('#say-msg');
+    if (msg && status.querySelector('#mic.tap')) msg.textContent = 'Tap and say it!';
   }
 
   // The mic button. Recording starts synchronously inside its click handler.
@@ -80,12 +85,13 @@ export async function sayScreen(el, wordId) {
     const a = att;
     refreshHealth();
     const ring = h('span', { class: 'lvl-ring' });
+    const tStart = performance.now();
     let lvl = 0;
     rec = record({
       onLevel: (rms) => { lvl = Math.max(rms * 7, lvl * 0.7); ring.style.setProperty('--lvl', (1 + Math.min(lvl, 0.7)).toFixed(2)); },
     });
     a.ev('record-start');
-    set(h('button', { class: 'micbtn listening', type: 'button', id: 'mic', 'aria-label': 'Tap to stop', onclick: () => rec && rec.stop() }, ring, '🎤'),
+    set(h('button', { class: 'micbtn listening', type: 'button', id: 'mic', 'aria-label': 'Tap to stop', onclick: () => { if (performance.now() - tStart > STOP_GUARD_MS) rec && rec.stop(); } }, ring, '🎤'),
       h('p', { class: 'say-msg', id: 'say-msg' }, "I'm listening…"),
       h('p', { class: 'say-sub' }, "Tap when you're done"));
     rec.done.then((res) => afterRecord(res, a));
@@ -168,6 +174,7 @@ export async function sayScreen(el, wordId) {
     a.set({ mode: plan.mode, order: plan.mode === 'both' ? plan.order : null, probe: plan.probe, recognition: listenSupported() });
     if (!listenSupported() && noteOnce('snapsay.note.noapi')) notes.push(card('say-noapi', NOAPI_NOTE));
     const ring = h('span', { class: 'lvl-ring' });
+    const tStart = performance.now();
     let lvl = 0;
     turn = startTurn({
       mode: plan.mode, order: plan.order, lang: l.bcp47,
@@ -175,7 +182,7 @@ export async function sayScreen(el, wordId) {
       onEvent: (e) => { const { t, type, ...rest } = e; a.ev('rec-' + type, { at: t, ...rest }); },
     });
     a.ev('turn-start', { mode: plan.mode, order: plan.order });
-    set(h('button', { class: 'micbtn listening', type: 'button', id: 'mic', 'aria-label': 'Tap to stop', onclick: () => turn && turn.stop() }, ring, '🎤'),
+    set(h('button', { class: 'micbtn listening', type: 'button', id: 'mic', 'aria-label': 'Tap to stop', onclick: () => { if (performance.now() - tStart > STOP_GUARD_MS) turn && turn.stop(); } }, ring, '🎤'),
       h('p', { class: 'say-msg', id: 'say-msg' }, "I'm listening…"),
       h('p', { class: 'say-sub' }, "Tap when you're done"));
     turn.done.then((t) => afterTurn(t, plan, a));
