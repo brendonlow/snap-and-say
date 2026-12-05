@@ -64,6 +64,31 @@ async function buildTag() {
   } catch { return null; }
 }
 
+// embeddings.bin, checked against the sha256 in embeddings.json: a file from another model has the same size and would score
+// garbage with no error. On a mismatch the cached copy is dropped and the file re-fetched past every cache; if it is still
+// wrong the app says so (retry card) instead of quietly asking every child to pick from a list.
+async function sha256Hex(bytes) {
+  const d = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
+  return Array.from(d, (b) => b.toString(16).padStart(2, '0')).join('');
+}
+async function loadRows(meta, modelBase, metaCache, fresh) {
+  const want = meta.bin.sha256;
+  const canHash = !!(want && typeof crypto !== 'undefined' && crypto.subtle);
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const u = new URL(meta.bin.file, modelBase);
+    u.searchParams.set('v', want ? want.slice(0, 16) : (meta.vocabHash || '0'));
+    if (attempt) u.searchParams.set('r', String(Date.now())); // past CDN / HTTP caches
+    const bytes = await fetchBytes(u.href, { cacheName: metaCache, fresh: fresh || attempt > 0 });
+    if (!canHash || (await sha256Hex(bytes)).startsWith(want.slice(0, 32))) {
+      const rows = new Float32Array(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength));
+      if (rows.length !== meta.bin.rows * meta.dim) throw new Error('embeddings.bin does not match embeddings.json');
+      return rows;
+    }
+    try { await caches.delete(metaCache); } catch { /* ignore */ }
+  }
+  throw new Error('embeddings.bin does not belong to this model (stale file on the server): reload in a minute');
+}
+
 async function doInit({ onProgress = () => {}, modelBase = MODEL_BASE, backend = 'wasm' } = {}) {
   modelBase = new URL(modelBase, location.href);
   // embeddings.json / .bin are small but can change at a fixed URL, so their cache is tied to the build: version.json (written by
@@ -80,10 +105,7 @@ async function doInit({ onProgress = () => {}, modelBase = MODEL_BASE, backend =
   // One cache per model build; everything else this app cached for the recogniser earlier (older models) is deleted.
   const cacheName = modelCacheName(`${meta.model}|${meta.vision.file}|${meta.vision.dtype}|${meta.vision.bytes}|${rt.wasm}|${rt.bytes}`);
   await pruneCaches([metaCache, cacheName]);
-  const binUrl = new URL(meta.bin.file, modelBase); binUrl.searchParams.set('v', meta.vocabHash || '0');
-  const binBytes = await fetchBytes(binUrl.href, { cacheName: metaCache, fresh: !tag });
-  const rows = new Float32Array(binBytes.buffer.slice(binBytes.byteOffset, binBytes.byteOffset + binBytes.byteLength));
-  if (rows.length !== meta.bin.rows * meta.dim) throw new Error('embeddings.bin does not match embeddings.json');
+  const rows = await loadRows(meta, modelBase, metaCache, !tag);
 
   const cfg = {
     ortUrl: new URL(rt.ort, VENDOR_BASE).href,
