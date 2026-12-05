@@ -1,0 +1,1290 @@
+{
+ "version": 1,
+ "languages": [
+  {
+   "id": "zh",
+   "name": "Mandarin",
+   "native": "中文",
+   "bcp47": "zh-CN",
+   "flag": "🇨🇳"
+  },
+  {
+   "id": "es",
+   "name": "Spanish",
+   "native": "Español",
+   "bcp47": "es-ES",
+   "flag": "🇪🇸"
+  },
+  {
+   "id": "fr",
+   "name": "French",
+   "native": "Français",
+   "bcp47": "fr-FR",
+   "flag": "🇫🇷"
+  },
+  {
+   "id": "ja",
+   "name": "Japanese",
+   "native": "日本語",
+   "bcp47": "ja-JP",
+   "flag": "🇯🇵"
+  },
+  {
+   "id": "ko",
+   "name": "Korean",
+   "native": "한국어",
+   "bcp47": "ko-KR",
+   "flag": "🇰🇷"
+  },
+  {
+   "id": "it",
+   "name": "Italian",
+   "native": "Italiano",
+   "bcp47": "it-IT",
+   "flag": "🇮🇹"
+  }
+ ],
+ "phrases": {
+  "zh": {
+   "itIs": "It is {w}!",
+   "yourTurn": "Say {w}",
+   "find": "Find {w}",
+   "findColour": "Find {c}",
+   "praise": [
+    "Yay!",
+    "Great!",
+    "Wow!"
+   ],
+   "tryAgain": "Again!"
+  },
+  "es": {
+   "itIs": "It is {w}!",
+   "yourTurn": "Say {w}",
+   "find": "Find {w}",
+   "findColour": "Find {c}",
+   "praise": [
+    "Yay!",
+    "Great!",
+    "Wow!"
+   ],
+   "tryAgain": "Again!"
+  },
+  "fr": {
+   "itIs": "It is {w}!",
+   "yourTurn": "Say {w}",
+   "find": "Find {w}",
+   "findColour": "Find {c}",
+   "praise": [
+    "Yay!",
+    "Great!",
+    "Wow!"
+   ],
+   "tryAgain": "Again!"
+  },
+  "ja": {
+   "itIs": "It is {w}!",
+   "yourTurn": "Say {w}",
+   "find": "Find {w}",
+   "findColour": "Find {c}",
+   "praise": [
+    "Yay!",
+    "Great!",
+    "Wow!"
+   ],
+   "tryAgain": "Again!"
+  },
+  "ko": {
+   "itIs": "It is {w}!",
+   "yourTurn": "Say {w}",
+   "find": "Find {w}",
+   "findColour": "Find {c}",
+   "praise": [
+    "Yay!",
+    "Great!",
+    "Wow!"
+   ],
+   "tryAgain": "Again!"
+  },
+  "it": {
+   "itIs": "It is {w}!",
+   "yourTurn": "Say {w}",
+   "find": "Find {w}",
+   "findColour": "Find {c}",
+   "praise": [
+    "Yay!",
+    "Great!",
+    "Wow!"
+   ],
+   "tryAgain": "Again!"
+  }
+ },
+ "categories": [
+  {
+   "id": "kitchen",
+   "en": "Kitchen",
+   "emoji": "🍳",
+   "t": {
+    "zh": {
+     "w": "Kitchen-zh",
+     "r": "Kitchen-r"
+    },
+    "es": {
+     "w": "Kitchen-es"
+    },
+    "fr": {
+     "w": "Kitchen-fr"
+    },
+    "ja": {
+     "w": "Kitchen-ja",
+     "r": "Kitchen-r"
+    },
+    "ko": {
+     "w": "Kitchen-ko",
+     "r": "Kitchen-r"
+    },
+    "it": {
+     "w": "Kitchen-it"
+    }
+   }
+  },
+  {
+   "id": "food",
+   "en": "Food",
+   "emoji": "🍎",
+   "t": {
+    "zh": {
+     "w": "Food-zh",
+     "r": "Food-r"
+    },
+    "es": {
+     "w": "Food-es"
+    },
+    "fr": {
+     "w": "Food-fr"
+    },
+    "ja": {
+     "w": "Food-ja",
+     "r": "Food-r"
+    },
+    "ko": {
+     "w": "Food-ko",
+     "r": "Food-r"
+    },
+    "it": {
+     "w": "Food-it"
+    }
+   }
+  },
+  {
+   "id": "home",
+   "en": "Home",
+   "emoji": "🏠",
+   "t": {
+    "zh": {
+     "w": "Home-zh",
+     "r": "Home-r"
+    },
+    "es": {
+     "w": "Home-es"
+    },
+    "fr": {
+     "w": "Home-fr"
+    },
+    "ja": {
+     "w": "Home-ja",
+     "r": "Home-r"
+    },
+    "ko": {
+     "w": "Home-ko",
+     "r": "Home-r"
+    },
+    "it": {
+     "w": "Home-it"
+    }
+   }
+  },
+  {
+   "id": "animals",
+   "en": "Animals",
+   "emoji": "🐶",
+   "t": {
+    "zh": {
+     "w": "Animals-zh",
+     "r": "Animals-r"
+    },
+    "es": {
+     "w": "Animals-es"
+    },
+    "fr": {
+     "w": "Animals-fr"
+    },
+    "ja": {
+     "w": "Animals-ja",
+     "r": "Animals-r"
+    },
+    "ko": {
+     "w": "Animals-ko",
+     "r": "Animals-r"
+    },
+    "it": {
+     "w": "Animals-it"
+    }
+   }
+  },
+  {
+   "id": "transport",
+   "en": "Transport",
+   "emoji": "🚗",
+   "t": {
+    "zh": {
+     "w": "Transport-zh",
+     "r": "Transport-r"
+    },
+    "es": {
+     "w": "Transport-es"
+    },
+    "fr": {
+     "w": "Transport-fr"
+    },
+    "ja": {
+     "w": "Transport-ja",
+     "r": "Transport-r"
+    },
+    "ko": {
+     "w": "Transport-ko",
+     "r": "Transport-r"
+    },
+    "it": {
+     "w": "Transport-it"
+    }
+   }
+  },
+  {
+   "id": "nature",
+   "en": "Nature",
+   "emoji": "🌳",
+   "t": {
+    "zh": {
+     "w": "Nature-zh",
+     "r": "Nature-r"
+    },
+    "es": {
+     "w": "Nature-es"
+    },
+    "fr": {
+     "w": "Nature-fr"
+    },
+    "ja": {
+     "w": "Nature-ja",
+     "r": "Nature-r"
+    },
+    "ko": {
+     "w": "Nature-ko",
+     "r": "Nature-r"
+    },
+    "it": {
+     "w": "Nature-it"
+    }
+   }
+  },
+  {
+   "id": "toys",
+   "en": "Toys",
+   "emoji": "⚽",
+   "t": {
+    "zh": {
+     "w": "Toys-zh",
+     "r": "Toys-r"
+    },
+    "es": {
+     "w": "Toys-es"
+    },
+    "fr": {
+     "w": "Toys-fr"
+    },
+    "ja": {
+     "w": "Toys-ja",
+     "r": "Toys-r"
+    },
+    "ko": {
+     "w": "Toys-ko",
+     "r": "Toys-r"
+    },
+    "it": {
+     "w": "Toys-it"
+    }
+   }
+  },
+  {
+   "id": "clothes",
+   "en": "Clothes",
+   "emoji": "👕",
+   "t": {
+    "zh": {
+     "w": "Clothes-zh",
+     "r": "Clothes-r"
+    },
+    "es": {
+     "w": "Clothes-es"
+    },
+    "fr": {
+     "w": "Clothes-fr"
+    },
+    "ja": {
+     "w": "Clothes-ja",
+     "r": "Clothes-r"
+    },
+    "ko": {
+     "w": "Clothes-ko",
+     "r": "Clothes-r"
+    },
+    "it": {
+     "w": "Clothes-it"
+    }
+   }
+  }
+ ],
+ "colours": [
+  {
+   "id": "red",
+   "en": "red",
+   "hex": "#E53935",
+   "t": {
+    "zh": {
+     "w": "red-zh",
+     "r": "red-r"
+    },
+    "es": {
+     "w": "red-es"
+    },
+    "fr": {
+     "w": "red-fr"
+    },
+    "ja": {
+     "w": "red-ja",
+     "r": "red-r"
+    },
+    "ko": {
+     "w": "red-ko",
+     "r": "red-r"
+    },
+    "it": {
+     "w": "red-it"
+    }
+   }
+  },
+  {
+   "id": "blue",
+   "en": "blue",
+   "hex": "#1E88E5",
+   "t": {
+    "zh": {
+     "w": "blue-zh",
+     "r": "blue-r"
+    },
+    "es": {
+     "w": "blue-es"
+    },
+    "fr": {
+     "w": "blue-fr"
+    },
+    "ja": {
+     "w": "blue-ja",
+     "r": "blue-r"
+    },
+    "ko": {
+     "w": "blue-ko",
+     "r": "blue-r"
+    },
+    "it": {
+     "w": "blue-it"
+    }
+   }
+  },
+  {
+   "id": "green",
+   "en": "green",
+   "hex": "#43A047",
+   "t": {
+    "zh": {
+     "w": "green-zh",
+     "r": "green-r"
+    },
+    "es": {
+     "w": "green-es"
+    },
+    "fr": {
+     "w": "green-fr"
+    },
+    "ja": {
+     "w": "green-ja",
+     "r": "green-r"
+    },
+    "ko": {
+     "w": "green-ko",
+     "r": "green-r"
+    },
+    "it": {
+     "w": "green-it"
+    }
+   }
+  },
+  {
+   "id": "yellow",
+   "en": "yellow",
+   "hex": "#FDD835",
+   "t": {
+    "zh": {
+     "w": "yellow-zh",
+     "r": "yellow-r"
+    },
+    "es": {
+     "w": "yellow-es"
+    },
+    "fr": {
+     "w": "yellow-fr"
+    },
+    "ja": {
+     "w": "yellow-ja",
+     "r": "yellow-r"
+    },
+    "ko": {
+     "w": "yellow-ko",
+     "r": "yellow-r"
+    },
+    "it": {
+     "w": "yellow-it"
+    }
+   }
+  },
+  {
+   "id": "white",
+   "en": "white",
+   "hex": "#FFFFFF",
+   "t": {
+    "zh": {
+     "w": "white-zh",
+     "r": "white-r"
+    },
+    "es": {
+     "w": "white-es"
+    },
+    "fr": {
+     "w": "white-fr"
+    },
+    "ja": {
+     "w": "white-ja",
+     "r": "white-r"
+    },
+    "ko": {
+     "w": "white-ko",
+     "r": "white-r"
+    },
+    "it": {
+     "w": "white-it"
+    }
+   }
+  },
+  {
+   "id": "black",
+   "en": "black",
+   "hex": "#111111",
+   "t": {
+    "zh": {
+     "w": "black-zh",
+     "r": "black-r"
+    },
+    "es": {
+     "w": "black-es"
+    },
+    "fr": {
+     "w": "black-fr"
+    },
+    "ja": {
+     "w": "black-ja",
+     "r": "black-r"
+    },
+    "ko": {
+     "w": "black-ko",
+     "r": "black-r"
+    },
+    "it": {
+     "w": "black-it"
+    }
+   }
+  }
+ ],
+ "words": [
+  {
+   "id": "spoon",
+   "en": "spoon",
+   "emoji": "🥄",
+   "category": "kitchen",
+   "where": [
+    "indoor"
+   ],
+   "prompts": [
+    "spoon"
+   ],
+   "t": {
+    "zh": {
+     "w": "spoon-zh",
+     "r": "spoon-r"
+    },
+    "es": {
+     "w": "spoon-es"
+    },
+    "fr": {
+     "w": "spoon-fr"
+    },
+    "ja": {
+     "w": "spoon-ja",
+     "r": "spoon-r"
+    },
+    "ko": {
+     "w": "spoon-ko",
+     "r": "spoon-r"
+    },
+    "it": {
+     "w": "spoon-it"
+    }
+   }
+  },
+  {
+   "id": "cup",
+   "en": "cup",
+   "emoji": "☕",
+   "category": "kitchen",
+   "where": [
+    "indoor"
+   ],
+   "prompts": [
+    "cup",
+    "mug"
+   ],
+   "t": {
+    "zh": {
+     "w": "cup-zh",
+     "r": "cup-r"
+    },
+    "es": {
+     "w": "cup-es"
+    },
+    "fr": {
+     "w": "cup-fr"
+    },
+    "ja": {
+     "w": "cup-ja",
+     "r": "cup-r"
+    },
+    "ko": {
+     "w": "cup-ko",
+     "r": "cup-r"
+    },
+    "it": {
+     "w": "cup-it"
+    }
+   }
+  },
+  {
+   "id": "apple",
+   "en": "apple",
+   "emoji": "🍎",
+   "category": "food",
+   "where": [
+    "indoor"
+   ],
+   "prompts": [
+    "apple"
+   ],
+   "t": {
+    "zh": {
+     "w": "apple-zh",
+     "r": "apple-r"
+    },
+    "es": {
+     "w": "apple-es"
+    },
+    "fr": {
+     "w": "apple-fr"
+    },
+    "ja": {
+     "w": "apple-ja",
+     "r": "apple-r"
+    },
+    "ko": {
+     "w": "apple-ko",
+     "r": "apple-r"
+    },
+    "it": {
+     "w": "apple-it"
+    }
+   }
+  },
+  {
+   "id": "banana",
+   "en": "banana",
+   "emoji": "🍌",
+   "category": "food",
+   "where": [
+    "indoor"
+   ],
+   "prompts": [
+    "banana"
+   ],
+   "t": {
+    "zh": {
+     "w": "banana-zh",
+     "r": "banana-r"
+    },
+    "es": {
+     "w": "banana-es"
+    },
+    "fr": {
+     "w": "banana-fr"
+    },
+    "ja": {
+     "w": "banana-ja",
+     "r": "banana-r"
+    },
+    "ko": {
+     "w": "banana-ko",
+     "r": "banana-r"
+    },
+    "it": {
+     "w": "banana-it"
+    }
+   }
+  },
+  {
+   "id": "chair",
+   "en": "chair",
+   "emoji": "🪑",
+   "category": "home",
+   "where": [
+    "indoor"
+   ],
+   "prompts": [
+    "chair"
+   ],
+   "t": {
+    "zh": {
+     "w": "chair-zh",
+     "r": "chair-r"
+    },
+    "es": {
+     "w": "chair-es"
+    },
+    "fr": {
+     "w": "chair-fr"
+    },
+    "ja": {
+     "w": "chair-ja",
+     "r": "chair-r"
+    },
+    "ko": {
+     "w": "chair-ko",
+     "r": "chair-r"
+    },
+    "it": {
+     "w": "chair-it"
+    }
+   }
+  },
+  {
+   "id": "table",
+   "en": "table",
+   "emoji": "🛋️",
+   "category": "home",
+   "where": [
+    "indoor"
+   ],
+   "prompts": [
+    "table"
+   ],
+   "t": {
+    "zh": {
+     "w": "table-zh",
+     "r": "table-r"
+    },
+    "es": {
+     "w": "table-es"
+    },
+    "fr": {
+     "w": "table-fr"
+    },
+    "ja": {
+     "w": "table-ja",
+     "r": "table-r"
+    },
+    "ko": {
+     "w": "table-ko",
+     "r": "table-r"
+    },
+    "it": {
+     "w": "table-it"
+    }
+   }
+  },
+  {
+   "id": "bed",
+   "en": "bed",
+   "emoji": "🛏️",
+   "category": "home",
+   "where": [
+    "indoor"
+   ],
+   "prompts": [
+    "bed"
+   ],
+   "t": {
+    "zh": {
+     "w": "bed-zh",
+     "r": "bed-r"
+    },
+    "es": {
+     "w": "bed-es"
+    },
+    "fr": {
+     "w": "bed-fr"
+    },
+    "ja": {
+     "w": "bed-ja",
+     "r": "bed-r"
+    },
+    "ko": {
+     "w": "bed-ko",
+     "r": "bed-r"
+    },
+    "it": {
+     "w": "bed-it"
+    }
+   }
+  },
+  {
+   "id": "cat",
+   "en": "cat",
+   "emoji": "🐱",
+   "category": "animals",
+   "where": [
+    "indoor"
+   ],
+   "prompts": [
+    "cat"
+   ],
+   "t": {
+    "zh": {
+     "w": "cat-zh",
+     "r": "cat-r"
+    },
+    "es": {
+     "w": "cat-es"
+    },
+    "fr": {
+     "w": "cat-fr"
+    },
+    "ja": {
+     "w": "cat-ja",
+     "r": "cat-r"
+    },
+    "ko": {
+     "w": "cat-ko",
+     "r": "cat-r"
+    },
+    "it": {
+     "w": "cat-it"
+    }
+   }
+  },
+  {
+   "id": "dog",
+   "en": "dog",
+   "emoji": "🐶",
+   "category": "animals",
+   "where": [
+    "indoor"
+   ],
+   "prompts": [
+    "dog"
+   ],
+   "t": {
+    "zh": {
+     "w": "dog-zh",
+     "r": "dog-r"
+    },
+    "es": {
+     "w": "dog-es"
+    },
+    "fr": {
+     "w": "dog-fr"
+    },
+    "ja": {
+     "w": "dog-ja",
+     "r": "dog-r"
+    },
+    "ko": {
+     "w": "dog-ko",
+     "r": "dog-r"
+    },
+    "it": {
+     "w": "dog-it"
+    }
+   }
+  },
+  {
+   "id": "cow",
+   "en": "cow",
+   "emoji": "🐮",
+   "category": "animals",
+   "where": [
+    "indoor"
+   ],
+   "prompts": [
+    "cow"
+   ],
+   "t": {
+    "zh": {
+     "w": "cow-zh",
+     "r": "cow-r"
+    },
+    "es": {
+     "w": "cow-es"
+    },
+    "fr": {
+     "w": "cow-fr"
+    },
+    "ja": {
+     "w": "cow-ja",
+     "r": "cow-r"
+    },
+    "ko": {
+     "w": "cow-ko",
+     "r": "cow-r"
+    },
+    "it": {
+     "w": "cow-it"
+    }
+   }
+  },
+  {
+   "id": "car",
+   "en": "car",
+   "emoji": "🚗",
+   "category": "transport",
+   "where": [
+    "indoor"
+   ],
+   "prompts": [
+    "car"
+   ],
+   "t": {
+    "zh": {
+     "w": "car-zh",
+     "r": "car-r"
+    },
+    "es": {
+     "w": "car-es"
+    },
+    "fr": {
+     "w": "car-fr"
+    },
+    "ja": {
+     "w": "car-ja",
+     "r": "car-r"
+    },
+    "ko": {
+     "w": "car-ko",
+     "r": "car-r"
+    },
+    "it": {
+     "w": "car-it"
+    }
+   }
+  },
+  {
+   "id": "bus",
+   "en": "bus",
+   "emoji": "🚌",
+   "category": "transport",
+   "where": [
+    "indoor"
+   ],
+   "prompts": [
+    "bus"
+   ],
+   "t": {
+    "zh": {
+     "w": "bus-zh",
+     "r": "bus-r"
+    },
+    "es": {
+     "w": "bus-es"
+    },
+    "fr": {
+     "w": "bus-fr"
+    },
+    "ja": {
+     "w": "bus-ja",
+     "r": "bus-r"
+    },
+    "ko": {
+     "w": "bus-ko",
+     "r": "bus-r"
+    },
+    "it": {
+     "w": "bus-it"
+    }
+   }
+  },
+  {
+   "id": "bicycle",
+   "en": "bicycle",
+   "emoji": "🚲",
+   "category": "transport",
+   "where": [
+    "indoor"
+   ],
+   "prompts": [
+    "bicycle"
+   ],
+   "t": {
+    "zh": {
+     "w": "bicycle-zh",
+     "r": "bicycle-r"
+    },
+    "es": {
+     "w": "bicycle-es"
+    },
+    "fr": {
+     "w": "bicycle-fr"
+    },
+    "ja": {
+     "w": "bicycle-ja",
+     "r": "bicycle-r"
+    },
+    "ko": {
+     "w": "bicycle-ko",
+     "r": "bicycle-r"
+    },
+    "it": {
+     "w": "bicycle-it"
+    }
+   }
+  },
+  {
+   "id": "tree",
+   "en": "tree",
+   "emoji": "🌳",
+   "category": "nature",
+   "where": [
+    "indoor"
+   ],
+   "prompts": [
+    "tree"
+   ],
+   "t": {
+    "zh": {
+     "w": "tree-zh",
+     "r": "tree-r"
+    },
+    "es": {
+     "w": "tree-es"
+    },
+    "fr": {
+     "w": "tree-fr"
+    },
+    "ja": {
+     "w": "tree-ja",
+     "r": "tree-r"
+    },
+    "ko": {
+     "w": "tree-ko",
+     "r": "tree-r"
+    },
+    "it": {
+     "w": "tree-it"
+    }
+   }
+  },
+  {
+   "id": "flower",
+   "en": "flower",
+   "emoji": "🌸",
+   "category": "nature",
+   "where": [
+    "indoor"
+   ],
+   "prompts": [
+    "flower"
+   ],
+   "t": {
+    "zh": {
+     "w": "flower-zh",
+     "r": "flower-r"
+    },
+    "es": {
+     "w": "flower-es"
+    },
+    "fr": {
+     "w": "flower-fr"
+    },
+    "ja": {
+     "w": "flower-ja",
+     "r": "flower-r"
+    },
+    "ko": {
+     "w": "flower-ko",
+     "r": "flower-r"
+    },
+    "it": {
+     "w": "flower-it"
+    }
+   }
+  },
+  {
+   "id": "ball",
+   "en": "ball",
+   "emoji": "⚽",
+   "category": "toys",
+   "where": [
+    "indoor"
+   ],
+   "prompts": [
+    "ball"
+   ],
+   "t": {
+    "zh": {
+     "w": "ball-zh",
+     "r": "ball-r"
+    },
+    "es": {
+     "w": "ball-es"
+    },
+    "fr": {
+     "w": "ball-fr"
+    },
+    "ja": {
+     "w": "ball-ja",
+     "r": "ball-r"
+    },
+    "ko": {
+     "w": "ball-ko",
+     "r": "ball-r"
+    },
+    "it": {
+     "w": "ball-it"
+    }
+   }
+  },
+  {
+   "id": "book",
+   "en": "book",
+   "emoji": "📖",
+   "category": "toys",
+   "where": [
+    "indoor"
+   ],
+   "prompts": [
+    "book"
+   ],
+   "t": {
+    "zh": {
+     "w": "book-zh",
+     "r": "book-r"
+    },
+    "es": {
+     "w": "book-es"
+    },
+    "fr": {
+     "w": "book-fr"
+    },
+    "ja": {
+     "w": "book-ja",
+     "r": "book-r"
+    },
+    "ko": {
+     "w": "book-ko",
+     "r": "book-r"
+    },
+    "it": {
+     "w": "book-it"
+    }
+   }
+  },
+  {
+   "id": "shoe",
+   "en": "shoe",
+   "emoji": "👟",
+   "category": "clothes",
+   "where": [
+    "indoor"
+   ],
+   "prompts": [
+    "shoe"
+   ],
+   "t": {
+    "zh": {
+     "w": "shoe-zh",
+     "r": "shoe-r"
+    },
+    "es": {
+     "w": "shoe-es"
+    },
+    "fr": {
+     "w": "shoe-fr"
+    },
+    "ja": {
+     "w": "shoe-ja",
+     "r": "shoe-r"
+    },
+    "ko": {
+     "w": "shoe-ko",
+     "r": "shoe-r"
+    },
+    "it": {
+     "w": "shoe-it"
+    }
+   }
+  },
+  {
+   "id": "hat",
+   "en": "hat",
+   "emoji": "🧢",
+   "category": "clothes",
+   "where": [
+    "indoor"
+   ],
+   "prompts": [
+    "hat"
+   ],
+   "t": {
+    "zh": {
+     "w": "hat-zh",
+     "r": "hat-r"
+    },
+    "es": {
+     "w": "hat-es"
+    },
+    "fr": {
+     "w": "hat-fr"
+    },
+    "ja": {
+     "w": "hat-ja",
+     "r": "hat-r"
+    },
+    "ko": {
+     "w": "hat-ko",
+     "r": "hat-r"
+    },
+    "it": {
+     "w": "hat-it"
+    }
+   }
+  },
+  {
+   "id": "clock",
+   "en": "clock",
+   "emoji": "⏰",
+   "category": "home",
+   "where": [
+    "indoor"
+   ],
+   "prompts": [
+    "clock"
+   ],
+   "t": {
+    "zh": {
+     "w": "clock-zh",
+     "r": "clock-r"
+    },
+    "es": {
+     "w": "clock-es"
+    },
+    "fr": {
+     "w": "clock-fr"
+    },
+    "ja": {
+     "w": "clock-ja",
+     "r": "clock-r"
+    },
+    "ko": {
+     "w": "clock-ko",
+     "r": "clock-r"
+    },
+    "it": {
+     "w": "clock-it"
+    }
+   }
+  },
+  {
+   "id": "door",
+   "en": "door",
+   "emoji": "🚪",
+   "category": "home",
+   "where": [
+    "indoor"
+   ],
+   "prompts": [
+    "door"
+   ],
+   "t": {
+    "zh": {
+     "w": "door-zh",
+     "r": "door-r"
+    },
+    "es": {
+     "w": "door-es"
+    },
+    "fr": {
+     "w": "door-fr"
+    },
+    "ja": {
+     "w": "door-ja",
+     "r": "door-r"
+    },
+    "ko": {
+     "w": "door-ko",
+     "r": "door-r"
+    },
+    "it": {
+     "w": "door-it"
+    }
+   }
+  },
+  {
+   "id": "bottle",
+   "en": "bottle",
+   "emoji": "🍼",
+   "category": "kitchen",
+   "where": [
+    "indoor"
+   ],
+   "prompts": [
+    "bottle"
+   ],
+   "t": {
+    "zh": {
+     "w": "bottle-zh",
+     "r": "bottle-r"
+    },
+    "es": {
+     "w": "bottle-es"
+    },
+    "fr": {
+     "w": "bottle-fr"
+    },
+    "ja": {
+     "w": "bottle-ja",
+     "r": "bottle-r"
+    },
+    "ko": {
+     "w": "bottle-ko",
+     "r": "bottle-r"
+    },
+    "it": {
+     "w": "bottle-it"
+    }
+   }
+  }
+ ]
+}

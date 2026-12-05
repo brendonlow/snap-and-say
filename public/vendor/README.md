@@ -1,0 +1,17 @@
+# Vendored runtime
+
+Everything the on-device recogniser needs to run, copied unmodified from `node_modules`; nothing is loaded from a CDN.
+
+| file | what | source |
+|---|---|---|
+| `ort/ort.wasm.min.mjs` | ONNX Runtime Web, WASM-only ES module build (JS API) | `onnxruntime-web/dist/ort.wasm.min.mjs` |
+| `ort/ort-wasm-simd-threaded.mjs` | Emscripten loader for the WASM runtime | `onnxruntime-web/dist/ort-wasm-simd-threaded.mjs` |
+| `ort/ort-wasm-simd-threaded.wasm` | The runtime itself (14.3 MB). Used single-threaded (`numThreads = 1`), so no SharedArrayBuffer / COOP+COEP is needed. | `onnxruntime-web/dist/ort-wasm-simd-threaded.wasm` |
+
+- Version: `onnxruntime-web` 1.31.0-dev.20260914-8d85527a0 (the exact build `@huggingface/transformers` 4.3.2 depends on), commit 8d85527a010e294a26b274749f74294b2a32cec5.
+- Licence: MIT, (c) Microsoft Corporation (see the header in `ort.wasm.min.mjs`; package.json `license: MIT`).
+- `@huggingface/transformers` (Apache-2.0, v4.3.2) is NOT shipped to the browser: it is only used in Node by `tools/build-embeddings.mjs` to compute the text embeddings. Preprocessing and scoring in the browser are small hand-written modules in `js/ondevice/`.
+- The WebGPU build (`ort.webgpu.min.mjs` + `ort-wasm-simd-threaded.jsep.{mjs,wasm}`, 28 MB extra) is deliberately not vendored; see the README.
+- Refresh: `cp node_modules/onnxruntime-web/dist/{ort.wasm.min.mjs,ort-wasm-simd-threaded.mjs,ort-wasm-simd-threaded.wasm} public/vendor/ort/`.
+
+Model weights are in `../model/` (MobileCLIP-S1 vision encoder, Apple, `apple-amlr` licence per the upstream model card, ONNX export by Xenova on Hugging Face; check the licence terms suit your distribution).
