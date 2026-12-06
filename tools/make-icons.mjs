@@ -1,5 +1,5 @@
 // Draws the app icon (same artwork as the inline SVG icon in public/index.html) to real PNG files with headless Chrome:
-//   node tools/make-icons.mjs        ->  public/icons/icon-180.png, icon-192.png, icon-512.png
+//   node tools/make-icons.mjs        ->  public/icons/icon-152.png, icon-167.png, icon-180.png, icon-192.png, icon-512.png
 // Full-bleed square, artwork inside the central 80% so it also works as a maskable icon. No dependencies.
 import { spawnSync } from 'node:child_process';
 import { mkdtempSync, writeFileSync, copyFileSync, mkdirSync, readFileSync, rmSync, existsSync } from 'node:fs';
@@ -22,7 +22,7 @@ const svg = (px) => `<!doctype html><meta charset="utf-8"><style>html,body{margi
 mkdirSync(OUT, { recursive: true });
 const tmp = mkdtempSync(path.join(tmpdir(), 'snapsay-icons-'));
 try {
-  for (const px of [180, 192, 512]) {
+  for (const px of [152, 167, 180, 192, 512]) {
     const html = path.join(tmp, `i${px}.html`);
     const png = path.join(tmp, `i${px}.png`);
     writeFileSync(html, svg(px));

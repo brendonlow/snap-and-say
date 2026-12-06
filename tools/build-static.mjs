@@ -78,7 +78,7 @@ await writeFile(path.join(DIST, '.nojekyll'), '');
 let html = await readFile(path.join(DIST, 'index.html'), 'utf8');
 const touch = /<link rel="apple-touch-icon"[^>]*>/;
 if (!touch.test(html) || !html.includes('<script src="config.js"></script>')) fail('public/index.html no longer has the apple-touch-icon link or the config.js script the build rewrites');
-html = html.replace(touch, '<link rel="apple-touch-icon" href="icons/icon-180.png">\n<link rel="manifest" href="manifest.webmanifest">');
+html = html.replace(touch, '<link rel="apple-touch-icon" sizes="152x152" href="icons/icon-152.png">\n<link rel="apple-touch-icon" sizes="167x167" href="icons/icon-167.png">\n<link rel="apple-touch-icon" href="icons/icon-180.png">\n<link rel="manifest" href="manifest.webmanifest">');
 await writeFile(path.join(DIST, 'index.html'), html);
 
 // ---- 3. version + service worker ------------------------------------------------------------------------------------------

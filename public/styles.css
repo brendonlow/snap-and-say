@@ -235,6 +235,7 @@ h1, h2, p { margin: 0; }
 .overlay-inline .center-col { flex: none; }
 
 /* ---- reveal / result ---- */
+.reveal-body { display: contents; } /* two panes on landscape tablets only, see the end of this file */
 .reveal { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding-top: 6px; }
 .wordbtn { background: none; border: 0; padding: 4px 10px; display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; min-height: 64px; max-width: 100%; }
 .wordbtn .word { transition: transform .11s ease-out; }
@@ -355,10 +356,6 @@ h1, h2, p { margin: 0; }
   .snap-ico { font-size: 70px; }
   .btn-tall { min-height: 90px; }
 }
-@media (min-width: 600px) {
-  #app { max-width: 480px; margin: 0 auto; border-inline: 3px solid var(--ink); background: var(--paper); }
-  .overlay, .notice { max-width: 480px; margin: 0 auto; }
-}
 .more { margin-top: 8px; font-size: 16px; font-weight: 800; color: var(--muted); text-align: center; }
 #album-empty { margin-top: 20px; }
 .chip-wide { flex: 1; justify-content: center; font-size: 22px; }
@@ -402,3 +399,302 @@ h1, h2, p { margin: 0; }
 .sc-code b { font-size: 34px; letter-spacing: 1px; }
 .sc-row { white-space: pre-wrap; }
 .say-status .hint-card { margin-top: 6px; }
+
+/* =====================================================================================================================================
+   Tablets and wide screens (iPad portrait / landscape, a phone held sideways). Phones narrower than 600 px keep the layout above
+   exactly as it is (that includes iPad Split View / Slide Over). Breakpoints by available width and orientation, never device sniffing:
+     min-width 600px                       no 480 px column; fluid type, targets and stickers (clamp() on vmin)
+     min-width 600px + portrait            same vertical flow as the phone, larger, content capped and centred
+     min-width 600px + landscape           two-pane screens (reveal, say it, quests, home), shutter on the right edge
+     min-width 600px + max-height 500px    a phone held sideways: compact sizes, everything still reachable (screens scroll)
+   ===================================================================================================================================== */
+@media (min-width: 600px) {
+  :root {
+    --wrap: 780px;
+    --pad: clamp(16px, 3vmin, 28px);
+    --gap: clamp(14px, 2.4vmin, 26px);
+    --fs-title: clamp(40px, 5.4vmin, 60px);
+    --fs-word: clamp(64px, 9.5vmin, 96px);
+    --fs-rom: clamp(30px, 4.2vmin, 44px);
+    --fs-en: clamp(22px, 2.8vmin, 30px);
+    --fs-btn: clamp(24px, 3vmin, 32px);
+    --h-btn: clamp(72px, 8.4vmin, 92px);
+    --h-tap: clamp(64px, 8vmin, 80px);
+    --stk: min(46vmin, 480px);
+    --snap: min(54vmin, 480px);
+    --shutter: clamp(96px, 12vmin, 128px);
+  }
+  .screen {
+    gap: var(--gap);
+    padding-top: calc(var(--sat) + var(--pad));
+    padding-bottom: calc(var(--sab) + var(--pad));
+    padding-left: max(calc(var(--sal) + var(--pad)), calc((100% - var(--wrap)) / 2));
+    padding-right: max(calc(var(--sar) + var(--pad)), calc((100% - var(--wrap)) / 2));
+  }
+  .screen-snap { padding: 0; gap: 0; }
+  .screen-album, .screen-result { --wrap: 1000px; }
+
+  /* type */
+  .title { font-size: var(--fs-title); }
+  .title.small { font-size: calc(var(--fs-title) * .8); }
+  .word { font-size: var(--fs-word); }
+  .rom { font-size: var(--fs-rom); }
+  .en { font-size: var(--fs-en); }
+  .big-emoji { font-size: clamp(88px, 11vmin, 130px); }
+  .big-emoji.xl, .bi.xl { font-size: clamp(96px, 12vmin, 140px); }
+  .bi { font-size: clamp(52px, 6vmin, 72px); }
+  .spk { font-size: 40px; }
+  .sheet-p { font-size: clamp(22px, 2.6vmin, 28px); }
+
+  /* buttons and controls */
+  .btn { min-height: var(--h-btn); font-size: var(--fs-btn); padding: 12px 30px; gap: 14px; border-radius: 28px; }
+  .btn-big { min-height: calc(var(--h-btn) * 1.15); font-size: calc(var(--fs-btn) * 1.2); }
+  .btn-tall { min-height: calc(var(--h-btn) * 1.6); }
+  .btn-tall-xl { min-height: clamp(220px, 30vmin, 340px); font-size: clamp(44px, 5.6vmin, 64px); }
+  .iconbtn { width: var(--h-tap); height: var(--h-tap); font-size: 34px; border-radius: 24px; }
+  .link { min-height: 72px; font-size: clamp(22px, 2.6vmin, 28px); padding: 0 24px; }
+  .chip { min-height: 56px; font-size: clamp(22px, 2.6vmin, 28px); padding: 4px 22px; }
+  .chip-btn { min-height: var(--h-tap); font-size: 34px; }
+  .chip-av { font-size: 42px; }
+  .chip-wide { font-size: clamp(24px, 3vmin, 30px); }
+  .input { min-height: var(--h-btn); font-size: clamp(28px, 3.4vmin, 36px); border-radius: 24px; padding: 8px 24px; }
+  .row2, .actions { gap: var(--gap); }
+  .progress { height: 24px; }
+  .lbl { font-size: 20px; }
+
+  /* stickers */
+  .sticker-xl, .sticker-lg { width: var(--stk); height: var(--stk); }
+  .sticker-md { width: clamp(180px, 30vmin, 320px); height: clamp(180px, 30vmin, 320px); }
+  .sticker-sm { width: clamp(120px, 16vmin, 180px); height: clamp(120px, 16vmin, 180px); }
+  .sticker-xl .sticker-emoji, .sticker-lg .sticker-emoji { font-size: clamp(130px, 20vmin, 230px); }
+  .sticker-md .sticker-emoji { font-size: clamp(100px, 14vmin, 150px); }
+  .sticker-grid .sticker-emoji { font-size: clamp(52px, 8vmin, 84px); }
+  .emoji-badge { width: clamp(80px, 10vmin, 112px); height: clamp(80px, 10vmin, 112px); font-size: clamp(46px, 6vmin, 64px); right: -18px; bottom: -14px; }
+  .stars .star { font-size: 44px; }
+  .stars.lg .star { font-size: 60px; }
+  .stars.xl .star, .result-stars .stars.xl .star { font-size: clamp(76px, 11vmin, 116px); }
+  .stars.xs .star { font-size: clamp(20px, 2.6vmin, 28px); }
+
+  /* who / add */
+  .grid2 { grid-template-columns: repeat(auto-fit, minmax(clamp(190px, 26vmin, 280px), 300px)); justify-content: center; gap: 28px 24px; }
+  .tile { min-height: clamp(200px, 28vmin, 300px); }
+  .avatar { font-size: clamp(88px, 12vmin, 130px); }
+  .avatar.sm { font-size: clamp(72px, 9vmin, 100px); }
+  .avatar.plus { font-size: clamp(80px, 11vmin, 120px); }
+  .tname { font-size: clamp(28px, 3.4vmin, 38px); }
+  .tsub { font-size: clamp(20px, 2.4vmin, 26px); }
+  .cog { width: 68px; height: 68px; font-size: 30px; top: -12px; right: -12px; }
+  .avatars { grid-template-columns: repeat(8, 1fr); gap: 12px; }
+  .avbtn { min-height: clamp(76px, 9vmin, 96px); font-size: clamp(44px, 5.6vmin, 58px); }
+  .langs { grid-template-columns: repeat(auto-fill, minmax(clamp(210px, 28vmin, 260px), 1fr)); gap: 14px; }
+  .langbtn { min-height: clamp(84px, 9.6vmin, 104px); padding: 8px 18px; }
+  .flag { font-size: 44px; }
+  .lname { font-size: 26px; }
+  .lsub { font-size: 16px; padding-left: 56px; margin-top: -8px; }
+
+  /* home */
+  .snapbtn { width: var(--snap); }
+  .snap-ico { font-size: clamp(110px, 17vmin, 180px); }
+  .snap-txt { font-size: clamp(52px, 7.4vmin, 88px); }
+  .stats { gap: 16px; }
+  .modelbar { position: fixed; z-index: 30; left: 50%; transform: translateX(-50%); bottom: calc(var(--sab) + 16px); width: min(640px, calc(100% - 32px)); padding: 16px 20px; }
+  .mb-title, .mb-err-title { font-size: 28px; }
+  .mb-small, .mb-detail { font-size: 17px; }
+  .mb-reason { font-size: 21px; }
+
+  /* snap */
+  .shutter { width: var(--shutter); height: var(--shutter); }
+  .shutter span { width: 71%; height: 71%; }
+  .snap-bottom { padding-bottom: calc(var(--sab) + 40px); }
+  .snap-top { gap: 16px; padding-top: calc(var(--sat) + 20px); padding-left: calc(var(--sal) + 24px); }
+  .quest-chip { font-size: clamp(28px, 3.4vmin, 38px); padding: 10px 22px; }
+  .dot { width: 32px; height: 32px; }
+  .dot.lg { width: 44px; height: 44px; }
+  .snap-fallback { left: 50%; right: auto; width: min(560px, calc(100% - 48px)); transform: translate(-50%, -50%); padding: 36px 28px; }
+  .thinking { gap: clamp(18px, 4vmin, 40px); }
+  .think-photo { width: min(40vmin, 480px); padding: 14px; }
+  .think-dots i { width: 28px; height: 28px; }
+  .think-lens { font-size: clamp(60px, 9vmin, 110px); top: calc(50% - 26vmin); }
+  .overlay-inline { align-items: center; padding: 28px; }
+  .overlay-inline > * { width: min(100%, 640px); }
+
+  /* reveal / pickers */
+  .reveal { gap: 14px; }
+  .wordbtn { min-height: 72px; }
+  .mini-photo { padding: 8px 0; }
+  .guess-grid { grid-template-columns: repeat(3, minmax(0, 260px)); justify-content: center; gap: 20px; }
+  .grid3 { grid-template-columns: repeat(auto-fill, minmax(clamp(130px, 17vmin, 200px), 1fr)); gap: 18px; }
+  .guess { min-height: clamp(190px, 25vmin, 270px); }
+  .gem { font-size: clamp(80px, 11vmin, 120px); }
+  .gem.sm { font-size: clamp(52px, 7vmin, 72px); }
+  .gen { font-size: clamp(22px, 2.8vmin, 30px); }
+  .gen.sm { font-size: clamp(18px, 2.2vmin, 24px); }
+  .pick { min-height: clamp(120px, 15vmin, 170px); }
+  .cat-h { font-size: clamp(28px, 3.4vmin, 38px); margin: 14px 0 14px; }
+  .cat-n { font-size: clamp(20px, 2.4vmin, 26px); }
+
+  /* say it */
+  .micbtn { width: clamp(140px, 18vmin, 190px); height: clamp(140px, 18vmin, 190px); font-size: clamp(64px, 8vmin, 88px); }
+  .say-msg { font-size: clamp(30px, 3.8vmin, 42px); }
+  .say-heard { font-size: clamp(20px, 2.4vmin, 26px); }
+  .say-sub { font-size: clamp(20px, 2.4vmin, 26px); }
+  .hint-card { font-size: clamp(19px, 2.2vmin, 24px); padding: 18px 22px; }
+  .say-status { gap: var(--gap); }
+  .say-head { gap: clamp(14px, 2.4vmin, 24px); }
+
+  /* album */
+  .album-cat, .pick-cat { padding: 8px 12px 14px; margin: -8px -12px 0; } /* content-visibility clips paint to the box: leave room for the sticker outlines and hard shadows */
+  .album { gap: 14px; }
+  .album .grid3 { grid-template-columns: repeat(auto-fill, minmax(clamp(120px, 14vmin, 190px), 1fr)); gap: 20px 18px; }
+  .q { font-size: clamp(56px, 8vmin, 84px); }
+  .more { font-size: clamp(20px, 2.4vmin, 26px); }
+
+  /* quests */
+  .quest-card { padding: clamp(24px, 4vmin, 44px) 24px; gap: var(--gap); }
+  .quest-kind { font-size: clamp(26px, 3vmin, 34px); }
+  .hint-box { min-height: clamp(150px, 20vmin, 220px); }
+  .swatch { width: clamp(130px, 18vmin, 190px); height: clamp(130px, 18vmin, 190px); }
+  .swatch.sm { width: 80px; height: 80px; }
+  .saw { font-size: clamp(32px, 4vmin, 44px); }
+  .sum-stars { font-size: clamp(72px, 10vmin, 110px); }
+  .sum-sub { font-size: clamp(26px, 3vmin, 34px); }
+  .qdots i { width: 26px; height: 26px; }
+  .place-col { gap: clamp(22px, 4vmin, 40px); }
+
+  /* sheets, notices, error cards, celebration: centred with a max width instead of full-width phone sheets */
+  .overlay.modal { align-items: center; justify-content: center; padding: calc(var(--sat) + 20px) calc(var(--sar) + 20px) calc(var(--sab) + 20px) calc(var(--sal) + 20px); }
+  .sheet { width: min(100%, 680px); max-height: 100%; border-radius: 28px; box-shadow: 0 6px 0 var(--ink); padding: 30px 30px 32px; gap: 18px; }
+  .sheet-title { font-size: clamp(32px, 4vmin, 44px); }
+  .sheet.enlarged { width: min(100%, 640px); }
+  .enlarged .x { width: 68px; height: 68px; top: 16px; right: 16px; }
+  .gate-q { font-size: clamp(64px, 8vmin, 88px); }
+  .gate-row .btn { font-size: 44px; min-height: 92px; }
+  .sc-info { font-size: 20px; }
+  .sc-result { font-size: 22px; }
+  .sc-note { font-size: 18px; }
+  .sc-row { font-size: 15px; }
+  .sc-prompt { font-size: 36px; }
+  .sc-verdict { font-size: 32px; }
+  .sc-code { font-size: 26px; }
+  .sc-code b { font-size: 40px; }
+  .notice { left: 16px; right: 16px; max-width: 700px; margin: 0 auto; top: calc(var(--sat) + 16px); padding: 20px 84px 20px 24px; font-size: clamp(20px, 2.4vmin, 25px); }
+  .notice-x { width: 68px; height: 68px; font-size: 28px; }
+  .errcard { max-width: 680px; width: 100%; margin-inline: auto; padding: 36px 30px; gap: 18px; }
+  .err-title { font-size: clamp(36px, 4.4vmin, 48px); }
+  .err-msg { font-size: clamp(22px, 2.6vmin, 28px); }
+  .pop { padding: 34px 48px; }
+  .pop-emoji { font-size: clamp(110px, 16vmin, 170px); }
+  .pop-title { font-size: clamp(44px, 6vmin, 68px); }
+  .confetti i { width: 16px; height: 24px; }
+}
+
+/* ---- tablet portrait: the phone's vertical flow, larger, content capped and centred ---- */
+@media (min-width: 600px) and (orientation: portrait) {
+  :root { --wrap: 780px; }
+  .screen-album, .screen-result { --wrap: 1000px; }
+  .snapbtn { margin: auto; }
+  .screen-result .actions, .screen-say .actions, .screen-quests .actions, .screen-home .row2 { width: 100%; max-width: 640px; align-self: center; }
+  .screen-quests .quest-card, .screen-say .say-status { align-self: stretch; }
+}
+
+/* ---- landscape (tablets, and phones held sideways): two panes where it helps ---- */
+@media (min-width: 600px) and (orientation: landscape) {
+  :root { --wrap: 1100px; --snap: min(50vmin, 460px); --stk: min(52vmin, 480px); }
+  .screen-who, .screen-add { --wrap: 900px; }
+  .screen-album, .screen-result { --wrap: 1240px; }
+  .screen-home, .screen-say, .screen-quests { --wrap: 1240px; }
+
+  /* the back button floats over the top-left of a two-pane screen instead of taking a whole row */
+  .is-reveal > .topbar, .screen-say > .topbar, .screen-quests > .topbar {
+    position: absolute; top: calc(var(--sat) + var(--pad)); left: calc(var(--sal) + var(--pad)); right: calc(var(--sar) + var(--pad)); pointer-events: none; z-index: 3;
+  }
+  .is-reveal > .topbar > *, .screen-say > .topbar > *, .screen-quests > .topbar > * { pointer-events: auto; }
+
+  /* home: SNAP on the left, stats + Quests + Album beside it */
+  .screen-home { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: calc(var(--gap) * 2); align-content: center; align-items: center; }
+  .screen-home > .topbar, .screen-home > .hello, .screen-home > .modelbar { grid-column: 1 / -1; }
+  .screen-home > .snapbtn { grid-column: 1; grid-row: span 2; justify-self: center; margin: 0; }
+  .screen-home > .stats { grid-column: 2; align-self: end; }
+  .screen-home > .row2 { grid-column: 2; flex-direction: column; align-self: start; }
+  .screen-home .btn-tall { flex-direction: row; min-height: calc(var(--h-btn) * 1.35); gap: 18px; }
+
+  /* snap: the shutter on the right edge, vertically centred (thumb reach) */
+  .snap-bottom { top: 0; bottom: 0; left: auto; right: 0; width: auto; align-items: center; padding: 0 calc(var(--sar) + 28px) 0 0; }
+
+  /* reveal: photo left, word + buttons right */
+  .is-reveal { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); align-items: center; }
+  .reveal-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: calc(var(--gap) * 2); row-gap: 10px; align-content: center; align-items: center; grid-row: 1; grid-column: 1; }
+  .reveal-body > .reveal { display: contents; }
+  .reveal .sticker-wrap { grid-column: 1; grid-row: 1 / span 3; justify-self: center; align-self: center; }
+  .reveal .wordbtn { grid-column: 2; grid-row: 1; justify-self: center; text-align: center; }
+  .reveal .en { grid-column: 2; grid-row: 2; justify-self: center; text-align: center; }
+  .reveal-body > .actions { grid-column: 2; grid-row: 3; margin-top: 0; padding-top: 6px; width: 100%; max-width: 560px; justify-self: center; }
+
+  /* say it: sticker + word left, mic / stars / buttons right */
+  .screen-say { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); column-gap: calc(var(--gap) * 2); align-items: center; }
+  .screen-say > .say-head { grid-column: 1; grid-row: 1; padding-top: 0; }
+  .screen-say > .say-status { grid-column: 2; grid-row: 1; flex: none; justify-content: center; padding-top: 0; }
+  .say-status .actions { max-width: 520px; margin-inline: auto; }
+
+  /* quests: the card on the left, the action buttons on the right */
+  .screen-quests { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: calc(var(--gap) * 2); align-content: center; align-items: center; }
+  .screen-quests > .title, .screen-quests > .place-col { grid-column: 1 / -1; }
+  .screen-quests > .place-col { flex-direction: row; justify-content: center; padding-bottom: 0; }
+  .screen-quests > .place-col > .btn { flex: 1; max-width: 460px; }
+  .screen-quests > .quest-card { grid-column: 1; }
+  .screen-quests > .actions { grid-column: 2; margin-top: 0; max-width: 560px; width: 100%; justify-self: center; }
+
+  /* the enlarged sticker: photo left, word and buttons right */
+  .sheet.enlarged { width: min(100%, 980px); display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 36px; align-items: center; justify-items: center; }
+  .sheet.enlarged > .sticker { grid-column: 1; grid-row: 1 / span 5; margin: 0; }
+  .sheet.enlarged > :not(.sticker):not(.x) { grid-column: 2; }
+  .sheet.enlarged > .x { grid-column: 2; }
+  .enlarged .btn { width: 100%; }
+}
+
+/* ---- a phone held sideways (short): compact, nothing unreachable (screens scroll when they must) ---- */
+@media (min-width: 600px) and (max-height: 500px) {
+  :root {
+    --pad: 12px; --gap: 10px;
+    --fs-title: 30px; --fs-word: 46px; --fs-rom: 24px; --fs-en: 18px; --fs-btn: 20px;
+    --h-btn: 54px; --h-tap: 52px; --stk: min(44vmin, 190px); --snap: min(46vmin, 180px); --shutter: 88px;
+  }
+  .sticker-md { width: min(36vmin, 150px); height: min(36vmin, 150px); }
+  .sticker-sm { width: 90px; height: 90px; }
+  .btn { padding: 8px 20px; border-radius: 22px; }
+  .link { min-height: 52px; font-size: 20px; }
+  .chip, .chip-btn { min-height: 48px; font-size: 22px; }
+  .chip-av { font-size: 32px; }
+  .big-emoji { font-size: 60px; }
+  .snap-ico { font-size: 60px; }
+  .snap-txt { font-size: 34px; }
+  .avatar.sm { font-size: 44px; }
+  .micbtn { width: 96px; height: 96px; font-size: 48px; }
+  .say-msg { font-size: 24px; }
+  .say-heard, .say-sub { font-size: 16px; }
+  .stars.xl .star, .result-stars .stars.xl .star { font-size: 52px; }
+  .emoji-badge { width: 56px; height: 56px; font-size: 32px; right: -10px; bottom: -8px; }
+  .quest-card { padding: 16px; gap: 8px; }
+  .hint-box { min-height: 90px; }
+  .btn-tall-xl { min-height: 150px; font-size: 36px; }
+  .btn-tall { min-height: 64px; }
+  .bi.xl { font-size: 64px; }
+  .swatch { width: 80px; height: 80px; }
+  .saw { font-size: 24px; }
+  .sum-stars { font-size: 56px; }
+  .pop-emoji { font-size: 80px; }
+  .pop-title { font-size: 36px; }
+  .gem { font-size: 56px; }
+  .guess { min-height: 130px; }
+  .tile { min-height: 140px; }
+  .avatar { font-size: 56px; }
+  .avbtn { min-height: 56px; font-size: 32px; }
+  .langbtn { min-height: 64px; }
+  .reveal-body > .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding-top: 0; }
+  .reveal-body > .actions > .row2, .reveal-body > .actions > #btn-say { grid-column: 1 / -1; }
+  .reveal-body > .actions > .row2 { gap: 8px; }
+  .sheet { padding: 20px; gap: 12px; }
+  .sheet.enlarged > .sticker { width: 170px; height: 170px; }
+  .think-photo { width: min(40vmin, 200px); }
+  .think-lens { display: none; }
+}
