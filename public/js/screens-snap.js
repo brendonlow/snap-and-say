@@ -69,6 +69,10 @@ export async function snapScreen(el) {
     }
   };
 
+  // Rotating the iPad: the preview is object-fit: cover so it always fills the new shape; Safari can pause a video across the resize.
+  const onResize = () => { if (cameraOn && !frozen && video.paused) video.play().catch(() => {}); };
+  window.addEventListener('resize', onResize);
+  window.addEventListener('orientationchange', onResize);
   const onVis = () => {
     if (document.hidden) { stopCamera(); cameraOn = false; shutter.disabled = true; } else if (!frozen) start();
   };
@@ -140,6 +144,8 @@ export async function snapScreen(el) {
     if (unsubModel) unsubModel();
     document.removeEventListener('visibilitychange', onVis);
     window.removeEventListener('pagehide', stopCamera);
+    window.removeEventListener('resize', onResize);
+    window.removeEventListener('orientationchange', onResize);
   };
 }
 
@@ -194,6 +200,7 @@ export async function resultScreen(el) {
 
   function draw() {
     if (dead) return;
+    el.classList.toggle('is-reveal', R.view === 'reveal'); // CSS hook: the reveal is a two-pane layout on landscape tablets
     if (R.view === 'reveal') el.replaceChildren(...revealView());
     else if (R.view === 'picker') el.replaceChildren(...pickerView());
     else el.replaceChildren(...unsureView());
@@ -205,7 +212,8 @@ export async function resultScreen(el) {
     const photo = R.url;
     return [
       h('div', { class: 'topbar' }, homeBtn()),
-      h('div', { class: 'reveal' },
+      // .reveal-body only exists so a landscape tablet can lay the photo and the word/buttons out as two panes; on phones and tablet portrait it is display: contents.
+      h('div', { class: 'reveal-body' }, h('div', { class: 'reveal' },
         h('div', { class: 'sticker-wrap' },
           sticker({ photo, emoji: w.emoji, id: w.id, cls: 'sticker-xl pop-in' }),
           h('span', { class: 'emoji-badge' }, w.emoji)),
@@ -219,7 +227,7 @@ export async function resultScreen(el) {
           h('button', { class: 'btn btn-white', type: 'button', id: 'btn-slow', onclick: () => speakIt(0.6) }, '🐢 Slow')),
         h('button', { class: 'btn btn-coral btn-big', type: 'button', id: 'btn-say', onclick: () => go('say', w.id) }, '🎤 Say it!'),
         h('button', { class: 'btn btn-teal', type: 'button', id: 'btn-next', onclick: () => { S.snapCtx = { mode: 'free' }; go('snap', null, true); } }, '📸 Next snap'),
-        h('button', { class: 'link', type: 'button', id: 'btn-notright', onclick: () => { R.pendingSave = false; R.wordId = null; R.view = 'picker'; cancelSpeech(); draw(); } }, 'not right?')),
+        h('button', { class: 'link', type: 'button', id: 'btn-notright', onclick: () => { R.pendingSave = false; R.wordId = null; R.view = 'picker'; cancelSpeech(); draw(); } }, 'not right?'))),
     ];
   }
 
