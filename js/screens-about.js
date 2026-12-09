@@ -10,8 +10,8 @@ export function aboutDevice(body, onBack) {
   body.replaceChildren(
     h('h2', { class: 'sheet-title' }, '📱 About this device'),
     list,
-    h('p', { class: 'sc-note', id: 'about-speech' }, "Say it uses this phone's built-in speech recognition (Apple on iPhone, Google on Android); what is said may be sent to them to be recognised. Nothing is sent to Snap & Say."),
-    h('p', { class: 'sc-note' }, 'Everything stays on this phone: profiles, stickers and photos are saved in this browser, and the picture brain runs here too. Nothing is sent anywhere.'),
+    h('p', { class: 'sc-note', id: 'about-speech' }, "Photos and progress stay on this phone, in this browser. There are no accounts, no tracking and no ads. When your child says a word, the phone's own speech recognition (Apple's or Google's) handles the audio."),
+    h('p', { class: 'sc-note' }, 'This page is hosted on GitHub, which can see ordinary web-visit details such as your IP address, like any website host.'),
     h('button', { class: 'btn btn-white', type: 'button', id: 'about-back', onclick: onBack }, '← Back'));
   import('./local-api.js').then((m) => m.aboutInfo()).then((a) => {
     const rec = a.recogniser;

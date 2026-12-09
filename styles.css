@@ -488,7 +488,6 @@ h1, h2, p { margin: 0; }
   .avbtn { min-height: clamp(76px, 9vmin, 96px); font-size: clamp(44px, 5.6vmin, 58px); }
   .langs { grid-template-columns: repeat(auto-fill, minmax(clamp(210px, 28vmin, 260px), 1fr)); gap: 14px; }
   .langbtn { min-height: clamp(84px, 9.6vmin, 104px); padding: 8px 18px; }
-  .langbtn:last-child:nth-child(3n+1) { grid-column: 2; } /* 10 languages in 3 columns: centre the one left over instead of leaving it in the corner */
   .flag { font-size: 44px; }
   .lname { font-size: 26px; }
   .lsub { font-size: 16px; padding-left: 56px; margin-top: -8px; }
@@ -596,12 +595,20 @@ h1, h2, p { margin: 0; }
   .snapbtn { margin: auto; }
   .screen-result .actions, .screen-say .actions, .screen-quests .actions, .screen-home .row2 { width: 100%; max-width: 640px; align-self: center; }
   .screen-quests .quest-card, .screen-say .say-status { align-self: stretch; }
+  .langbtn:last-child:nth-child(3n+1) { grid-column: 2; } /* 10 languages in 3 columns: centre the one left over instead of leaving it in the corner */
 }
 
 /* ---- landscape (tablets, and phones held sideways): two panes where it helps ---- */
 @media (min-width: 600px) and (orientation: landscape) {
   :root { --wrap: 1100px; --snap: min(50vmin, 460px); --stk: min(52vmin, 480px); }
   .screen-who, .screen-add { --wrap: 900px; }
+  /* 9 or more languages: five columns across a wider card keep the picker at two rows, so the add screen still fits without scrolling */
+  .screen-add:has(.langs > .langbtn:nth-child(9)) { --wrap: 1100px; }
+  .screen-add .langs:has(> .langbtn:nth-child(9)) { grid-template-columns: repeat(5, 1fr); gap: 12px; }
+  .screen-add .langs:has(> .langbtn:nth-child(9)) .langbtn { padding: 8px 12px; }
+  .screen-add .langs:has(> .langbtn:nth-child(9)) .flag { font-size: 36px; }
+  .screen-add .langs:has(> .langbtn:nth-child(9)) .lname { font-size: 22px; }
+  .screen-add .langs:has(> .langbtn:nth-child(9)) .lsub { font-size: 15px; padding-left: 46px; }
   .screen-album, .screen-result { --wrap: 1240px; }
   .screen-home, .screen-say, .screen-quests { --wrap: 1240px; }
 

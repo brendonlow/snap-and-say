@@ -153,7 +153,7 @@ export async function addScreen(el) {
       h('button', { class: 'iconbtn', type: 'button', 'aria-label': 'Back', onclick: () => back('who') }, '←'),
       h('h1', { class: 'title small' }, 'New player')),
     ...modelBar(),
-    name, avs,
+    name, h('p', { class: 'sc-note' }, 'A nickname is fine'), avs,
     langPicker('', (id) => { langId = id; check(); }),
     go_);
 }

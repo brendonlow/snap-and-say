@@ -10,6 +10,9 @@ Everything the on-device recogniser needs to run, copied unmodified from `node_m
 
 - Version: `onnxruntime-web` 1.31.0-dev.20260914-8d85527a0 (the exact build `@huggingface/transformers` 4.3.2 depends on), commit 8d85527a010e294a26b274749f74294b2a32cec5.
 - Licence: MIT, (c) Microsoft Corporation (see the header in `ort.wasm.min.mjs`; package.json `license: MIT`).
+
+Licences: onnxruntime-web is MIT (see `ort/LICENSE` and `ort/ThirdPartyNotices.txt`, both copied verbatim from the onnxruntime commit above). The WebAssembly build includes Eigen (MPL-2.0); its source is at https://gitlab.com/libeigen/eigen.
+
 - `@huggingface/transformers` (Apache-2.0, v4.3.2) is NOT shipped to the browser: it is only used in Node by `tools/build-embeddings.mjs` to compute the text embeddings. Preprocessing and scoring in the browser are small hand-written modules in `js/ondevice/`.
 - The WebGPU build (`ort.webgpu.min.mjs` + `ort-wasm-simd-threaded.jsep.{mjs,wasm}`, 28 MB extra) is deliberately not vendored; see the README.
 - Refresh: `cp node_modules/onnxruntime-web/dist/{ort.wasm.min.mjs,ort-wasm-simd-threaded.mjs,ort-wasm-simd-threaded.wasm} public/vendor/ort/`.
