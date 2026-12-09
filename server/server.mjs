@@ -18,7 +18,7 @@ const TYPES = {
   '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.webmanifest': 'application/manifest+json',
   '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.gif': 'image/gif',
   '.webp': 'image/webp', '.ico': 'image/x-icon', '.txt': 'text/plain; charset=utf-8', '.mp3': 'audio/mpeg',
-  '.wav': 'audio/wav', '.woff2': 'font/woff2', '.map': 'application/json',
+  '.wav': 'audio/wav', '.m4a': 'audio/mp4', '.woff2': 'font/woff2', '.map': 'application/json',
 };
 
 class HttpError extends Error {
@@ -318,10 +318,18 @@ export async function startServer({
     let st;
     try { st = await stat(file); } catch { throw new HttpError(404, 'Not found'); }
     if (!st.isFile()) throw new HttpError(404, 'Not found');
-    res.writeHead(200, {
-      'Content-Type': TYPES[path.extname(file).toLowerCase()] || 'application/octet-stream',
-      'Content-Length': st.size, 'Cache-Control': 'no-cache',
-    });
+    const type = TYPES[path.extname(file).toLowerCase()] || 'application/octet-stream';
+    // Safari will not play an <audio> clip from a server that ignores Range requests: answer a single byte range with 206.
+    const range = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
+    if (range && st.size > 0 && (range[1] || range[2])) {
+      const start = range[1] ? Number(range[1]) : Math.max(0, st.size - Number(range[2]));
+      const end = range[1] && range[2] ? Math.min(Number(range[2]), st.size - 1) : st.size - 1;
+      if (start > end || start >= st.size) { res.writeHead(416, { 'Content-Range': `bytes */${st.size}` }); return res.end(); }
+      res.writeHead(206, { 'Content-Type': type, 'Content-Length': end - start + 1, 'Content-Range': `bytes ${start}-${end}/${st.size}`, 'Accept-Ranges': 'bytes', 'Cache-Control': 'no-cache' });
+      if (req.method === 'HEAD') return res.end();
+      return createReadStream(file, { start, end }).pipe(res);
+    }
+    res.writeHead(200, { 'Content-Type': type, 'Content-Length': st.size, 'Accept-Ranges': 'bytes', 'Cache-Control': 'no-cache' });
     if (req.method === 'HEAD') return res.end();
     createReadStream(file).pipe(res);
   }

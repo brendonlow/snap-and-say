@@ -26,7 +26,7 @@ export class GraderError extends Error {
 }
 
 // vocab language id -> Whisper language code. yue uses the Cantonese token when the model has one, else Chinese.
-const WHISPER_LANG = { zh: 'zh', yue: 'yue', en: 'en', es: 'es', fr: 'fr', ja: 'ja', ko: 'ko', it: 'it' };
+const WHISPER_LANG = { zh: 'zh', yue: 'yue', en: 'en', es: 'es', fr: 'fr', ja: 'ja', ko: 'ko', it: 'it', vi: 'vi', ne: 'ne' };
 
 // ---- WAV ----
 // 16 kHz mono 16-bit PCM only. Chunks are walked (afconvert and browsers add LIST/FLLR chunks before `data`).

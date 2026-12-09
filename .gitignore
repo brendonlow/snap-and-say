@@ -4,3 +4,4 @@ data/store
 test/photos
 test/speech
 dist/
+.tts/

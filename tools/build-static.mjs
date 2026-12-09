@@ -3,7 +3,7 @@
 //   node tools/build-static.mjs
 //
 // dist/ = public/ minus everything dev-only or server-only (dev/, mock-api.js; score.js, the readings and listen.js ship because
-// local mode grades speech on the phone), plus data/vocab.json, a config.js that selects the 'local' backend, the manifest/icon tags in index.html, a
+// local mode grades speech on the phone, audio/<lang>/ holds the pre-generated voice clips), plus data/vocab.json, a config.js that selects the 'local' backend, the manifest/icon tags in index.html, a
 // service worker with its precache list, .nojekyll and version.json (build time + content hash, shown under "About this device").
 // It refuses to build when the on-device embeddings do not match data/vocab.json (fix: node tools/build-embeddings.mjs), when any
 // file is 95 MB or more (GitHub's limit is 100 MB), or when anything that looks like personal data ends up in dist/.
@@ -90,7 +90,8 @@ for (const f of await walk(DIST)) {
 }
 const version = content.digest('hex').slice(0, 12);
 const heavy = (r) => /\.(onnx|wasm|bin)$/i.test(r) || r.startsWith('model/');
-const precache = ['./', ...(await walk(DIST)).map(rel).filter((r) => !heavy(r) && !['sw.js', 'version.json', '.nojekyll'].includes(r))];
+// audio/<lang>/ voice clips are not installed up front: only a profile in that language downloads them (sw.js warms them on demand).
+const precache = ['./', ...(await walk(DIST)).map(rel).filter((r) => !heavy(r) && !r.startsWith('audio/') && !['sw.js', 'version.json', '.nojekyll'].includes(r))];
 let sw = await readFile(path.join(DIST, 'sw.js'), 'utf8');
 if (!sw.includes('__BUILD_VERSION__') || !sw.includes('/*__PRECACHE__*/')) fail('public/sw.js lost its placeholders');
 sw = sw.replace('__BUILD_VERSION__', version).replace('/*__PRECACHE__*/', precache.map((p) => JSON.stringify(p)).join(', '));
@@ -108,7 +109,22 @@ if (big.length) fail('files of 95 MB or more (GitHub Pages rejects 100 MB): ' + 
 
 // Personal data: nothing from the owner's store, photos, diagnostics or test material may ship.
 const BAD_NAME = /(^|\/)(store|photos|speech|test|tests|node_modules|\.models|\.context)(\/|$)|diag\.log|profiles\.json|\.(jpe?g|heic|webp|wav|m4a|log|env)$|(^|\/)\.env/i;
-const leaks = [...sizes.keys()].filter((r) => BAD_NAME.test(r));
+// The pre-generated voice clips (tools/build-audio.mjs) are the one place audio files may ship: audio/<lang>/<16 hex>.m4a + index.json.
+const VOICE_CLIP = /^audio\/[a-z]{2,3}\/([0-9a-f]{16}\.m4a|index\.json)$/;
+const leaks = [...sizes.keys()].filter((r) => !VOICE_CLIP.test(r) && BAD_NAME.test(r));
+// Every language's index must list exactly the clips that are in dist/ (a missing clip would fall back to the device voice, an orphan is dead weight).
+let audioBytes = 0;
+for (const r of [...sizes.keys()].filter((x) => /^audio\/[a-z]{2,3}\/index\.json$/.test(x))) {
+  const dir = r.slice(0, r.lastIndexOf('/') + 1);
+  const idx = JSON.parse(await readFile(path.join(DIST, r), 'utf8'));
+  const listed = new Set(Object.values(idx.clips || {}));
+  const present = [...sizes.keys()].filter((x) => x.startsWith(dir) && x.endsWith('.m4a')).map((x) => x.slice(dir.length));
+  const lost = [...listed].filter((f) => !present.includes(f));
+  const orphans = present.filter((f) => !listed.has(f));
+  if (lost.length || orphans.length) leaks.push(`${r}: ${lost.length} listed clips are missing, ${orphans.length} clips are not listed (run node tools/build-audio.mjs)`);
+  audioBytes += present.reduce((n, f) => n + sizes.get(dir + f), 0);
+}
+if (audioBytes > 15 * 1024 * 1024) fail(`voice clips total ${mb(audioBytes)}: over the 15 MB budget (tools/build-audio.mjs --max-mb)`);
 const TEXT = /\.(js|mjs|json|html|css|webmanifest|md|txt)$/i;
 const needles = [/\/Users\//, /brendon/i, /conductor\/workspaces/];
 for (const [r, n] of sizes) {
@@ -135,5 +151,6 @@ console.log('\nfile'.padEnd(52) + 'size');
 for (const [r, n] of [...sizes].sort((a, b) => a[0].localeCompare(b[0]))) { total += n; console.log(r.padEnd(51) + ' ' + (n >= 1024 * 1024 ? mb(n) : (n / 1024).toFixed(1) + ' KB')); }
 console.log(`\n${sizes.size} files, total ${mb(total)} (${total} bytes); largest: ` +
   [...sizes].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([r, n]) => `${r} ${mb(n)}`).join(', '));
+console.log(`voice clips ${mb(audioBytes)}`);
 console.log(`version ${version}; no file >= 95 MB; no personal data found; precached ${precache.length} shell files`);
 console.log('BUILD OK -> ' + DIST);

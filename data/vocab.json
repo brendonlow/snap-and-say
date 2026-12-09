@@ -56,6 +56,20 @@
       "native": "Italiano",
       "bcp47": "it-IT",
       "flag": "🇮🇹"
+    },
+    {
+      "id": "vi",
+      "name": "Vietnamese",
+      "native": "Tiếng Việt",
+      "bcp47": "vi-VN",
+      "flag": "🇻🇳"
+    },
+    {
+      "id": "ne",
+      "name": "Nepali",
+      "native": "नेपाली",
+      "bcp47": "ne-NP",
+      "flag": "🇳🇵"
     }
   ],
   "phrases": {
@@ -202,6 +216,42 @@
         "Che bravo!"
       ],
       "tryAgain": "Proviamo ancora una volta!"
+    },
+    "vi": {
+      "itIs": "Đây là {a}!",
+      "yourTurn": "Đến lượt con! Con nói nhé: {w}",
+      "find": "Con có tìm được {a} không?",
+      "findColour": "Con hãy tìm một thứ màu {c} nhé!",
+      "praise": [
+        "Giỏi lắm!",
+        "Tuyệt vời!",
+        "Hoan hô!"
+      ],
+      "tryAgain": "Mình thử lại lần nữa nhé!"
+    },
+    "ne": {
+      "itIs": "यो {w} हो!",
+      "yourTurn": "अब तिम्रो पालो! भन: {w}",
+      "find": "के तिमी {w} खोज्न सक्छौ?",
+      "findColour": "{c} रङ्गको केही खोज!",
+      "praise": [
+        "धेरै राम्रो!",
+        "शाबास!",
+        "वाह, कमाल!"
+      ],
+      "tryAgain": "फेरि एक पटक कोसिस गर!",
+      "r": {
+        "itIs": "yo {w} ho!",
+        "yourTurn": "ab timro paalo! bhan: {w}",
+        "find": "ke timee {w} khojna sakchhau?",
+        "findColour": "{c} rangko kehee khoj!",
+        "praise": [
+          "dherai raamro!",
+          "shaabaas!",
+          "waah, kamaal!"
+        ],
+        "tryAgain": "pheri ek patak kosis gar!"
+      }
     }
   },
   "categories": [
@@ -237,6 +287,13 @@
         },
         "it": {
           "w": "Animali domestici e fattoria"
+        },
+        "vi": {
+          "w": "Thú cưng và nông trại"
+        },
+        "ne": {
+          "w": "घरपालुवा जनावर",
+          "r": "gharpaaluwaa janaawar"
         }
       }
     },
@@ -272,6 +329,13 @@
         },
         "it": {
           "w": "Animali selvatici"
+        },
+        "vi": {
+          "w": "Thú hoang dã và sở thú"
+        },
+        "ne": {
+          "w": "जङ्गली जनावर र चिडियाखाना",
+          "r": "jangalee janaawar ra chidiyaakhaanaa"
         }
       }
     },
@@ -307,6 +371,13 @@
         },
         "it": {
           "w": "Insetti e uccelli"
+        },
+        "vi": {
+          "w": "Côn trùng và chim"
+        },
+        "ne": {
+          "w": "किरा र चराचुरुङ्गी",
+          "r": "kiraa ra charaachurungee"
         }
       }
     },
@@ -345,6 +416,13 @@
         },
         "it": {
           "w": "Frutta"
+        },
+        "vi": {
+          "w": "Hoa quả"
+        },
+        "ne": {
+          "w": "फलफूल",
+          "r": "phalphul"
         }
       }
     },
@@ -383,6 +461,13 @@
         },
         "it": {
           "w": "Verdura"
+        },
+        "vi": {
+          "w": "Rau củ"
+        },
+        "ne": {
+          "w": "तरकारी",
+          "r": "tarkaaree"
         }
       }
     },
@@ -418,6 +503,13 @@
         },
         "it": {
           "w": "Cibo e bevande"
+        },
+        "vi": {
+          "w": "Đồ ăn thức uống"
+        },
+        "ne": {
+          "w": "खाना र पिउने कुरा",
+          "r": "khaanaa ra piune kuraa"
         }
       }
     },
@@ -453,6 +545,13 @@
         },
         "it": {
           "w": "Cucina"
+        },
+        "vi": {
+          "w": "Nhà bếp"
+        },
+        "ne": {
+          "w": "भान्सा",
+          "r": "bhaansaa"
         }
       }
     },
@@ -488,6 +587,13 @@
         },
         "it": {
           "w": "Casa e mobili"
+        },
+        "vi": {
+          "w": "Nhà cửa và đồ nội thất"
+        },
+        "ne": {
+          "w": "घर र फर्निचर",
+          "r": "ghar ra pharnichar"
         }
       }
     },
@@ -527,6 +633,13 @@
         },
         "it": {
           "w": "Bagno"
+        },
+        "vi": {
+          "w": "Phòng tắm"
+        },
+        "ne": {
+          "w": "बाथरूम",
+          "r": "baathrum"
         }
       }
     },
@@ -565,6 +678,13 @@
         },
         "it": {
           "w": "Vestiti"
+        },
+        "vi": {
+          "w": "Quần áo"
+        },
+        "ne": {
+          "w": "लुगा",
+          "r": "lugaa"
         }
       }
     },
@@ -600,6 +720,13 @@
         },
         "it": {
           "w": "Giocattoli e giochi"
+        },
+        "vi": {
+          "w": "Đồ chơi và trò chơi"
+        },
+        "ne": {
+          "w": "खेलौना र खेल",
+          "r": "khelaunaa ra khel"
         }
       }
     },
@@ -635,6 +762,13 @@
         },
         "it": {
           "w": "Scuola e arte"
+        },
+        "vi": {
+          "w": "Trường học và hội họa"
+        },
+        "ne": {
+          "w": "स्कुल र चित्रकला",
+          "r": "skul ra chitrakalaa"
         }
       }
     },
@@ -670,6 +804,13 @@
         },
         "it": {
           "w": "Fuori e natura"
+        },
+        "vi": {
+          "w": "Ngoài trời và thiên nhiên"
+        },
+        "ne": {
+          "w": "बाहिर र प्रकृति",
+          "r": "baahir ra prakriti"
         }
       }
     },
@@ -705,6 +846,13 @@
         },
         "it": {
           "w": "Veicoli e strada"
+        },
+        "vi": {
+          "w": "Xe cộ và đường phố"
+        },
+        "ne": {
+          "w": "गाडी र सडक",
+          "r": "gaadee ra sadak"
         }
       }
     },
@@ -740,6 +888,13 @@
         },
         "it": {
           "w": "Corpo"
+        },
+        "vi": {
+          "w": "Cơ thể"
+        },
+        "ne": {
+          "w": "शरीर",
+          "r": "sharir"
         }
       }
     }
@@ -790,6 +945,19 @@
         },
         "it": {
           "w": "rosso"
+        },
+        "vi": {
+          "w": "đỏ",
+          "alt": [
+            "màu đỏ"
+          ]
+        },
+        "ne": {
+          "w": "रातो",
+          "r": "raato",
+          "alt": [
+            "राता"
+          ]
         }
       }
     },
@@ -838,6 +1006,23 @@
         },
         "it": {
           "w": "arancione"
+        },
+        "vi": {
+          "w": "cam",
+          "alt": [
+            "màu cam"
+          ]
+        },
+        "ne": {
+          "w": "सुन्तला",
+          "r": "suntalaa",
+          "alt": [
+            "सुन्तलो",
+            "सुन्तले",
+            "सुंतला",
+            "सन्तला",
+            "ओरेन्ज"
+          ]
         }
       }
     },
@@ -883,6 +1068,23 @@
         },
         "it": {
           "w": "giallo"
+        },
+        "vi": {
+          "w": "vàng",
+          "alt": [
+            "màu vàng"
+          ]
+        },
+        "ne": {
+          "w": "पहेँलो",
+          "r": "pahenlo",
+          "alt": [
+            "पहेंलो",
+            "पहेलो",
+            "पहेँला",
+            "पहेंला",
+            "पहेला"
+          ]
         }
       }
     },
@@ -928,6 +1130,25 @@
         },
         "it": {
           "w": "verde"
+        },
+        "vi": {
+          "w": "xanh lá",
+          "alt": [
+            "xanh lá cây",
+            "xanh lục",
+            "màu xanh lá",
+            "màu xanh lá cây",
+            "màu xanh lục"
+          ]
+        },
+        "ne": {
+          "w": "हरियो",
+          "r": "hariyo",
+          "alt": [
+            "हरिओ",
+            "हरीयो",
+            "हरिया"
+          ]
         }
       }
     },
@@ -973,6 +1194,27 @@
         },
         "it": {
           "w": "blu"
+        },
+        "vi": {
+          "w": "xanh dương",
+          "alt": [
+            "xanh lam",
+            "xanh nước biển",
+            "xanh da trời",
+            "màu xanh dương",
+            "màu xanh lam",
+            "màu xanh nước biển",
+            "màu xanh da trời"
+          ]
+        },
+        "ne": {
+          "w": "निलो",
+          "r": "nilo",
+          "alt": [
+            "नीलो",
+            "निला",
+            "नीला"
+          ]
         }
       }
     },
@@ -1020,6 +1262,22 @@
           "w": "viola",
           "alt": [
             "viola"
+          ]
+        },
+        "vi": {
+          "w": "tím",
+          "alt": [
+            "màu tím"
+          ]
+        },
+        "ne": {
+          "w": "बैजनी",
+          "r": "baijanee",
+          "alt": [
+            "बैंगनी",
+            "बैजनि",
+            "बैगुनी",
+            "पर्पल"
           ]
         }
       }
@@ -1070,6 +1328,22 @@
         },
         "it": {
           "w": "rosa"
+        },
+        "vi": {
+          "w": "hồng",
+          "alt": [
+            "màu hồng"
+          ]
+        },
+        "ne": {
+          "w": "गुलाबी",
+          "r": "gulaabee",
+          "alt": [
+            "गुलाबि",
+            "गुलावी",
+            "पिङ्क",
+            "पिंक"
+          ]
         }
       }
     },
@@ -1119,6 +1393,20 @@
         },
         "it": {
           "w": "marrone"
+        },
+        "vi": {
+          "w": "nâu",
+          "alt": [
+            "màu nâu"
+          ]
+        },
+        "ne": {
+          "w": "खैरो",
+          "r": "khairo",
+          "alt": [
+            "खैरा",
+            "ब्राउन"
+          ]
         }
       }
     },
@@ -1164,6 +1452,21 @@
         },
         "it": {
           "w": "nero"
+        },
+        "vi": {
+          "w": "đen",
+          "alt": [
+            "màu đen"
+          ]
+        },
+        "ne": {
+          "w": "कालो",
+          "r": "kaalo",
+          "alt": [
+            "काला",
+            "ब्ल्याक",
+            "ब्लैक"
+          ]
         }
       }
     },
@@ -1209,6 +1512,21 @@
         },
         "it": {
           "w": "bianco"
+        },
+        "vi": {
+          "w": "trắng",
+          "alt": [
+            "màu trắng"
+          ]
+        },
+        "ne": {
+          "w": "सेतो",
+          "r": "seto",
+          "alt": [
+            "सेता",
+            "ह्वाइट",
+            "व्हाइट"
+          ]
         }
       }
     },
@@ -1257,6 +1575,23 @@
         },
         "it": {
           "w": "grigio"
+        },
+        "vi": {
+          "w": "xám",
+          "alt": [
+            "ghi",
+            "màu xám",
+            "màu ghi"
+          ]
+        },
+        "ne": {
+          "w": "खरानी",
+          "r": "kharaanee",
+          "alt": [
+            "खरानी रङ",
+            "खरानी रङ्ग",
+            "ग्रे"
+          ]
         }
       }
     }
@@ -1324,6 +1659,23 @@
         },
         "it": {
           "w": "il cane"
+        },
+        "vi": {
+          "w": "chó",
+          "a": "con chó",
+          "alt": [
+            "con chó",
+            "cún",
+            "cún con",
+            "chó con"
+          ]
+        },
+        "ne": {
+          "w": "कुकुर",
+          "r": "kukur",
+          "alt": [
+            "कुक्कुर"
+          ]
         }
       }
     },
@@ -1385,6 +1737,21 @@
         },
         "it": {
           "w": "il gatto"
+        },
+        "vi": {
+          "w": "mèo",
+          "a": "con mèo",
+          "alt": [
+            "con mèo",
+            "mèo con"
+          ]
+        },
+        "ne": {
+          "w": "बिरालो",
+          "r": "biraalo",
+          "alt": [
+            "बिराला"
+          ]
         }
       }
     },
@@ -1441,6 +1808,21 @@
         },
         "it": {
           "w": "il coniglio"
+        },
+        "vi": {
+          "w": "thỏ",
+          "a": "con thỏ",
+          "alt": [
+            "con thỏ"
+          ]
+        },
+        "ne": {
+          "w": "खरायो",
+          "r": "kharaayo",
+          "alt": [
+            "खरगोश",
+            "खरगोस"
+          ]
         }
       }
     },
@@ -1496,6 +1878,20 @@
         },
         "it": {
           "w": "il pesce"
+        },
+        "vi": {
+          "w": "cá",
+          "a": "con cá",
+          "alt": [
+            "con cá"
+          ]
+        },
+        "ne": {
+          "w": "माछा",
+          "r": "maachhaa",
+          "alt": [
+            "माछो"
+          ]
         }
       }
     },
@@ -1549,6 +1945,20 @@
         },
         "it": {
           "w": "il cavallo"
+        },
+        "vi": {
+          "w": "ngựa",
+          "a": "con ngựa",
+          "alt": [
+            "con ngựa"
+          ]
+        },
+        "ne": {
+          "w": "घोडा",
+          "r": "ghodaa",
+          "alt": [
+            "घोडो"
+          ]
         }
       }
     },
@@ -1604,6 +2014,22 @@
         },
         "it": {
           "w": "la mucca"
+        },
+        "vi": {
+          "w": "bò",
+          "a": "con bò",
+          "alt": [
+            "con bò",
+            "bò sữa",
+            "con bò sữa"
+          ]
+        },
+        "ne": {
+          "w": "गाई",
+          "r": "gaai",
+          "alt": [
+            "गाइ"
+          ]
         }
       }
     },
@@ -1662,6 +2088,23 @@
         },
         "it": {
           "w": "il maiale"
+        },
+        "vi": {
+          "w": "lợn",
+          "a": "con lợn",
+          "alt": [
+            "con lợn",
+            "heo",
+            "con heo"
+          ]
+        },
+        "ne": {
+          "w": "सुँगुर",
+          "r": "sungur",
+          "alt": [
+            "सुगुर",
+            "सुंगुर"
+          ]
         }
       }
     },
@@ -1719,6 +2162,22 @@
         },
         "it": {
           "w": "la pecora"
+        },
+        "vi": {
+          "w": "cừu",
+          "a": "con cừu",
+          "alt": [
+            "con cừu"
+          ]
+        },
+        "ne": {
+          "w": "भेडा",
+          "r": "bhedaa",
+          "alt": [
+            "भेडो",
+            "भेँडा",
+            "भेँडो"
+          ]
         }
       }
     },
@@ -1773,6 +2232,21 @@
         },
         "it": {
           "w": "la gallina"
+        },
+        "vi": {
+          "w": "gà",
+          "a": "con gà",
+          "alt": [
+            "con gà"
+          ]
+        },
+        "ne": {
+          "w": "कुखुरा",
+          "r": "kukhuraa",
+          "alt": [
+            "कुखुरो",
+            "कुखुरी"
+          ]
         }
       }
     },
@@ -1826,6 +2300,21 @@
         },
         "it": {
           "w": "l'anatra"
+        },
+        "vi": {
+          "w": "vịt",
+          "a": "con vịt",
+          "alt": [
+            "con vịt"
+          ]
+        },
+        "ne": {
+          "w": "हाँस",
+          "r": "haans",
+          "alt": [
+            "हास",
+            "हांस"
+          ]
         }
       }
     },
@@ -1874,6 +2363,21 @@
         },
         "it": {
           "w": "la capra"
+        },
+        "vi": {
+          "w": "dê",
+          "a": "con dê",
+          "alt": [
+            "con dê"
+          ]
+        },
+        "ne": {
+          "w": "बाख्रा",
+          "r": "baakhraa",
+          "alt": [
+            "बाख्रो",
+            "बाख्री"
+          ]
         }
       }
     },
@@ -1933,6 +2437,21 @@
         },
         "it": {
           "w": "la tartaruga"
+        },
+        "vi": {
+          "w": "rùa",
+          "a": "con rùa",
+          "alt": [
+            "con rùa"
+          ]
+        },
+        "ne": {
+          "w": "कछुवा",
+          "r": "kachhuwaa",
+          "alt": [
+            "कछुआ",
+            "कच्छप"
+          ]
         }
       }
     },
@@ -1983,6 +2502,25 @@
         },
         "it": {
           "w": "il criceto"
+        },
+        "vi": {
+          "w": "chuột hamster",
+          "a": "con chuột hamster",
+          "alt": [
+            "con chuột hamster",
+            "hamster",
+            "con hamster",
+            "chuột kiểng"
+          ]
+        },
+        "ne": {
+          "w": "ह्याम्स्टर",
+          "r": "hyaamstar",
+          "alt": [
+            "ह्यामस्टर",
+            "हेम्स्टर",
+            "हम्स्टर"
+          ]
         }
       }
     },
@@ -2035,6 +2573,20 @@
         },
         "it": {
           "w": "l'asino"
+        },
+        "vi": {
+          "w": "lừa",
+          "a": "con lừa",
+          "alt": [
+            "con lừa"
+          ]
+        },
+        "ne": {
+          "w": "गधा",
+          "r": "gadhaa",
+          "alt": [
+            "गधो"
+          ]
         }
       }
     },
@@ -2088,6 +2640,20 @@
         },
         "it": {
           "w": "il topo"
+        },
+        "vi": {
+          "w": "chuột",
+          "a": "con chuột",
+          "alt": [
+            "con chuột"
+          ]
+        },
+        "ne": {
+          "w": "मुसा",
+          "r": "musaa",
+          "alt": [
+            "मुसो"
+          ]
         }
       }
     },
@@ -2141,6 +2707,23 @@
         },
         "it": {
           "w": "la cavia"
+        },
+        "vi": {
+          "w": "chuột lang",
+          "a": "con chuột lang",
+          "alt": [
+            "con chuột lang",
+            "chuột lang nhà"
+          ]
+        },
+        "ne": {
+          "w": "गिनी पिग",
+          "r": "ginee pig",
+          "alt": [
+            "गिनिपिग",
+            "गिनी-पिग",
+            "गिनिपिग्"
+          ]
         }
       }
     },
@@ -2195,6 +2778,22 @@
         },
         "it": {
           "w": "il pulcino"
+        },
+        "vi": {
+          "w": "gà con",
+          "a": "con gà con",
+          "alt": [
+            "con gà con",
+            "chú gà con"
+          ]
+        },
+        "ne": {
+          "w": "चल्ला",
+          "r": "challaa",
+          "alt": [
+            "चल्लो",
+            "चल्ली"
+          ]
         }
       }
     },
@@ -2241,6 +2840,29 @@
         },
         "it": {
           "w": "il canguro"
+        },
+        "vi": {
+          "w": "chuột túi",
+          "a": "con chuột túi",
+          "alt": [
+            "con chuột túi",
+            "kangaroo",
+            "con kangaroo",
+            "kăng gu ru",
+            "căng gu ru"
+          ]
+        },
+        "ne": {
+          "w": "कङ्गारु",
+          "r": "kangaaru",
+          "alt": [
+            "कंगारु",
+            "कङ्गारू",
+            "क्यांगारु",
+            "क्याङ्गारु",
+            "क्यांगारू",
+            "कंगारू"
+          ]
         }
       }
     },
@@ -2294,6 +2916,23 @@
         },
         "it": {
           "w": "il koala"
+        },
+        "vi": {
+          "w": "gấu túi",
+          "a": "con gấu túi",
+          "alt": [
+            "con gấu túi",
+            "koala",
+            "con koala",
+            "gấu koala"
+          ]
+        },
+        "ne": {
+          "w": "कोआला",
+          "r": "koaalaa",
+          "alt": [
+            "क्वाला"
+          ]
         }
       }
     },
@@ -2340,6 +2979,24 @@
         },
         "it": {
           "w": "il wombat"
+        },
+        "vi": {
+          "w": "wombat",
+          "a": "con wombat",
+          "alt": [
+            "con wombat",
+            "gấu túi mũi trần",
+            "con gấu túi mũi trần"
+          ]
+        },
+        "ne": {
+          "w": "वोम्ब्याट",
+          "r": "wombyaat",
+          "alt": [
+            "वम्बट",
+            "वोम्बट",
+            "वोम्बाट"
+          ]
         }
       }
     },
@@ -2389,6 +3046,24 @@
         },
         "it": {
           "w": "l'ornitorinco"
+        },
+        "vi": {
+          "w": "thú mỏ vịt",
+          "a": "con thú mỏ vịt",
+          "alt": [
+            "con thú mỏ vịt",
+            "platypus",
+            "con platypus"
+          ]
+        },
+        "ne": {
+          "w": "प्लेटिपस",
+          "r": "pletipas",
+          "alt": [
+            "प्लाटिपस",
+            "प्ल्याटिपस",
+            "प्लेटीपस"
+          ]
         }
       }
     },
@@ -2440,6 +3115,25 @@
         },
         "it": {
           "w": "il coccodrillo"
+        },
+        "vi": {
+          "w": "cá sấu",
+          "a": "con cá sấu",
+          "alt": [
+            "con cá sấu"
+          ]
+        },
+        "ne": {
+          "w": "गोही",
+          "r": "gohee",
+          "alt": [
+            "मगर",
+            "मगर गोही",
+            "मगरगोही",
+            "मगरमच्छ",
+            "क्रोकोडाइल",
+            "क्रोकोडायल"
+          ]
         }
       }
     },
@@ -2489,6 +3183,22 @@
         },
         "it": {
           "w": "il leone"
+        },
+        "vi": {
+          "w": "sư tử",
+          "a": "con sư tử",
+          "alt": [
+            "con sư tử"
+          ]
+        },
+        "ne": {
+          "w": "सिंह",
+          "r": "singha",
+          "alt": [
+            "सिंघ",
+            "शेर",
+            "लायन"
+          ]
         }
       }
     },
@@ -2539,6 +3249,24 @@
         },
         "it": {
           "w": "la tigre"
+        },
+        "vi": {
+          "w": "hổ",
+          "a": "con hổ",
+          "alt": [
+            "con hổ",
+            "cọp",
+            "con cọp",
+            "hùm",
+            "con hùm"
+          ]
+        },
+        "ne": {
+          "w": "बाघ",
+          "r": "baagh",
+          "alt": [
+            "टाइगर"
+          ]
         }
       }
     },
@@ -2590,6 +3318,22 @@
         },
         "it": {
           "w": "l'elefante"
+        },
+        "vi": {
+          "w": "voi",
+          "a": "con voi",
+          "alt": [
+            "con voi"
+          ]
+        },
+        "ne": {
+          "w": "हात्ती",
+          "r": "haattee",
+          "alt": [
+            "हाती",
+            "हात्ति",
+            "हाथी"
+          ]
         }
       }
     },
@@ -2636,6 +3380,24 @@
         },
         "it": {
           "w": "la giraffa"
+        },
+        "vi": {
+          "w": "hươu cao cổ",
+          "a": "con hươu cao cổ",
+          "alt": [
+            "con hươu cao cổ",
+            "hươu cổ cao",
+            "con hươu cổ cao",
+            "hưu cao cổ",
+            "con hưu cao cổ"
+          ]
+        },
+        "ne": {
+          "w": "जिराफ",
+          "r": "jiraaph",
+          "alt": [
+            "जिराफ्"
+          ]
         }
       }
     },
@@ -2683,6 +3445,20 @@
         },
         "it": {
           "w": "la zebra"
+        },
+        "vi": {
+          "w": "ngựa vằn",
+          "a": "con ngựa vằn",
+          "alt": [
+            "con ngựa vằn"
+          ]
+        },
+        "ne": {
+          "w": "जेब्रा",
+          "r": "jebraa",
+          "alt": [
+            "जेबरा"
+          ]
         }
       }
     },
@@ -2734,6 +3510,22 @@
         },
         "it": {
           "w": "la scimmia"
+        },
+        "vi": {
+          "w": "khỉ",
+          "a": "con khỉ",
+          "alt": [
+            "con khỉ"
+          ]
+        },
+        "ne": {
+          "w": "बाँदर",
+          "r": "baandar",
+          "alt": [
+            "बान्दर",
+            "बांदर",
+            "बादर"
+          ]
         }
       }
     },
@@ -2788,6 +3580,20 @@
         },
         "it": {
           "w": "l'orso"
+        },
+        "vi": {
+          "w": "gấu",
+          "a": "con gấu",
+          "alt": [
+            "con gấu"
+          ]
+        },
+        "ne": {
+          "w": "भालु",
+          "r": "bhaalu",
+          "alt": [
+            "भालू"
+          ]
         }
       }
     },
@@ -2837,6 +3643,26 @@
         },
         "it": {
           "w": "il panda"
+        },
+        "vi": {
+          "w": "gấu trúc",
+          "a": "con gấu trúc",
+          "alt": [
+            "con gấu trúc",
+            "panda",
+            "con panda",
+            "gấu panda"
+          ]
+        },
+        "ne": {
+          "w": "प्यान्डा",
+          "r": "pyaandaa",
+          "alt": [
+            "पान्डा",
+            "पाण्डा",
+            "प्याण्डा",
+            "प्यांडा"
+          ]
         }
       }
     },
@@ -2884,6 +3710,23 @@
         },
         "it": {
           "w": "il delfino"
+        },
+        "vi": {
+          "w": "cá heo",
+          "a": "con cá heo",
+          "alt": [
+            "con cá heo"
+          ]
+        },
+        "ne": {
+          "w": "डल्फिन",
+          "r": "dalphin",
+          "alt": [
+            "डोल्फिन",
+            "डल्फीन",
+            "सुँस",
+            "सुस"
+          ]
         }
       }
     },
@@ -2934,6 +3777,21 @@
         },
         "it": {
           "w": "la balena"
+        },
+        "vi": {
+          "w": "cá voi",
+          "a": "con cá voi",
+          "alt": [
+            "con cá voi"
+          ]
+        },
+        "ne": {
+          "w": "ह्वेल",
+          "r": "hwel",
+          "alt": [
+            "व्हेल",
+            "वेल"
+          ]
         }
       }
     },
@@ -2984,6 +3842,20 @@
         },
         "it": {
           "w": "lo squalo"
+        },
+        "vi": {
+          "w": "cá mập",
+          "a": "con cá mập",
+          "alt": [
+            "con cá mập"
+          ]
+        },
+        "ne": {
+          "w": "शार्क",
+          "r": "shaark",
+          "alt": [
+            "सार्क"
+          ]
         }
       }
     },
@@ -3035,6 +3907,22 @@
         },
         "it": {
           "w": "il serpente"
+        },
+        "vi": {
+          "w": "rắn",
+          "a": "con rắn",
+          "alt": [
+            "con rắn"
+          ]
+        },
+        "ne": {
+          "w": "सर्प",
+          "r": "sarpa",
+          "alt": [
+            "साँप",
+            "सांप",
+            "साप"
+          ]
         }
       }
     },
@@ -3086,6 +3974,21 @@
         },
         "it": {
           "w": "la rana"
+        },
+        "vi": {
+          "w": "ếch",
+          "a": "con ếch",
+          "alt": [
+            "con ếch"
+          ]
+        },
+        "ne": {
+          "w": "भ्यागुतो",
+          "r": "bhyaaguto",
+          "alt": [
+            "भ्यागुता",
+            "भ्यागुत्तो"
+          ]
         }
       }
     },
@@ -3133,6 +4036,21 @@
         },
         "it": {
           "w": "la volpe"
+        },
+        "vi": {
+          "w": "cáo",
+          "a": "con cáo",
+          "alt": [
+            "con cáo"
+          ]
+        },
+        "ne": {
+          "w": "फ्याउरो",
+          "r": "phyaauro",
+          "alt": [
+            "फ्याउरा",
+            "फक्स"
+          ]
         }
       }
     },
@@ -3184,6 +4102,24 @@
         },
         "it": {
           "w": "l'ippopotamo"
+        },
+        "vi": {
+          "w": "hà mã",
+          "a": "con hà mã",
+          "alt": [
+            "con hà mã"
+          ]
+        },
+        "ne": {
+          "w": "दरियाई घोडा",
+          "r": "dariyaai ghodaa",
+          "alt": [
+            "दरियाइ घोडा",
+            "दरियाई घोडो",
+            "हिप्पो",
+            "हिप्पोपोटामस",
+            "दरियाघोडा"
+          ]
         }
       }
     },
@@ -3231,6 +4167,25 @@
         },
         "it": {
           "w": "il cammello"
+        },
+        "vi": {
+          "w": "lạc đà",
+          "a": "con lạc đà",
+          "alt": [
+            "con lạc đà"
+          ]
+        },
+        "ne": {
+          "w": "ऊँट",
+          "r": "unt",
+          "alt": [
+            "उँट",
+            "ऊंट",
+            "उंट",
+            "उट",
+            "ऊट",
+            "क्यामेल"
+          ]
         }
       }
     },
@@ -3281,6 +4236,21 @@
         },
         "it": {
           "w": "il polpo"
+        },
+        "vi": {
+          "w": "bạch tuộc",
+          "a": "con bạch tuộc",
+          "alt": [
+            "con bạch tuộc"
+          ]
+        },
+        "ne": {
+          "w": "अक्टोपस",
+          "r": "aktopas",
+          "alt": [
+            "ओक्टोपस",
+            "अक्टोपस्"
+          ]
         }
       }
     },
@@ -3333,6 +4303,26 @@
         },
         "it": {
           "w": "il granchio"
+        },
+        "vi": {
+          "w": "cua",
+          "a": "con cua",
+          "alt": [
+            "con cua"
+          ]
+        },
+        "ne": {
+          "w": "गँगटो",
+          "r": "gangto",
+          "alt": [
+            "गङ्गटो",
+            "गंगटो",
+            "गाँगटो",
+            "गँगटा",
+            "गङ्गटा",
+            "केकडा",
+            "कर्कट"
+          ]
         }
       }
     },
@@ -3380,6 +4370,24 @@
         },
         "it": {
           "w": "la stella marina"
+        },
+        "vi": {
+          "w": "sao biển",
+          "a": "con sao biển",
+          "alt": [
+            "con sao biển",
+            "ngôi sao biển"
+          ]
+        },
+        "ne": {
+          "w": "तारा माछा",
+          "r": "taaraa maachhaa",
+          "alt": [
+            "तारामाछा",
+            "तारा माछो",
+            "स्टारफिस",
+            "स्टार फिस"
+          ]
         }
       }
     },
@@ -3433,6 +4441,22 @@
         },
         "it": {
           "w": "la lucertola"
+        },
+        "vi": {
+          "w": "thằn lằn",
+          "a": "con thằn lằn",
+          "alt": [
+            "con thằn lằn",
+            "thạch sùng",
+            "con thạch sùng"
+          ]
+        },
+        "ne": {
+          "w": "छेपारो",
+          "r": "chhepaaro",
+          "alt": [
+            "छेपारा"
+          ]
         }
       }
     },
@@ -3486,6 +4510,24 @@
         },
         "it": {
           "w": "la farfalla"
+        },
+        "vi": {
+          "w": "bướm",
+          "a": "con bướm",
+          "alt": [
+            "con bướm",
+            "bươm bướm",
+            "con bươm bướm"
+          ]
+        },
+        "ne": {
+          "w": "पुतली",
+          "r": "putalee",
+          "alt": [
+            "पुतलि",
+            "पुत्ली",
+            "तितली"
+          ]
         }
       }
     },
@@ -3538,6 +4580,22 @@
         },
         "it": {
           "w": "l'ape"
+        },
+        "vi": {
+          "w": "ong",
+          "a": "con ong",
+          "alt": [
+            "con ong"
+          ]
+        },
+        "ne": {
+          "w": "माहुरी",
+          "r": "maahuree",
+          "alt": [
+            "माहुरि",
+            "मौरी",
+            "मौरि"
+          ]
         }
       }
     },
@@ -3589,6 +4647,21 @@
         },
         "it": {
           "w": "la formica"
+        },
+        "vi": {
+          "w": "kiến",
+          "a": "con kiến",
+          "alt": [
+            "con kiến"
+          ]
+        },
+        "ne": {
+          "w": "कमिला",
+          "r": "kamilaa",
+          "alt": [
+            "कमिलो",
+            "कमीला"
+          ]
         }
       }
     },
@@ -3640,6 +4713,20 @@
         },
         "it": {
           "w": "il ragno"
+        },
+        "vi": {
+          "w": "nhện",
+          "a": "con nhện",
+          "alt": [
+            "con nhện"
+          ]
+        },
+        "ne": {
+          "w": "माकुरो",
+          "r": "maakuro",
+          "alt": [
+            "माकुरा"
+          ]
         }
       }
     },
@@ -3696,6 +4783,23 @@
         },
         "it": {
           "w": "la coccinella"
+        },
+        "vi": {
+          "w": "bọ rùa",
+          "a": "con bọ rùa",
+          "alt": [
+            "con bọ rùa"
+          ]
+        },
+        "ne": {
+          "w": "लेडीबर्ड",
+          "r": "ledibard",
+          "alt": [
+            "लेडीबग",
+            "लेडी बर्ड",
+            "लेडी बग",
+            "लेडिबर्ड"
+          ]
         }
       }
     },
@@ -3745,6 +4849,27 @@
         },
         "it": {
           "w": "la lumaca"
+        },
+        "vi": {
+          "w": "ốc sên",
+          "a": "con ốc sên",
+          "alt": [
+            "con ốc sên",
+            "ốc",
+            "con ốc",
+            "sên",
+            "con sên"
+          ]
+        },
+        "ne": {
+          "w": "घोँगा",
+          "r": "ghongaa",
+          "alt": [
+            "घोंगा",
+            "घोङ्गा",
+            "घोँगो",
+            "घोंगो"
+          ]
         }
       }
     },
@@ -3798,6 +4923,26 @@
         },
         "it": {
           "w": "il verme"
+        },
+        "vi": {
+          "w": "giun",
+          "a": "con giun",
+          "alt": [
+            "con giun",
+            "giun đất",
+            "con giun đất",
+            "trùn",
+            "con trùn"
+          ]
+        },
+        "ne": {
+          "w": "गँड्यौला",
+          "r": "gandyaulaa",
+          "alt": [
+            "गड्यौला",
+            "गँड्यौलो",
+            "गड्यौलो"
+          ]
         }
       }
     },
@@ -3849,6 +4994,25 @@
         },
         "it": {
           "w": "il bruco"
+        },
+        "vi": {
+          "w": "sâu bướm",
+          "a": "con sâu bướm",
+          "alt": [
+            "con sâu bướm",
+            "sâu",
+            "con sâu"
+          ]
+        },
+        "ne": {
+          "w": "झुसिल्किरा",
+          "r": "jhusilkiraa",
+          "alt": [
+            "झुसिलकिरा",
+            "झुसिल किरा",
+            "झुसिल्कीरा",
+            "झुसिलकीरा"
+          ]
         }
       }
     },
@@ -3896,6 +5060,26 @@
         },
         "it": {
           "w": "la libellula"
+        },
+        "vi": {
+          "w": "chuồn chuồn",
+          "a": "con chuồn chuồn",
+          "alt": [
+            "con chuồn chuồn"
+          ]
+        },
+        "ne": {
+          "w": "गाइने किरा",
+          "r": "gaaine kiraa",
+          "alt": [
+            "गाइनेकिरा",
+            "गाइने कीरा",
+            "ड्र्यागनफ्लाई",
+            "ड्रागनफ्लाई",
+            "ड्रेगनफ्लाई",
+            "ड्रागन फ्लाई",
+            "ड्र्यागन फ्लाई"
+          ]
         }
       }
     },
@@ -3943,6 +5127,25 @@
         },
         "it": {
           "w": "lo scarabeo"
+        },
+        "vi": {
+          "w": "bọ cánh cứng",
+          "a": "con bọ cánh cứng",
+          "alt": [
+            "con bọ cánh cứng",
+            "bọ hung",
+            "con bọ hung"
+          ]
+        },
+        "ne": {
+          "w": "खपटे किरा",
+          "r": "khapate kiraa",
+          "alt": [
+            "खपटेकिरा",
+            "खपटे कीरा",
+            "बीटल",
+            "बिटल"
+          ]
         }
       }
     },
@@ -3999,6 +5202,22 @@
         },
         "it": {
           "w": "l'uccello"
+        },
+        "vi": {
+          "w": "chim",
+          "a": "con chim",
+          "alt": [
+            "con chim"
+          ]
+        },
+        "ne": {
+          "w": "चरा",
+          "r": "charaa",
+          "alt": [
+            "चरो",
+            "चरी",
+            "चराचुरुङ्गी"
+          ]
         }
       }
     },
@@ -4046,6 +5265,24 @@
         },
         "it": {
           "w": "la gazza"
+        },
+        "vi": {
+          "w": "chim ác là",
+          "a": "con chim ác là",
+          "alt": [
+            "con chim ác là",
+            "ác là",
+            "con ác là"
+          ]
+        },
+        "ne": {
+          "w": "म्याग्पाई",
+          "r": "myaagpaai",
+          "alt": [
+            "म्याग्पाइ",
+            "मेग्पाई",
+            "मेगपाई"
+          ]
         }
       }
     },
@@ -4097,6 +5334,27 @@
         },
         "it": {
           "w": "il cacatua"
+        },
+        "vi": {
+          "w": "vẹt mào",
+          "a": "con vẹt mào",
+          "alt": [
+            "con vẹt mào",
+            "vẹt cockatoo",
+            "con vẹt cockatoo",
+            "cockatoo",
+            "vẹt mào trắng"
+          ]
+        },
+        "ne": {
+          "w": "काकाटु",
+          "r": "kaakaatu",
+          "alt": [
+            "कोकाटु",
+            "काकाटू",
+            "कोकाटू",
+            "काकातुआ"
+          ]
         }
       }
     },
@@ -4148,6 +5406,24 @@
         },
         "it": {
           "w": "il pappagallo"
+        },
+        "vi": {
+          "w": "vẹt",
+          "a": "con vẹt",
+          "alt": [
+            "con vẹt",
+            "chim vẹt",
+            "két",
+            "con két"
+          ]
+        },
+        "ne": {
+          "w": "सुगा",
+          "r": "sugaa",
+          "alt": [
+            "सुगो",
+            "प्यारट"
+          ]
         }
       }
     },
@@ -4198,6 +5474,25 @@
           "alt": [
             "la civetta"
           ]
+        },
+        "vi": {
+          "w": "cú",
+          "a": "con cú",
+          "alt": [
+            "con cú",
+            "cú mèo",
+            "con cú mèo",
+            "chim cú"
+          ]
+        },
+        "ne": {
+          "w": "उल्लु",
+          "r": "ullu",
+          "alt": [
+            "उल्लू",
+            "लाटोकोसेरो",
+            "लुइँचे"
+          ]
         }
       }
     },
@@ -4247,6 +5542,23 @@
         },
         "it": {
           "w": "il pinguino"
+        },
+        "vi": {
+          "w": "chim cánh cụt",
+          "a": "con chim cánh cụt",
+          "alt": [
+            "con chim cánh cụt",
+            "cánh cụt",
+            "con cánh cụt"
+          ]
+        },
+        "ne": {
+          "w": "पेङ्गुइन",
+          "r": "penguin",
+          "alt": [
+            "पेन्गुइन",
+            "पेंगुइन"
+          ]
         }
       }
     },
@@ -4299,6 +5611,25 @@
           "alt": [
             "il flamingo"
           ]
+        },
+        "vi": {
+          "w": "hồng hạc",
+          "a": "con hồng hạc",
+          "alt": [
+            "con hồng hạc",
+            "chim hồng hạc",
+            "flamingo",
+            "con flamingo"
+          ]
+        },
+        "ne": {
+          "w": "फ्लेमिङ्गो",
+          "r": "phlemingo",
+          "alt": [
+            "फ्लेमिंगो",
+            "फ्लामिङ्गो",
+            "फ्लेमिन्गो"
+          ]
         }
       }
     },
@@ -4349,6 +5680,24 @@
         },
         "it": {
           "w": "il pavone"
+        },
+        "vi": {
+          "w": "công",
+          "a": "con công",
+          "alt": [
+            "con công",
+            "chim công",
+            "con chim công"
+          ]
+        },
+        "ne": {
+          "w": "मयूर",
+          "r": "mayur",
+          "alt": [
+            "मयुर",
+            "मुजुर",
+            "मोर"
+          ]
         }
       }
     },
@@ -4397,6 +5746,22 @@
         },
         "it": {
           "w": "il cigno"
+        },
+        "vi": {
+          "w": "thiên nga",
+          "a": "con thiên nga",
+          "alt": [
+            "con thiên nga"
+          ]
+        },
+        "ne": {
+          "w": "राजहाँस",
+          "r": "raajhaans",
+          "alt": [
+            "राजहास",
+            "राजहांस",
+            "हंस"
+          ]
         }
       }
     },
@@ -4449,6 +5814,25 @@
         },
         "it": {
           "w": "il piccione"
+        },
+        "vi": {
+          "w": "bồ câu",
+          "a": "con bồ câu",
+          "alt": [
+            "con bồ câu",
+            "chim bồ câu",
+            "chim câu",
+            "con chim câu"
+          ]
+        },
+        "ne": {
+          "w": "परेवा",
+          "r": "parewaa",
+          "alt": [
+            "परेवो",
+            "कबुतर",
+            "कपोत"
+          ]
         }
       }
     },
@@ -4496,6 +5880,25 @@
         },
         "it": {
           "w": "il gabbiano"
+        },
+        "vi": {
+          "w": "hải âu",
+          "a": "con hải âu",
+          "alt": [
+            "con hải âu",
+            "chim hải âu",
+            "mòng biển",
+            "con mòng biển"
+          ]
+        },
+        "ne": {
+          "w": "सिगल",
+          "r": "sigal",
+          "alt": [
+            "सी गल",
+            "सीगल",
+            "सीगल्"
+          ]
         }
       }
     },
@@ -4542,6 +5945,31 @@
         },
         "it": {
           "w": "il kookaburra"
+        },
+        "vi": {
+          "w": "chim bói cá cười",
+          "a": "con chim bói cá cười",
+          "alt": [
+            "con chim bói cá cười",
+            "bói cá cười",
+            "chim cười",
+            "kookaburra",
+            "con kookaburra",
+            "chim kookaburra",
+            "chim bói cá",
+            "con chim bói cá",
+            "bói cá"
+          ]
+        },
+        "ne": {
+          "w": "कुकाबुरा",
+          "r": "kukaaburaa",
+          "alt": [
+            "कुकाबरा",
+            "कुकबुरा",
+            "कूकाबुरा",
+            "कुकाबुर्रा"
+          ]
         }
       }
     },
@@ -4591,6 +6019,28 @@
         },
         "it": {
           "w": "l'emù"
+        },
+        "vi": {
+          "w": "đà điểu Úc",
+          "a": "con đà điểu Úc",
+          "alt": [
+            "con đà điểu Úc",
+            "đà điểu emu",
+            "con đà điểu emu",
+            "emu",
+            "con emu",
+            "đà điểu",
+            "con đà điểu"
+          ]
+        },
+        "ne": {
+          "w": "एमु",
+          "r": "emu",
+          "alt": [
+            "इमु",
+            "एमू",
+            "इमू"
+          ]
         }
       }
     },
@@ -4640,6 +6090,21 @@
         },
         "it": {
           "w": "la mela"
+        },
+        "vi": {
+          "w": "táo",
+          "a": "quả táo",
+          "alt": [
+            "quả táo",
+            "trái táo"
+          ]
+        },
+        "ne": {
+          "w": "स्याउ",
+          "r": "syaau",
+          "alt": [
+            "स्याऊ"
+          ]
         }
       }
     },
@@ -4693,6 +6158,22 @@
         },
         "it": {
           "w": "la banana"
+        },
+        "vi": {
+          "w": "chuối",
+          "a": "quả chuối",
+          "alt": [
+            "quả chuối",
+            "trái chuối"
+          ]
+        },
+        "ne": {
+          "w": "केरा",
+          "r": "keraa",
+          "alt": [
+            "केला",
+            "बनाना"
+          ]
         }
       }
     },
@@ -4750,6 +6231,25 @@
         },
         "it": {
           "w": "l'arancia"
+        },
+        "vi": {
+          "w": "cam",
+          "a": "quả cam",
+          "alt": [
+            "quả cam",
+            "trái cam"
+          ]
+        },
+        "ne": {
+          "w": "सुन्तला",
+          "r": "suntalaa",
+          "alt": [
+            "सुन्तलो",
+            "सुंतला",
+            "सन्तरा",
+            "सन्तला",
+            "सुन्तले"
+          ]
         }
       }
     },
@@ -4804,6 +6304,27 @@
         },
         "it": {
           "w": "la fragola"
+        },
+        "vi": {
+          "w": "dâu tây",
+          "a": "quả dâu tây",
+          "alt": [
+            "quả dâu tây",
+            "trái dâu tây",
+            "dâu",
+            "quả dâu",
+            "trái dâu"
+          ]
+        },
+        "ne": {
+          "w": "स्ट्रबेरी",
+          "r": "straberee",
+          "alt": [
+            "स्ट्राबेरी",
+            "स्ट्रबेरि",
+            "स्ट्राबेरि",
+            "स्ट्रॉबेरी"
+          ]
         }
       }
     },
@@ -4856,6 +6377,25 @@
         },
         "it": {
           "w": "l'uva"
+        },
+        "vi": {
+          "w": "nho",
+          "a": "chùm nho",
+          "alt": [
+            "chùm nho",
+            "quả nho",
+            "trái nho"
+          ]
+        },
+        "ne": {
+          "w": "अङ्गुर",
+          "r": "angur",
+          "alt": [
+            "अंगुर",
+            "अंगूर",
+            "अङ्गूर",
+            "अन्गुर"
+          ]
         }
       }
     },
@@ -4907,6 +6447,24 @@
           "alt": [
             "il cocomero"
           ]
+        },
+        "vi": {
+          "w": "dưa hấu",
+          "a": "quả dưa hấu",
+          "alt": [
+            "quả dưa hấu",
+            "trái dưa hấu"
+          ]
+        },
+        "ne": {
+          "w": "तरबुजा",
+          "r": "tarbujaa",
+          "alt": [
+            "तरबुज",
+            "तरबूज",
+            "तरबूजा",
+            "तरवुजा"
+          ]
         }
       }
     },
@@ -4957,6 +6515,30 @@
         },
         "it": {
           "w": "l'ananas"
+        },
+        "vi": {
+          "w": "dứa",
+          "a": "quả dứa",
+          "alt": [
+            "quả dứa",
+            "trái dứa",
+            "thơm",
+            "quả thơm",
+            "trái thơm",
+            "khóm",
+            "trái khóm"
+          ]
+        },
+        "ne": {
+          "w": "भुइँकटहर",
+          "r": "bhuinkatahar",
+          "alt": [
+            "भुईँकटहर",
+            "भुइकटहर",
+            "अनानास",
+            "पाइनएप्पल",
+            "पाईनएप्पल"
+          ]
         }
       }
     },
@@ -5004,6 +6586,23 @@
         },
         "it": {
           "w": "il mango"
+        },
+        "vi": {
+          "w": "xoài",
+          "a": "quả xoài",
+          "alt": [
+            "quả xoài",
+            "trái xoài"
+          ]
+        },
+        "ne": {
+          "w": "आँप",
+          "r": "aanp",
+          "alt": [
+            "आम",
+            "आप",
+            "आंप"
+          ]
         }
       }
     },
@@ -5051,6 +6650,27 @@
         },
         "it": {
           "w": "il limone"
+        },
+        "vi": {
+          "w": "chanh",
+          "a": "quả chanh",
+          "alt": [
+            "quả chanh",
+            "trái chanh",
+            "chanh vàng",
+            "quả chanh vàng",
+            "trái chanh vàng"
+          ]
+        },
+        "ne": {
+          "w": "कागती",
+          "r": "kaagatee",
+          "alt": [
+            "कागति",
+            "निबुवा",
+            "लेमन",
+            "लेमोन"
+          ]
         }
       }
     },
@@ -5103,6 +6723,24 @@
         },
         "it": {
           "w": "la pera"
+        },
+        "vi": {
+          "w": "lê",
+          "a": "quả lê",
+          "alt": [
+            "quả lê",
+            "trái lê"
+          ]
+        },
+        "ne": {
+          "w": "नासपाती",
+          "r": "naaspaatee",
+          "alt": [
+            "नास्पाती",
+            "नासपाति",
+            "नाशपाती",
+            "नाशपाति"
+          ]
         }
       }
     },
@@ -5158,6 +6796,21 @@
         },
         "it": {
           "w": "la pesca"
+        },
+        "vi": {
+          "w": "đào",
+          "a": "quả đào",
+          "alt": [
+            "quả đào",
+            "trái đào"
+          ]
+        },
+        "ne": {
+          "w": "आरु",
+          "r": "aaru",
+          "alt": [
+            "आरू"
+          ]
         }
       }
     },
@@ -5210,6 +6863,24 @@
         },
         "it": {
           "w": "le ciliegie"
+        },
+        "vi": {
+          "w": "anh đào",
+          "a": "quả anh đào",
+          "alt": [
+            "quả anh đào",
+            "trái anh đào",
+            "cherry",
+            "quả cherry",
+            "trái cherry"
+          ]
+        },
+        "ne": {
+          "w": "चेरी",
+          "r": "cheree",
+          "alt": [
+            "चेरि"
+          ]
         }
       }
     },
@@ -5264,6 +6935,23 @@
         },
         "it": {
           "w": "il kiwi"
+        },
+        "vi": {
+          "w": "kiwi",
+          "a": "quả kiwi",
+          "alt": [
+            "quả kiwi",
+            "trái kiwi"
+          ]
+        },
+        "ne": {
+          "w": "किवी",
+          "r": "kivee",
+          "alt": [
+            "किवि",
+            "किउई",
+            "किवी फल"
+          ]
         }
       }
     },
@@ -5311,6 +6999,26 @@
         },
         "it": {
           "w": "i mirtilli"
+        },
+        "vi": {
+          "w": "việt quất",
+          "a": "quả việt quất",
+          "alt": [
+            "quả việt quất",
+            "trái việt quất",
+            "blueberry",
+            "quả blueberry",
+            "trái blueberry"
+          ]
+        },
+        "ne": {
+          "w": "ब्लुबेरी",
+          "r": "bluberee",
+          "alt": [
+            "ब्लूबेरी",
+            "ब्लुबेरि",
+            "ब्लूबेरि"
+          ]
         }
       }
     },
@@ -5362,6 +7070,23 @@
         },
         "it": {
           "w": "la noce di cocco"
+        },
+        "vi": {
+          "w": "dừa",
+          "a": "quả dừa",
+          "alt": [
+            "quả dừa",
+            "trái dừa"
+          ]
+        },
+        "ne": {
+          "w": "नरिवल",
+          "r": "nariwal",
+          "alt": [
+            "नरिबल",
+            "नारिवल",
+            "नारियल"
+          ]
         }
       }
     },
@@ -5409,6 +7134,22 @@
         },
         "it": {
           "w": "l'avocado"
+        },
+        "vi": {
+          "w": "bơ",
+          "a": "quả bơ",
+          "alt": [
+            "quả bơ",
+            "trái bơ"
+          ]
+        },
+        "ne": {
+          "w": "एभोकाडो",
+          "r": "ebhokaado",
+          "alt": [
+            "एवोकाडो",
+            "अभोकाडो"
+          ]
         }
       }
     },
@@ -5462,6 +7203,24 @@
         },
         "it": {
           "w": "la prugna"
+        },
+        "vi": {
+          "w": "mận",
+          "a": "quả mận",
+          "alt": [
+            "quả mận",
+            "trái mận"
+          ]
+        },
+        "ne": {
+          "w": "आलुबखडा",
+          "r": "aalubakhadaa",
+          "alt": [
+            "आलुबुखारा",
+            "आलुबकडा",
+            "आलुबखडो",
+            "प्लम"
+          ]
         }
       }
     },
@@ -5514,6 +7273,17 @@
         },
         "it": {
           "w": "la carota"
+        },
+        "vi": {
+          "w": "cà rốt",
+          "a": "củ cà rốt",
+          "alt": [
+            "củ cà rốt"
+          ]
+        },
+        "ne": {
+          "w": "गाजर",
+          "r": "gaajar"
         }
       }
     },
@@ -5569,6 +7339,20 @@
         },
         "it": {
           "w": "la patata"
+        },
+        "vi": {
+          "w": "khoai tây",
+          "a": "củ khoai tây",
+          "alt": [
+            "củ khoai tây"
+          ]
+        },
+        "ne": {
+          "w": "आलु",
+          "r": "aalu",
+          "alt": [
+            "आलू"
+          ]
         }
       }
     },
@@ -5619,6 +7403,26 @@
         },
         "it": {
           "w": "il pomodoro"
+        },
+        "vi": {
+          "w": "cà chua",
+          "a": "quả cà chua",
+          "alt": [
+            "quả cà chua",
+            "trái cà chua"
+          ]
+        },
+        "ne": {
+          "w": "गोलभेँडा",
+          "r": "golbhendaa",
+          "alt": [
+            "गोलभेडा",
+            "गोलभेंडा",
+            "गोलभेँडो",
+            "गोलभेडो",
+            "टमाटर",
+            "टमाटो"
+          ]
         }
       }
     },
@@ -5675,6 +7479,24 @@
         },
         "it": {
           "w": "il mais"
+        },
+        "vi": {
+          "w": "ngô",
+          "a": "bắp ngô",
+          "alt": [
+            "bắp ngô",
+            "bắp",
+            "trái bắp"
+          ]
+        },
+        "ne": {
+          "w": "मकै",
+          "r": "makai",
+          "alt": [
+            "मकइ",
+            "मक्का",
+            "कर्न"
+          ]
         }
       }
     },
@@ -5728,6 +7550,24 @@
           "alt": [
             "i broccoli"
           ]
+        },
+        "vi": {
+          "w": "súp lơ xanh",
+          "a": "bông súp lơ xanh",
+          "alt": [
+            "bông súp lơ xanh",
+            "bông cải xanh",
+            "broccoli"
+          ]
+        },
+        "ne": {
+          "w": "ब्रोकाउली",
+          "r": "brokaaulee",
+          "alt": [
+            "ब्रोकोली",
+            "ब्रोक्कोली",
+            "ब्रोकाउलि"
+          ]
         }
       }
     },
@@ -5779,6 +7619,27 @@
         },
         "it": {
           "w": "il cetriolo"
+        },
+        "vi": {
+          "w": "dưa chuột",
+          "a": "quả dưa chuột",
+          "alt": [
+            "quả dưa chuột",
+            "trái dưa chuột",
+            "dưa leo",
+            "quả dưa leo",
+            "trái dưa leo"
+          ]
+        },
+        "ne": {
+          "w": "काँक्रो",
+          "r": "kaankro",
+          "alt": [
+            "काँको",
+            "काक्रो",
+            "कांक्रो",
+            "काँकरो"
+          ]
         }
       }
     },
@@ -5827,6 +7688,22 @@
         },
         "it": {
           "w": "la cipolla"
+        },
+        "vi": {
+          "w": "hành tây",
+          "a": "củ hành tây",
+          "alt": [
+            "củ hành tây",
+            "hành",
+            "củ hành"
+          ]
+        },
+        "ne": {
+          "w": "प्याज",
+          "r": "pyaaj",
+          "alt": [
+            "प्याँज"
+          ]
         }
       }
     },
@@ -5875,6 +7752,28 @@
         },
         "it": {
           "w": "la zucca"
+        },
+        "vi": {
+          "w": "bí ngô",
+          "a": "quả bí ngô",
+          "alt": [
+            "quả bí ngô",
+            "trái bí ngô",
+            "bí đỏ",
+            "quả bí đỏ",
+            "trái bí đỏ",
+            "bí rợ",
+            "trái bí rợ"
+          ]
+        },
+        "ne": {
+          "w": "फर्सी",
+          "r": "pharsee",
+          "alt": [
+            "फर्सि",
+            "कद्दु",
+            "कद्दू"
+          ]
         }
       }
     },
@@ -5932,6 +7831,24 @@
         },
         "it": {
           "w": "il peperone"
+        },
+        "vi": {
+          "w": "ớt chuông",
+          "a": "quả ớt chuông",
+          "alt": [
+            "quả ớt chuông",
+            "trái ớt chuông",
+            "ớt ngọt"
+          ]
+        },
+        "ne": {
+          "w": "भेडे खुर्सानी",
+          "r": "bhede khursaanee",
+          "alt": [
+            "भेँडे खुर्सानी",
+            "भेडे खुर्सानि",
+            "क्याप्सिकम"
+          ]
         }
       }
     },
@@ -5979,6 +7896,27 @@
         },
         "it": {
           "w": "la lattuga"
+        },
+        "vi": {
+          "w": "xà lách",
+          "alt": [
+            "rau xà lách",
+            "cây xà lách",
+            "rau diếp",
+            "salad",
+            "rau salad"
+          ]
+        },
+        "ne": {
+          "w": "लेटिस",
+          "r": "letis",
+          "alt": [
+            "लेट्युस",
+            "लेट्यूस",
+            "लेटुस",
+            "जिरी साग",
+            "जिरीको साग"
+          ]
         }
       }
     },
@@ -6034,6 +7972,22 @@
         },
         "it": {
           "w": "i piselli"
+        },
+        "vi": {
+          "w": "đậu Hà Lan",
+          "alt": [
+            "hạt đậu Hà Lan",
+            "đậu Hòa Lan",
+            "hạt đậu Hòa Lan"
+          ]
+        },
+        "ne": {
+          "w": "केराउ",
+          "r": "keraau",
+          "alt": [
+            "केराऊ",
+            "मटर"
+          ]
         }
       }
     },
@@ -6084,6 +8038,21 @@
         },
         "it": {
           "w": "il fungo"
+        },
+        "vi": {
+          "w": "nấm",
+          "a": "cây nấm",
+          "alt": [
+            "cây nấm",
+            "cái nấm"
+          ]
+        },
+        "ne": {
+          "w": "च्याउ",
+          "r": "chyaau",
+          "alt": [
+            "च्याऊ"
+          ]
         }
       }
     },
@@ -6136,6 +8105,28 @@
         },
         "it": {
           "w": "il cavolfiore"
+        },
+        "vi": {
+          "w": "súp lơ trắng",
+          "a": "bông súp lơ trắng",
+          "alt": [
+            "bông súp lơ trắng",
+            "súp lơ",
+            "bông súp lơ",
+            "bông cải trắng",
+            "hoa lơ"
+          ]
+        },
+        "ne": {
+          "w": "काउली",
+          "r": "kaaulee",
+          "alt": [
+            "काउलि",
+            "फूलगोभी",
+            "फूलकोबी",
+            "कलिफ्लावर",
+            "फुलकोपी"
+          ]
         }
       }
     },
@@ -6187,6 +8178,21 @@
         },
         "it": {
           "w": "l'aglio"
+        },
+        "vi": {
+          "w": "tỏi",
+          "a": "củ tỏi",
+          "alt": [
+            "củ tỏi",
+            "tép tỏi"
+          ]
+        },
+        "ne": {
+          "w": "लसुन",
+          "r": "lasun",
+          "alt": [
+            "लसून"
+          ]
         }
       }
     },
@@ -6234,6 +8240,21 @@
         },
         "it": {
           "w": "il pane"
+        },
+        "vi": {
+          "w": "bánh mì",
+          "alt": [
+            "ổ bánh mì"
+          ]
+        },
+        "ne": {
+          "w": "पाउरोटी",
+          "r": "paaurotee",
+          "alt": [
+            "पावरोटी",
+            "पाउरोटि",
+            "ब्रेड"
+          ]
         }
       }
     },
@@ -6286,6 +8307,22 @@
         },
         "it": {
           "w": "il formaggio"
+        },
+        "vi": {
+          "w": "phô mai",
+          "alt": [
+            "phô mát",
+            "pho mát",
+            "pho mai",
+            "miếng phô mai"
+          ]
+        },
+        "ne": {
+          "w": "चिज",
+          "r": "chij",
+          "alt": [
+            "चीज"
+          ]
         }
       }
     },
@@ -6341,6 +8378,27 @@
         },
         "it": {
           "w": "l'uovo"
+        },
+        "vi": {
+          "w": "trứng",
+          "a": "quả trứng",
+          "alt": [
+            "quả trứng",
+            "cái trứng",
+            "trứng gà",
+            "quả trứng gà"
+          ]
+        },
+        "ne": {
+          "w": "अण्डा",
+          "r": "andaa",
+          "alt": [
+            "अंडा",
+            "अन्डा",
+            "अण्डो",
+            "अंडो",
+            "फुल"
+          ]
         }
       }
     },
@@ -6392,6 +8450,22 @@
         },
         "it": {
           "w": "il latte"
+        },
+        "vi": {
+          "w": "sữa",
+          "alt": [
+            "sữa tươi",
+            "cốc sữa",
+            "ly sữa",
+            "hộp sữa"
+          ]
+        },
+        "ne": {
+          "w": "दूध",
+          "r": "dudh",
+          "alt": [
+            "दुध"
+          ]
         }
       }
     },
@@ -6438,6 +8512,23 @@
         },
         "it": {
           "w": "l'acqua"
+        },
+        "vi": {
+          "w": "nước",
+          "alt": [
+            "nước lọc",
+            "nước uống",
+            "cốc nước",
+            "ly nước"
+          ]
+        },
+        "ne": {
+          "w": "पानी",
+          "r": "paanee",
+          "alt": [
+            "पानि",
+            "जल"
+          ]
         }
       }
     },
@@ -6491,6 +8582,25 @@
         },
         "it": {
           "w": "il succo"
+        },
+        "vi": {
+          "w": "nước ép",
+          "alt": [
+            "nước trái cây",
+            "nước hoa quả",
+            "nước ép trái cây",
+            "nước ép hoa quả",
+            "cốc nước ép",
+            "ly nước ép"
+          ]
+        },
+        "ne": {
+          "w": "जुस",
+          "r": "jus",
+          "alt": [
+            "जूस",
+            "रस"
+          ]
         }
       }
     },
@@ -6544,6 +8654,23 @@
         },
         "it": {
           "w": "la pizza"
+        },
+        "vi": {
+          "w": "pizza",
+          "alt": [
+            "bánh pizza",
+            "pi da",
+            "bánh pi da",
+            "miếng pizza"
+          ]
+        },
+        "ne": {
+          "w": "पिज्जा",
+          "r": "pijjaa",
+          "alt": [
+            "पिजा",
+            "पीज्जा"
+          ]
         }
       }
     },
@@ -6594,6 +8721,23 @@
         },
         "it": {
           "w": "la torta"
+        },
+        "vi": {
+          "w": "bánh kem",
+          "a": "cái bánh kem",
+          "alt": [
+            "cái bánh kem",
+            "bánh ngọt",
+            "bánh gato",
+            "bánh sinh nhật",
+            "cái bánh",
+            "bánh ga tô",
+            "bánh gatô"
+          ]
+        },
+        "ne": {
+          "w": "केक",
+          "r": "kek"
         }
       }
     },
@@ -6648,6 +8792,24 @@
         },
         "it": {
           "w": "il biscotto"
+        },
+        "vi": {
+          "w": "bánh quy",
+          "a": "cái bánh quy",
+          "alt": [
+            "cái bánh quy",
+            "chiếc bánh quy",
+            "bánh bích quy",
+            "bích quy",
+            "bánh biscuit"
+          ]
+        },
+        "ne": {
+          "w": "बिस्कुट",
+          "r": "biskut",
+          "alt": [
+            "बिस्किट"
+          ]
         }
       }
     },
@@ -6706,6 +8868,25 @@
         },
         "it": {
           "w": "il gelato"
+        },
+        "vi": {
+          "w": "kem",
+          "alt": [
+            "que kem",
+            "cây kem",
+            "ly kem",
+            "cốc kem"
+          ]
+        },
+        "ne": {
+          "w": "आइसक्रिम",
+          "r": "aaiskrim",
+          "alt": [
+            "आइसक्रीम",
+            "आइस्क्रिम",
+            "आइस्क्रीम",
+            "आईसक्रिम"
+          ]
         }
       }
     },
@@ -6756,6 +8937,25 @@
         },
         "it": {
           "w": "il cioccolato"
+        },
+        "vi": {
+          "w": "sô cô la",
+          "alt": [
+            "sô-cô-la",
+            "sôcôla",
+            "socola",
+            "chocolate",
+            "thanh sô cô la"
+          ]
+        },
+        "ne": {
+          "w": "चकलेट",
+          "r": "chaklet",
+          "alt": [
+            "चक्लेट",
+            "चोकलेट",
+            "चकोलेट"
+          ]
         }
       }
     },
@@ -6808,6 +9008,24 @@
           "alt": [
             "il sandwich"
           ]
+        },
+        "vi": {
+          "w": "bánh mì kẹp",
+          "alt": [
+            "sandwich",
+            "bánh sandwich",
+            "bánh mì sandwich",
+            "cái bánh mì kẹp"
+          ]
+        },
+        "ne": {
+          "w": "स्यान्डविच",
+          "r": "syaandwich",
+          "alt": [
+            "स्यान्डविज",
+            "सैन्डविच",
+            "स्यान्डवीच"
+          ]
         }
       }
     },
@@ -6859,6 +9077,23 @@
         },
         "it": {
           "w": "la pasta"
+        },
+        "vi": {
+          "w": "mì ống",
+          "alt": [
+            "mì Ý",
+            "mỳ ống",
+            "mỳ Ý",
+            "nui",
+            "pasta"
+          ]
+        },
+        "ne": {
+          "w": "पास्ता",
+          "r": "paastaa",
+          "alt": [
+            "पास्टा"
+          ]
         }
       }
     },
@@ -6912,6 +9147,22 @@
         },
         "it": {
           "w": "il riso"
+        },
+        "vi": {
+          "w": "cơm",
+          "alt": [
+            "bát cơm",
+            "chén cơm",
+            "cơm trắng",
+            "gạo"
+          ]
+        },
+        "ne": {
+          "w": "भात",
+          "r": "bhaat",
+          "alt": [
+            "चामल"
+          ]
         }
       }
     },
@@ -6963,6 +9214,23 @@
         },
         "it": {
           "w": "la salsiccia"
+        },
+        "vi": {
+          "w": "xúc xích",
+          "alt": [
+            "cây xúc xích",
+            "cái xúc xích",
+            "chiếc xúc xích"
+          ]
+        },
+        "ne": {
+          "w": "सोसेज",
+          "r": "sosej",
+          "alt": [
+            "सासेज",
+            "सोसेज्",
+            "सॉसेज"
+          ]
         }
       }
     },
@@ -7016,6 +9284,26 @@
         },
         "it": {
           "w": "le patatine fritte"
+        },
+        "vi": {
+          "w": "khoai tây chiên",
+          "alt": [
+            "khoai tây rán",
+            "khoai chiên",
+            "khoai rán",
+            "khoai tây chiên giòn"
+          ]
+        },
+        "ne": {
+          "w": "फ्रेन्च फ्राइज",
+          "r": "phrench phraaij",
+          "alt": [
+            "फ्राइज",
+            "फ्रेञ्च फ्राइज",
+            "फ्रेन्च फ्राई",
+            "फ्रेन्चफ्राइज",
+            "चिप्स"
+          ]
         }
       }
     },
@@ -7066,6 +9354,26 @@
         },
         "it": {
           "w": "l'hamburger"
+        },
+        "vi": {
+          "w": "bánh hamburger",
+          "alt": [
+            "hamburger",
+            "hăm bơ gơ",
+            "burger",
+            "bánh burger",
+            "bánh mì kẹp thịt",
+            "bánh mì hamburger"
+          ]
+        },
+        "ne": {
+          "w": "बर्गर",
+          "r": "bargar",
+          "alt": [
+            "ह्याम्बर्गर",
+            "ह्यामबर्गर",
+            "हेम्बर्गर"
+          ]
         }
       }
     },
@@ -7117,6 +9425,20 @@
         },
         "it": {
           "w": "il miele"
+        },
+        "vi": {
+          "w": "mật ong",
+          "alt": [
+            "hũ mật ong"
+          ]
+        },
+        "ne": {
+          "w": "मह",
+          "r": "mah",
+          "alt": [
+            "मध",
+            "मौ"
+          ]
         }
       }
     },
@@ -7171,6 +9493,25 @@
         },
         "it": {
           "w": "lo yogurt"
+        },
+        "vi": {
+          "w": "sữa chua",
+          "alt": [
+            "yogurt",
+            "yaourt",
+            "da ua",
+            "hũ sữa chua",
+            "hộp sữa chua"
+          ]
+        },
+        "ne": {
+          "w": "दही",
+          "r": "dahee",
+          "alt": [
+            "दहि",
+            "योगर्ट",
+            "योघर्ट"
+          ]
         }
       }
     },
@@ -7220,6 +9561,24 @@
         },
         "it": {
           "w": "il popcorn"
+        },
+        "vi": {
+          "w": "bỏng ngô",
+          "alt": [
+            "bắp rang bơ",
+            "bắp rang",
+            "bỏng bắp",
+            "popcorn"
+          ]
+        },
+        "ne": {
+          "w": "पपकर्न",
+          "r": "papkarn",
+          "alt": [
+            "पप्कर्न",
+            "पपकोर्न",
+            "पप्कोर्न"
+          ]
         }
       }
     },
@@ -7274,6 +9633,28 @@
         },
         "it": {
           "w": "il lecca-lecca"
+        },
+        "vi": {
+          "w": "kẹo mút",
+          "a": "cái kẹo mút",
+          "alt": [
+            "cái kẹo mút",
+            "chiếc kẹo mút",
+            "cây kẹo mút",
+            "que kẹo mút",
+            "kẹo que",
+            "lollipop"
+          ]
+        },
+        "ne": {
+          "w": "लालीपप",
+          "r": "laalipap",
+          "alt": [
+            "लालिपप",
+            "ल्यालिपप",
+            "लोलिपप",
+            "लल्लिपप"
+          ]
         }
       }
     },
@@ -7330,6 +9711,28 @@
         },
         "it": {
           "w": "la ciambella"
+        },
+        "vi": {
+          "w": "bánh donut",
+          "a": "cái bánh donut",
+          "alt": [
+            "cái bánh donut",
+            "chiếc bánh donut",
+            "donut",
+            "bánh vòng",
+            "bánh doughnut",
+            "bánh đô nút"
+          ]
+        },
+        "ne": {
+          "w": "डोनट",
+          "r": "donat",
+          "alt": [
+            "डोनट्",
+            "डोनट्स",
+            "डोनेट",
+            "डोनाट"
+          ]
         }
       }
     },
@@ -7382,6 +9785,27 @@
         },
         "it": {
           "w": "i noodles"
+        },
+        "vi": {
+          "w": "mì",
+          "alt": [
+            "mỳ",
+            "mì sợi",
+            "sợi mì",
+            "bát mì",
+            "tô mì",
+            "noodles"
+          ]
+        },
+        "ne": {
+          "w": "चाउचाउ",
+          "r": "chaauchaau",
+          "alt": [
+            "चाउ चाउ",
+            "नुडल्स",
+            "न्युडल्स",
+            "न्यूडल्स"
+          ]
         }
       }
     },
@@ -7435,6 +9859,24 @@
         },
         "it": {
           "w": "i cereali"
+        },
+        "vi": {
+          "w": "ngũ cốc",
+          "alt": [
+            "ngũ cốc ăn sáng",
+            "bát ngũ cốc",
+            "tô ngũ cốc",
+            "cereal"
+          ]
+        },
+        "ne": {
+          "w": "सिरियल",
+          "r": "siriyal",
+          "alt": [
+            "सेरियल",
+            "सिरिअल",
+            "सिरीयल"
+          ]
         }
       }
     },
@@ -7490,6 +9932,23 @@
         },
         "it": {
           "w": "la tazza"
+        },
+        "vi": {
+          "w": "cốc",
+          "a": "cái cốc",
+          "alt": [
+            "cái cốc",
+            "tách",
+            "cái tách",
+            "ca",
+            "cái ca",
+            "ly",
+            "cái ly"
+          ]
+        },
+        "ne": {
+          "w": "कप",
+          "r": "kap"
         }
       }
     },
@@ -7541,6 +10000,27 @@
         },
         "it": {
           "w": "il bicchiere"
+        },
+        "vi": {
+          "w": "cốc thủy tinh",
+          "a": "cái cốc thủy tinh",
+          "alt": [
+            "cái cốc thủy tinh",
+            "cốc",
+            "cái cốc",
+            "ly",
+            "cái ly",
+            "ly thủy tinh",
+            "cái ly thủy tinh",
+            "cốc thuỷ tinh"
+          ]
+        },
+        "ne": {
+          "w": "गिलास",
+          "r": "gilaas",
+          "alt": [
+            "ग्लास"
+          ]
         }
       }
     },
@@ -7593,6 +10073,24 @@
         },
         "it": {
           "w": "il piatto"
+        },
+        "vi": {
+          "w": "đĩa",
+          "a": "cái đĩa",
+          "alt": [
+            "cái đĩa",
+            "dĩa",
+            "cái dĩa",
+            "chiếc đĩa"
+          ]
+        },
+        "ne": {
+          "w": "थाल",
+          "r": "thaal",
+          "alt": [
+            "प्लेट",
+            "थाली"
+          ]
         }
       }
     },
@@ -7647,6 +10145,26 @@
         },
         "it": {
           "w": "la ciotola"
+        },
+        "vi": {
+          "w": "bát",
+          "a": "cái bát",
+          "alt": [
+            "cái bát",
+            "chén",
+            "cái chén",
+            "tô",
+            "cái tô"
+          ]
+        },
+        "ne": {
+          "w": "कचौरा",
+          "r": "kachauraa",
+          "alt": [
+            "कचौरो",
+            "बाटा",
+            "बाउल"
+          ]
         }
       }
     },
@@ -7700,6 +10218,24 @@
         },
         "it": {
           "w": "il cucchiaio"
+        },
+        "vi": {
+          "w": "thìa",
+          "a": "cái thìa",
+          "alt": [
+            "cái thìa",
+            "muỗng",
+            "cái muỗng"
+          ]
+        },
+        "ne": {
+          "w": "चम्चा",
+          "r": "chamchaa",
+          "alt": [
+            "चम्मच",
+            "चमचा",
+            "चम्चो"
+          ]
         }
       }
     },
@@ -7749,6 +10285,25 @@
         },
         "it": {
           "w": "la forchetta"
+        },
+        "vi": {
+          "w": "dĩa",
+          "a": "cái dĩa",
+          "alt": [
+            "cái dĩa",
+            "nĩa",
+            "cái nĩa"
+          ]
+        },
+        "ne": {
+          "w": "काँटा",
+          "r": "kaantaa",
+          "alt": [
+            "काटा",
+            "कांटा",
+            "फोर्क",
+            "काँटाचम्चा"
+          ]
         }
       }
     },
@@ -7804,6 +10359,23 @@
         },
         "it": {
           "w": "il coltello"
+        },
+        "vi": {
+          "w": "dao",
+          "a": "con dao",
+          "alt": [
+            "con dao",
+            "cái dao"
+          ]
+        },
+        "ne": {
+          "w": "चक्कु",
+          "r": "chakku",
+          "alt": [
+            "चक्कू",
+            "छुरी",
+            "छुरा"
+          ]
         }
       }
     },
@@ -7856,6 +10428,25 @@
         },
         "it": {
           "w": "la pentola"
+        },
+        "vi": {
+          "w": "nồi",
+          "a": "cái nồi",
+          "alt": [
+            "cái nồi",
+            "chiếc nồi",
+            "xoong",
+            "cái xoong"
+          ]
+        },
+        "ne": {
+          "w": "भाँडो",
+          "r": "bhaando",
+          "alt": [
+            "भाडो",
+            "भाँडा",
+            "पोट"
+          ]
         }
       }
     },
@@ -7905,6 +10496,28 @@
         },
         "it": {
           "w": "la padella"
+        },
+        "vi": {
+          "w": "chảo",
+          "a": "cái chảo",
+          "alt": [
+            "cái chảo",
+            "chảo rán",
+            "chảo chiên",
+            "cái chảo rán",
+            "cái chảo chiên"
+          ]
+        },
+        "ne": {
+          "w": "कराई",
+          "r": "karaai",
+          "alt": [
+            "कराइ",
+            "कराही",
+            "फ्राइङ प्यान",
+            "फ्राइपान",
+            "फ्राइङपान"
+          ]
         }
       }
     },
@@ -7960,6 +10573,30 @@
         },
         "it": {
           "w": "il bollitore"
+        },
+        "vi": {
+          "w": "ấm đun nước",
+          "a": "cái ấm đun nước",
+          "alt": [
+            "cái ấm đun nước",
+            "ấm siêu tốc",
+            "cái ấm siêu tốc",
+            "ấm nước",
+            "cái ấm nước",
+            "bình đun nước",
+            "cái bình đun nước",
+            "ấm điện"
+          ]
+        },
+        "ne": {
+          "w": "केतली",
+          "r": "ketalee",
+          "alt": [
+            "केतलि",
+            "केट्ली",
+            "केटली",
+            "किटली"
+          ]
         }
       }
     },
@@ -8019,6 +10656,24 @@
         },
         "it": {
           "w": "il frigorifero"
+        },
+        "vi": {
+          "w": "tủ lạnh",
+          "a": "cái tủ lạnh",
+          "alt": [
+            "cái tủ lạnh",
+            "chiếc tủ lạnh"
+          ]
+        },
+        "ne": {
+          "w": "फ्रिज",
+          "r": "phrij",
+          "alt": [
+            "फ्रिज्",
+            "फ्रीज",
+            "रेफ्रिजेरेटर",
+            "रेफ्रिजरेटर"
+          ]
         }
       }
     },
@@ -8072,6 +10727,24 @@
         },
         "it": {
           "w": "il forno"
+        },
+        "vi": {
+          "w": "lò nướng",
+          "a": "cái lò nướng",
+          "alt": [
+            "cái lò nướng",
+            "chiếc lò nướng",
+            "lò",
+            "cái lò"
+          ]
+        },
+        "ne": {
+          "w": "ओभन",
+          "r": "obhan",
+          "alt": [
+            "ओवन",
+            "ओभेन"
+          ]
         }
       }
     },
@@ -8119,6 +10792,28 @@
         },
         "it": {
           "w": "il microonde"
+        },
+        "vi": {
+          "w": "lò vi sóng",
+          "a": "cái lò vi sóng",
+          "alt": [
+            "cái lò vi sóng",
+            "chiếc lò vi sóng",
+            "lò vi ba",
+            "cái lò vi ba",
+            "lò microwave"
+          ]
+        },
+        "ne": {
+          "w": "माइक्रोवेव",
+          "r": "maaikrowev",
+          "alt": [
+            "माइक्रोवेभ",
+            "माइक्रोवेभ ओभन",
+            "माइक्रोओभन",
+            "माइक्रो ओभन",
+            "माइक्रोवेव ओवन"
+          ]
         }
       }
     },
@@ -8165,6 +10860,26 @@
         },
         "it": {
           "w": "il tostapane"
+        },
+        "vi": {
+          "w": "máy nướng bánh mì",
+          "a": "cái máy nướng bánh mì",
+          "alt": [
+            "cái máy nướng bánh mì",
+            "lò nướng bánh mì",
+            "cái lò nướng bánh mì",
+            "máy nướng bánh",
+            "cái máy nướng bánh",
+            "toaster"
+          ]
+        },
+        "ne": {
+          "w": "टोस्टर",
+          "r": "tostar",
+          "alt": [
+            "टोस्टार",
+            "टोस्टर्"
+          ]
         }
       }
     },
@@ -8218,6 +10933,25 @@
         },
         "it": {
           "w": "la bottiglia"
+        },
+        "vi": {
+          "w": "chai",
+          "a": "cái chai",
+          "alt": [
+            "cái chai",
+            "chiếc chai",
+            "chai nước"
+          ]
+        },
+        "ne": {
+          "w": "बोतल",
+          "r": "botal",
+          "alt": [
+            "बोत्तल",
+            "बोटल",
+            "सिसी",
+            "शिशी"
+          ]
         }
       }
     },
@@ -8273,6 +11007,24 @@
         },
         "it": {
           "w": "il barattolo"
+        },
+        "vi": {
+          "w": "lọ",
+          "a": "cái lọ",
+          "alt": [
+            "cái lọ",
+            "hũ",
+            "cái hũ",
+            "hủ",
+            "cái hủ"
+          ]
+        },
+        "ne": {
+          "w": "जार",
+          "r": "jaar",
+          "alt": [
+            "जार्"
+          ]
         }
       }
     },
@@ -8323,6 +11075,27 @@
         },
         "it": {
           "w": "il tagliere"
+        },
+        "vi": {
+          "w": "thớt",
+          "a": "cái thớt",
+          "alt": [
+            "cái thớt",
+            "thớt gỗ",
+            "cái thớt gỗ",
+            "tấm thớt",
+            "miếng thớt"
+          ]
+        },
+        "ne": {
+          "w": "चपिङ बोर्ड",
+          "r": "chaping bord",
+          "alt": [
+            "चपिङ्ग बोर्ड",
+            "चप्पिङ बोर्ड",
+            "चपिङबोर्ड",
+            "काट्ने पाटा"
+          ]
         }
       }
     },
@@ -8386,6 +11159,29 @@
           "alt": [
             "il cestino"
           ]
+        },
+        "vi": {
+          "w": "thùng rác",
+          "a": "cái thùng rác",
+          "alt": [
+            "cái thùng rác",
+            "thùng đựng rác",
+            "sọt rác",
+            "cái sọt rác",
+            "giỏ rác",
+            "cái giỏ rác"
+          ]
+        },
+        "ne": {
+          "w": "डस्टबिन",
+          "r": "dastbin",
+          "alt": [
+            "डस्ट बिन",
+            "बिन",
+            "फोहोरको डब्बा",
+            "फोहोरको डिब्बा",
+            "फोहोर फाल्ने डब्बा"
+          ]
         }
       }
     },
@@ -8437,6 +11233,29 @@
         },
         "it": {
           "w": "il portapranzo"
+        },
+        "vi": {
+          "w": "hộp cơm",
+          "a": "cái hộp cơm",
+          "alt": [
+            "cái hộp cơm",
+            "hộp đựng cơm",
+            "hộp cơm trưa",
+            "hộp ăn trưa",
+            "hộp đựng đồ ăn"
+          ]
+        },
+        "ne": {
+          "w": "टिफिन बक्स",
+          "r": "tiphin baks",
+          "alt": [
+            "टिफिन",
+            "टिफिनबक्स",
+            "टिफिन बाकस",
+            "लन्चबक्स",
+            "लन्च बक्स",
+            "खाजा बाकस"
+          ]
         }
       }
     },
@@ -8487,6 +11306,30 @@
         },
         "it": {
           "w": "la teiera"
+        },
+        "vi": {
+          "w": "ấm trà",
+          "a": "cái ấm trà",
+          "alt": [
+            "cái ấm trà",
+            "ấm chè",
+            "cái ấm chè",
+            "bình trà",
+            "cái bình trà",
+            "ấm pha trà",
+            "ấm tích"
+          ]
+        },
+        "ne": {
+          "w": "चियादानी",
+          "r": "chiyaadaanee",
+          "alt": [
+            "चिया केतली",
+            "चियाकेतली",
+            "चियाको केतली",
+            "टिपट",
+            "टी पट"
+          ]
         }
       }
     },
@@ -8547,6 +11390,24 @@
         },
         "it": {
           "w": "il divano"
+        },
+        "vi": {
+          "w": "ghế sofa",
+          "a": "cái ghế sofa",
+          "alt": [
+            "cái ghế sofa",
+            "ghế sô pha",
+            "cái ghế sô pha",
+            "ghế sa lông",
+            "cái ghế sa lông",
+            "sô pha",
+            "sofa",
+            "ghế salon"
+          ]
+        },
+        "ne": {
+          "w": "सोफा",
+          "r": "sophaa"
         }
       }
     },
@@ -8598,6 +11459,23 @@
         },
         "it": {
           "w": "la sedia"
+        },
+        "vi": {
+          "w": "ghế",
+          "a": "cái ghế",
+          "alt": [
+            "cái ghế",
+            "chiếc ghế"
+          ]
+        },
+        "ne": {
+          "w": "कुर्सी",
+          "r": "kursee",
+          "alt": [
+            "कुर्सि",
+            "कुरसी",
+            "चेयर"
+          ]
         }
       }
     },
@@ -8650,6 +11528,22 @@
         },
         "it": {
           "w": "il tavolo"
+        },
+        "vi": {
+          "w": "bàn",
+          "a": "cái bàn",
+          "alt": [
+            "cái bàn",
+            "chiếc bàn"
+          ]
+        },
+        "ne": {
+          "w": "टेबल",
+          "r": "tebal",
+          "alt": [
+            "टेबुल",
+            "टेबिल"
+          ]
         }
       }
     },
@@ -8699,6 +11593,23 @@
         },
         "it": {
           "w": "il letto"
+        },
+        "vi": {
+          "w": "giường",
+          "a": "cái giường",
+          "alt": [
+            "cái giường",
+            "chiếc giường"
+          ]
+        },
+        "ne": {
+          "w": "ओछ्यान",
+          "r": "ochhyaan",
+          "alt": [
+            "बेड",
+            "खाट",
+            "बिस्तरा"
+          ]
         }
       }
     },
@@ -8745,6 +11656,24 @@
         },
         "it": {
           "w": "il cuscino"
+        },
+        "vi": {
+          "w": "gối",
+          "a": "cái gối",
+          "alt": [
+            "cái gối",
+            "chiếc gối"
+          ]
+        },
+        "ne": {
+          "w": "सिरानी",
+          "r": "siraanee",
+          "alt": [
+            "सिरानि",
+            "सिरान",
+            "तकिया",
+            "पिलो"
+          ]
         }
       }
     },
@@ -8801,6 +11730,26 @@
         },
         "it": {
           "w": "la coperta"
+        },
+        "vi": {
+          "w": "chăn",
+          "a": "cái chăn",
+          "alt": [
+            "cái chăn",
+            "tấm chăn",
+            "mền",
+            "cái mền",
+            "chăn mền"
+          ]
+        },
+        "ne": {
+          "w": "कम्बल",
+          "r": "kambal",
+          "alt": [
+            "कम्मल",
+            "ब्ल्याङ्केट",
+            "ब्ल्यांकेट"
+          ]
         }
       }
     },
@@ -8856,6 +11805,28 @@
         },
         "it": {
           "w": "la lampada"
+        },
+        "vi": {
+          "w": "đèn",
+          "a": "cái đèn",
+          "alt": [
+            "cái đèn",
+            "chiếc đèn",
+            "đèn bàn",
+            "cái đèn bàn",
+            "đèn ngủ",
+            "cái đèn ngủ"
+          ]
+        },
+        "ne": {
+          "w": "बत्ती",
+          "r": "battee",
+          "alt": [
+            "बत्ति",
+            "ल्याम्प",
+            "लाम्प",
+            "लैम्प"
+          ]
         }
       }
     },
@@ -8906,6 +11877,23 @@
         },
         "it": {
           "w": "l'orologio"
+        },
+        "vi": {
+          "w": "đồng hồ",
+          "a": "cái đồng hồ",
+          "alt": [
+            "cái đồng hồ",
+            "chiếc đồng hồ",
+            "đồng hồ treo tường",
+            "đồng hồ để bàn"
+          ]
+        },
+        "ne": {
+          "w": "घडी",
+          "r": "ghadee",
+          "alt": [
+            "घडि"
+          ]
         }
       }
     },
@@ -8954,6 +11942,23 @@
         },
         "it": {
           "w": "la porta"
+        },
+        "vi": {
+          "w": "cửa",
+          "a": "cánh cửa",
+          "alt": [
+            "cánh cửa",
+            "cửa ra vào",
+            "cái cửa",
+            "cửa chính"
+          ]
+        },
+        "ne": {
+          "w": "ढोका",
+          "r": "dhokaa",
+          "alt": [
+            "ढोको"
+          ]
         }
       }
     },
@@ -9005,6 +12010,23 @@
         },
         "it": {
           "w": "la finestra"
+        },
+        "vi": {
+          "w": "cửa sổ",
+          "a": "cái cửa sổ",
+          "alt": [
+            "cái cửa sổ",
+            "ô cửa sổ",
+            "cánh cửa sổ"
+          ]
+        },
+        "ne": {
+          "w": "झ्याल",
+          "r": "jhyaal",
+          "alt": [
+            "विन्डो",
+            "झ्याल्"
+          ]
         }
       }
     },
@@ -9056,6 +12078,27 @@
         },
         "it": {
           "w": "le scale"
+        },
+        "vi": {
+          "w": "cầu thang",
+          "a": "cái cầu thang",
+          "alt": [
+            "cái cầu thang",
+            "cầu thang bộ",
+            "bậc thang",
+            "bậc cầu thang"
+          ]
+        },
+        "ne": {
+          "w": "सिँढी",
+          "r": "sindhee",
+          "alt": [
+            "सिढी",
+            "सिंढी",
+            "सिँडी",
+            "भर्याङ",
+            "भर्याङ्ग"
+          ]
         }
       }
     },
@@ -9105,6 +12148,21 @@
         },
         "it": {
           "w": "lo specchio"
+        },
+        "vi": {
+          "w": "gương",
+          "a": "cái gương",
+          "alt": [
+            "cái gương",
+            "tấm gương"
+          ]
+        },
+        "ne": {
+          "w": "ऐना",
+          "r": "ainaa",
+          "alt": [
+            "ऐनो"
+          ]
         }
       }
     },
@@ -9168,6 +12226,30 @@
           "alt": [
             "la tv"
           ]
+        },
+        "vi": {
+          "w": "ti vi",
+          "a": "cái ti vi",
+          "alt": [
+            "cái ti vi",
+            "tivi",
+            "cái tivi",
+            "chiếc ti vi",
+            "chiếc tivi",
+            "vô tuyến"
+          ]
+        },
+        "ne": {
+          "w": "टिभी",
+          "r": "tibhee",
+          "alt": [
+            "टीभी",
+            "टेलिभिजन",
+            "टेलीभिजन",
+            "टेलिविजन",
+            "टीवी",
+            "टिवी"
+          ]
         }
       }
     },
@@ -9222,6 +12304,29 @@
         },
         "it": {
           "w": "il telecomando"
+        },
+        "vi": {
+          "w": "điều khiển",
+          "a": "cái điều khiển",
+          "alt": [
+            "cái điều khiển",
+            "điều khiển từ xa",
+            "cái điều khiển từ xa",
+            "remote",
+            "cái remote",
+            "điều khiển tivi",
+            "điều khiển ti vi"
+          ]
+        },
+        "ne": {
+          "w": "रिमोट",
+          "r": "rimot",
+          "alt": [
+            "रिमोट कन्ट्रोल",
+            "रिमोट कण्ट्रोल",
+            "रिमोट कंट्रोल",
+            "रिमोट कन्ट्रोलर"
+          ]
         }
       }
     },
@@ -9282,6 +12387,26 @@
         },
         "it": {
           "w": "il telefono"
+        },
+        "vi": {
+          "w": "điện thoại",
+          "a": "cái điện thoại",
+          "alt": [
+            "cái điện thoại",
+            "chiếc điện thoại",
+            "điện thoại di động",
+            "điện thoại thông minh"
+          ]
+        },
+        "ne": {
+          "w": "फोन",
+          "r": "phon",
+          "alt": [
+            "टेलिफोन",
+            "टेलीफोन",
+            "मोबाइल",
+            "मोबाइल फोन"
+          ]
         }
       }
     },
@@ -9337,6 +12462,28 @@
         },
         "it": {
           "w": "il portatile"
+        },
+        "vi": {
+          "w": "máy tính",
+          "a": "cái máy tính",
+          "alt": [
+            "cái máy tính",
+            "máy tính xách tay",
+            "cái máy tính xách tay",
+            "laptop",
+            "cái laptop",
+            "máy vi tính"
+          ]
+        },
+        "ne": {
+          "w": "ल्यापटप",
+          "r": "lyaaptap",
+          "alt": [
+            "ल्याप्टप",
+            "ल्यापटोप",
+            "ल्याप्टोप",
+            "लेपटप"
+          ]
         }
       }
     },
@@ -9387,6 +12534,27 @@
         },
         "it": {
           "w": "la tenda"
+        },
+        "vi": {
+          "w": "rèm cửa",
+          "a": "tấm rèm cửa",
+          "alt": [
+            "tấm rèm cửa",
+            "rèm",
+            "tấm rèm",
+            "cái rèm",
+            "màn cửa",
+            "tấm màn cửa"
+          ]
+        },
+        "ne": {
+          "w": "पर्दा",
+          "r": "pardaa",
+          "alt": [
+            "परदा",
+            "पर्दो",
+            "कर्टन"
+          ]
         }
       }
     },
@@ -9442,6 +12610,28 @@
         },
         "it": {
           "w": "il tappeto"
+        },
+        "vi": {
+          "w": "thảm",
+          "a": "tấm thảm",
+          "alt": [
+            "tấm thảm",
+            "cái thảm",
+            "thảm trải sàn",
+            "thảm lót sàn",
+            "tấm thảm trải sàn"
+          ]
+        },
+        "ne": {
+          "w": "गलैँचा",
+          "r": "galainchaa",
+          "alt": [
+            "गलैंचा",
+            "गलैचा",
+            "गलिचा",
+            "गलीचा",
+            "कार्पेट"
+          ]
         }
       }
     },
@@ -9495,6 +12685,29 @@
         },
         "it": {
           "w": "la libreria"
+        },
+        "vi": {
+          "w": "giá sách",
+          "a": "cái giá sách",
+          "alt": [
+            "cái giá sách",
+            "kệ sách",
+            "cái kệ sách",
+            "tủ sách",
+            "cái tủ sách",
+            "giá để sách"
+          ]
+        },
+        "ne": {
+          "w": "बुकसेल्फ",
+          "r": "bukselph",
+          "alt": [
+            "किताबको दराज",
+            "किताब राख्ने दराज",
+            "बुक सेल्फ",
+            "किताबको र्याक",
+            "किताब राख्ने र्याक"
+          ]
         }
       }
     },
@@ -9543,6 +12756,27 @@
         },
         "it": {
           "w": "l'armadio"
+        },
+        "vi": {
+          "w": "tủ quần áo",
+          "a": "cái tủ quần áo",
+          "alt": [
+            "cái tủ quần áo",
+            "tủ đựng quần áo",
+            "tủ áo",
+            "tủ áo quần",
+            "cái tủ áo quần"
+          ]
+        },
+        "ne": {
+          "w": "दराज",
+          "r": "daraaj",
+          "alt": [
+            "आलमारी",
+            "अलमारी",
+            "वार्डरोब",
+            "लुगा राख्ने दराज"
+          ]
         }
       }
     },
@@ -9593,6 +12827,26 @@
         },
         "it": {
           "w": "il vaso"
+        },
+        "vi": {
+          "w": "lọ hoa",
+          "a": "cái lọ hoa",
+          "alt": [
+            "cái lọ hoa",
+            "bình hoa",
+            "cái bình hoa",
+            "bình cắm hoa",
+            "lọ cắm hoa"
+          ]
+        },
+        "ne": {
+          "w": "फूलदानी",
+          "r": "phuldaanee",
+          "alt": [
+            "फुलदानी",
+            "फूलदानि",
+            "फुलदानि"
+          ]
         }
       }
     },
@@ -9645,6 +12899,27 @@
         },
         "it": {
           "w": "la chiave"
+        },
+        "vi": {
+          "w": "chìa khóa",
+          "a": "cái chìa khóa",
+          "alt": [
+            "cái chìa khóa",
+            "chiếc chìa khóa",
+            "chìa khoá",
+            "cái chìa khoá",
+            "chìa"
+          ]
+        },
+        "ne": {
+          "w": "चाबी",
+          "r": "chaabee",
+          "alt": [
+            "चाबि",
+            "साँचो",
+            "साचो",
+            "सांचो"
+          ]
         }
       }
     },
@@ -9695,6 +12970,26 @@
         },
         "it": {
           "w": "il ventilatore"
+        },
+        "vi": {
+          "w": "quạt",
+          "a": "cái quạt",
+          "alt": [
+            "cái quạt",
+            "chiếc quạt",
+            "quạt điện",
+            "cái quạt điện",
+            "quạt máy",
+            "cái quạt máy"
+          ]
+        },
+        "ne": {
+          "w": "पङ्खा",
+          "r": "pankhaa",
+          "alt": [
+            "पंखा",
+            "फ्यान"
+          ]
         }
       }
     },
@@ -9744,6 +13039,25 @@
         },
         "it": {
           "w": "l'aspirapolvere"
+        },
+        "vi": {
+          "w": "máy hút bụi",
+          "a": "cái máy hút bụi",
+          "alt": [
+            "cái máy hút bụi",
+            "chiếc máy hút bụi"
+          ]
+        },
+        "ne": {
+          "w": "भ्याक्युम क्लिनर",
+          "r": "bhyaakyum klinar",
+          "alt": [
+            "भ्याकुम क्लिनर",
+            "भ्याक्युम क्लीनर",
+            "भ्याकुम क्लीनर",
+            "भ्याक्युम",
+            "भ्याकुम"
+          ]
         }
       }
     },
@@ -9795,6 +13109,26 @@
         },
         "it": {
           "w": "la scopa"
+        },
+        "vi": {
+          "w": "chổi",
+          "a": "cái chổi",
+          "alt": [
+            "cái chổi",
+            "cây chổi",
+            "chổi quét nhà",
+            "cây chổi quét nhà",
+            "cái chổi quét nhà"
+          ]
+        },
+        "ne": {
+          "w": "कुचो",
+          "r": "kucho",
+          "alt": [
+            "कुचा",
+            "झाडु",
+            "झाडू"
+          ]
         }
       }
     },
@@ -9852,6 +13186,28 @@
         },
         "it": {
           "w": "il cesto"
+        },
+        "vi": {
+          "w": "giỏ",
+          "a": "cái giỏ",
+          "alt": [
+            "cái giỏ",
+            "giỏ đựng đồ",
+            "rổ",
+            "cái rổ",
+            "làn",
+            "cái làn"
+          ]
+        },
+        "ne": {
+          "w": "डालो",
+          "r": "daalo",
+          "alt": [
+            "डाला",
+            "टोकरी",
+            "बास्केट",
+            "डोको"
+          ]
         }
       }
     },
@@ -9899,6 +13255,26 @@
         },
         "it": {
           "w": "la candela"
+        },
+        "vi": {
+          "w": "nến",
+          "a": "cây nến",
+          "alt": [
+            "cây nến",
+            "ngọn nến",
+            "đèn cầy",
+            "cây đèn cầy"
+          ]
+        },
+        "ne": {
+          "w": "मैनबत्ती",
+          "r": "mainbattee",
+          "alt": [
+            "मैनबत्ति",
+            "मैन बत्ती",
+            "मेनबत्ती",
+            "क्यान्डल"
+          ]
         }
       }
     },
@@ -9948,6 +13324,29 @@
         },
         "it": {
           "w": "la macchina fotografica"
+        },
+        "vi": {
+          "w": "máy ảnh",
+          "a": "cái máy ảnh",
+          "alt": [
+            "cái máy ảnh",
+            "chiếc máy ảnh",
+            "máy chụp hình",
+            "cái máy chụp hình",
+            "máy chụp ảnh",
+            "camera",
+            "cái camera"
+          ]
+        },
+        "ne": {
+          "w": "क्यामेरा",
+          "r": "kyaameraa",
+          "alt": [
+            "क्यामरा",
+            "कैमरा",
+            "केमेरा",
+            "कामेरा"
+          ]
         }
       }
     },
@@ -9998,6 +13397,29 @@
         },
         "it": {
           "w": "le cuffie"
+        },
+        "vi": {
+          "w": "tai nghe",
+          "a": "cái tai nghe",
+          "alt": [
+            "cái tai nghe",
+            "chiếc tai nghe",
+            "đôi tai nghe",
+            "tai nghe chụp tai",
+            "headphone",
+            "headphones"
+          ]
+        },
+        "ne": {
+          "w": "हेडफोन",
+          "r": "hedphon",
+          "alt": [
+            "हेडफोन्स",
+            "हेडफोन्",
+            "हेड फोन",
+            "इयरफोन",
+            "हेडसेट"
+          ]
         }
       }
     },
@@ -10044,6 +13466,28 @@
         },
         "it": {
           "w": "lo spazzolino da denti"
+        },
+        "vi": {
+          "w": "bàn chải đánh răng",
+          "a": "cái bàn chải đánh răng",
+          "alt": [
+            "cái bàn chải đánh răng",
+            "cây bàn chải đánh răng",
+            "bàn chải răng",
+            "cái bàn chải răng"
+          ]
+        },
+        "ne": {
+          "w": "टुथब्रस",
+          "r": "tuthbras",
+          "alt": [
+            "टुथब्रश",
+            "टूथब्रस",
+            "टूथब्रश",
+            "ब्रस",
+            "ब्रश",
+            "दाँतको ब्रस"
+          ]
         }
       }
     },
@@ -10092,6 +13536,25 @@
         },
         "it": {
           "w": "il dentifricio"
+        },
+        "vi": {
+          "w": "kem đánh răng",
+          "alt": [
+            "tuýp kem đánh răng",
+            "thuốc đánh răng",
+            "tuýp thuốc đánh răng",
+            "hộp kem đánh răng"
+          ]
+        },
+        "ne": {
+          "w": "टुथपेस्ट",
+          "r": "tuthpest",
+          "alt": [
+            "टूथपेस्ट",
+            "टुथपेष्ट",
+            "पेस्ट",
+            "मञ्जन"
+          ]
         }
       }
     },
@@ -10143,6 +13606,26 @@
         },
         "it": {
           "w": "il sapone"
+        },
+        "vi": {
+          "w": "xà phòng",
+          "alt": [
+            "xà bông",
+            "xà phòng thơm",
+            "xà bông thơm",
+            "bánh xà phòng",
+            "cục xà phòng",
+            "cục xà bông",
+            "bánh xà bông"
+          ]
+        },
+        "ne": {
+          "w": "साबुन",
+          "r": "saabun",
+          "alt": [
+            "साबून",
+            "सोप"
+          ]
         }
       }
     },
@@ -10190,6 +13673,27 @@
         },
         "it": {
           "w": "l'asciugamano"
+        },
+        "vi": {
+          "w": "khăn tắm",
+          "a": "cái khăn tắm",
+          "alt": [
+            "cái khăn tắm",
+            "chiếc khăn tắm",
+            "khăn bông",
+            "cái khăn bông",
+            "khăn",
+            "cái khăn"
+          ]
+        },
+        "ne": {
+          "w": "तौलिया",
+          "r": "tauliyaa",
+          "alt": [
+            "तोलिया",
+            "टावल",
+            "टावेल"
+          ]
         }
       }
     },
@@ -10245,6 +13749,25 @@
         },
         "it": {
           "w": "la vasca da bagno"
+        },
+        "vi": {
+          "w": "bồn tắm",
+          "a": "cái bồn tắm",
+          "alt": [
+            "cái bồn tắm",
+            "chiếc bồn tắm",
+            "chậu tắm",
+            "bồn tắm nằm"
+          ]
+        },
+        "ne": {
+          "w": "बाथटब",
+          "r": "baathtab",
+          "alt": [
+            "बाथ टब",
+            "बाथटप",
+            "टब"
+          ]
         }
       }
     },
@@ -10301,6 +13824,31 @@
           "alt": [
             "il gabinetto"
           ]
+        },
+        "vi": {
+          "w": "bồn cầu",
+          "a": "cái bồn cầu",
+          "alt": [
+            "cái bồn cầu",
+            "bệ xí",
+            "bồn vệ sinh",
+            "nhà vệ sinh",
+            "toilet",
+            "toa lét",
+            "cầu tiêu"
+          ]
+        },
+        "ne": {
+          "w": "टोइलेट",
+          "r": "toilet",
+          "alt": [
+            "ट्वाइलेट",
+            "ट्वाइलट",
+            "टायलेट",
+            "शौचालय",
+            "चर्पी",
+            "कमोड"
+          ]
         }
       }
     },
@@ -10354,6 +13902,24 @@
         },
         "it": {
           "w": "la doccia"
+        },
+        "vi": {
+          "w": "vòi hoa sen",
+          "a": "cái vòi hoa sen",
+          "alt": [
+            "cái vòi hoa sen",
+            "vòi sen",
+            "cái vòi sen",
+            "vòi tắm",
+            "vòi tắm hoa sen"
+          ]
+        },
+        "ne": {
+          "w": "शावर",
+          "r": "shaawar",
+          "alt": [
+            "सावर"
+          ]
         }
       }
     },
@@ -10405,6 +13971,34 @@
         },
         "it": {
           "w": "il lavandino"
+        },
+        "vi": {
+          "w": "chậu rửa mặt",
+          "a": "cái chậu rửa mặt",
+          "alt": [
+            "cái chậu rửa mặt",
+            "chậu rửa",
+            "bồn rửa mặt",
+            "cái bồn rửa mặt",
+            "bồn rửa",
+            "bồn rửa tay",
+            "chậu rửa tay",
+            "lavabo",
+            "la va bô",
+            "cái lavabo"
+          ]
+        },
+        "ne": {
+          "w": "वासबेसिन",
+          "r": "waasbesin",
+          "alt": [
+            "वाशबेसिन",
+            "वास बेसिन",
+            "वाश बेसिन",
+            "बेसिन",
+            "सिङ्क",
+            "सिंक"
+          ]
         }
       }
     },
@@ -10458,6 +14052,25 @@
         },
         "it": {
           "w": "il rubinetto"
+        },
+        "vi": {
+          "w": "vòi nước",
+          "a": "cái vòi nước",
+          "alt": [
+            "cái vòi nước",
+            "vòi",
+            "cái vòi"
+          ]
+        },
+        "ne": {
+          "w": "धारा",
+          "r": "dhaaraa",
+          "alt": [
+            "धारो",
+            "ट्याप",
+            "नल",
+            "पानीको धारा"
+          ]
         }
       }
     },
@@ -10513,6 +14126,32 @@
         },
         "it": {
           "w": "il pettine"
+        },
+        "vi": {
+          "w": "lược",
+          "a": "cái lược",
+          "alt": [
+            "cái lược",
+            "chiếc lược",
+            "cây lược",
+            "lược chải tóc",
+            "cái lược chải tóc",
+            "lược chải đầu"
+          ]
+        },
+        "ne": {
+          "w": "काइँयो",
+          "r": "kaainyo",
+          "alt": [
+            "काइयो",
+            "काँइयो",
+            "कङ्गियो",
+            "कंगियो",
+            "कङ्घी",
+            "कंघी",
+            "कङ्गी",
+            "कंगी"
+          ]
         }
       }
     },
@@ -10566,6 +14205,28 @@
         },
         "it": {
           "w": "la carta igienica"
+        },
+        "vi": {
+          "w": "giấy vệ sinh",
+          "a": "cuộn giấy vệ sinh",
+          "alt": [
+            "cuộn giấy vệ sinh",
+            "giấy toilet",
+            "cuộn giấy toilet",
+            "giấy vệ sinh cuộn"
+          ]
+        },
+        "ne": {
+          "w": "टोइलेट पेपर",
+          "r": "toilet pepar",
+          "alt": [
+            "ट्वाइलेट पेपर",
+            "टायलेट पेपर",
+            "टिस्यु पेपर",
+            "टिस्यु",
+            "टिसु पेपर",
+            "टिसु"
+          ]
         }
       }
     },
@@ -10612,6 +14273,27 @@
         },
         "it": {
           "w": "la spugna"
+        },
+        "vi": {
+          "w": "bọt biển",
+          "a": "miếng bọt biển",
+          "alt": [
+            "miếng bọt biển",
+            "cục bọt biển",
+            "mút",
+            "miếng mút",
+            "miếng xốp",
+            "bông tắm",
+            "mút tắm"
+          ]
+        },
+        "ne": {
+          "w": "स्पन्ज",
+          "r": "spanj",
+          "alt": [
+            "स्पञ्ज",
+            "स्पंज"
+          ]
         }
       }
     },
@@ -10664,6 +14346,29 @@
         },
         "it": {
           "w": "il paperino di gomma"
+        },
+        "vi": {
+          "w": "vịt cao su",
+          "a": "con vịt cao su",
+          "alt": [
+            "con vịt cao su",
+            "vịt nhựa",
+            "con vịt nhựa",
+            "vịt đồ chơi",
+            "con vịt đồ chơi",
+            "vịt vàng",
+            "con vịt vàng"
+          ]
+        },
+        "ne": {
+          "w": "रबरको हाँस",
+          "r": "rabarko haans",
+          "alt": [
+            "रबर हाँस",
+            "रबरको हास",
+            "रबर डक",
+            "रबरको डक"
+          ]
         }
       }
     },
@@ -10714,6 +14419,28 @@
         },
         "it": {
           "w": "lo shampoo"
+        },
+        "vi": {
+          "w": "dầu gội đầu",
+          "alt": [
+            "dầu gội",
+            "chai dầu gội",
+            "chai dầu gội đầu",
+            "shampoo",
+            "sữa gội đầu",
+            "nước gội đầu"
+          ]
+        },
+        "ne": {
+          "w": "स्याम्पु",
+          "r": "syaampu",
+          "alt": [
+            "स्याम्पू",
+            "शैम्पू",
+            "शाम्पु",
+            "सेम्पु",
+            "श्याम्पू"
+          ]
         }
       }
     },
@@ -10766,6 +14493,25 @@
         },
         "it": {
           "w": "la scarpa"
+        },
+        "vi": {
+          "w": "giày",
+          "a": "chiếc giày",
+          "alt": [
+            "chiếc giày",
+            "cái giày",
+            "đôi giày",
+            "giầy",
+            "chiếc giầy",
+            "đôi giầy"
+          ]
+        },
+        "ne": {
+          "w": "जुत्ता",
+          "r": "juttaa",
+          "alt": [
+            "जुत्तो"
+          ]
         }
       }
     },
@@ -10818,6 +14564,26 @@
         },
         "it": {
           "w": "il calzino"
+        },
+        "vi": {
+          "w": "tất",
+          "a": "chiếc tất",
+          "alt": [
+            "chiếc tất",
+            "cái tất",
+            "đôi tất",
+            "vớ",
+            "chiếc vớ",
+            "cái vớ",
+            "đôi vớ"
+          ]
+        },
+        "ne": {
+          "w": "मोजा",
+          "r": "mojaa",
+          "alt": [
+            "मोजो"
+          ]
         }
       }
     },
@@ -10873,6 +14639,25 @@
         },
         "it": {
           "w": "il cappello"
+        },
+        "vi": {
+          "w": "mũ",
+          "a": "cái mũ",
+          "alt": [
+            "cái mũ",
+            "chiếc mũ",
+            "nón",
+            "cái nón",
+            "chiếc nón"
+          ]
+        },
+        "ne": {
+          "w": "टोपी",
+          "r": "topee",
+          "alt": [
+            "टोपि",
+            "ह्याट"
+          ]
         }
       }
     },
@@ -10932,6 +14717,32 @@
         },
         "it": {
           "w": "la maglietta"
+        },
+        "vi": {
+          "w": "áo phông",
+          "a": "cái áo phông",
+          "alt": [
+            "cái áo phông",
+            "chiếc áo phông",
+            "áo thun",
+            "cái áo thun",
+            "chiếc áo thun",
+            "áo t-shirt",
+            "áo ti sớt"
+          ]
+        },
+        "ne": {
+          "w": "टिसर्ट",
+          "r": "tisart",
+          "alt": [
+            "टी-सर्ट",
+            "टी सर्ट",
+            "टी-शर्ट",
+            "टी शर्ट",
+            "टिशर्ट",
+            "टीशर्ट",
+            "टीसर्ट"
+          ]
         }
       }
     },
@@ -10989,6 +14800,33 @@
         },
         "it": {
           "w": "i pantaloni"
+        },
+        "vi": {
+          "w": "quần dài",
+          "a": "cái quần dài",
+          "alt": [
+            "cái quần dài",
+            "chiếc quần dài",
+            "quần",
+            "cái quần",
+            "chiếc quần",
+            "quần tây",
+            "cái quần tây",
+            "quần âu",
+            "cái quần âu"
+          ]
+        },
+        "ne": {
+          "w": "प्यान्ट",
+          "r": "pyaant",
+          "alt": [
+            "पेन्ट",
+            "पाइन्ट",
+            "पाइण्ट",
+            "पेण्ट",
+            "प्यान्ट्स",
+            "सुरुवाल"
+          ]
         }
       }
     },
@@ -11040,6 +14878,30 @@
         },
         "it": {
           "w": "i pantaloncini"
+        },
+        "vi": {
+          "w": "quần đùi",
+          "a": "cái quần đùi",
+          "alt": [
+            "cái quần đùi",
+            "quần soóc",
+            "cái quần soóc",
+            "quần sóc",
+            "quần short",
+            "cái quần short",
+            "quần ngắn",
+            "cái quần ngắn"
+          ]
+        },
+        "ne": {
+          "w": "हाफ प्यान्ट",
+          "r": "haaph pyaant",
+          "alt": [
+            "हाफप्यान्ट",
+            "हाफ पेन्ट",
+            "हाफपेन्ट",
+            "सट्स"
+          ]
         }
       }
     },
@@ -11092,6 +14954,30 @@
         },
         "it": {
           "w": "il vestito"
+        },
+        "vi": {
+          "w": "váy",
+          "a": "cái váy",
+          "alt": [
+            "cái váy",
+            "chiếc váy",
+            "váy liền",
+            "cái váy liền",
+            "đầm",
+            "cái đầm",
+            "chiếc đầm",
+            "váy đầm"
+          ]
+        },
+        "ne": {
+          "w": "फ्रक",
+          "r": "phrak",
+          "alt": [
+            "फ्रोक",
+            "फ्राक",
+            "ड्रेस",
+            "फ्रक्"
+          ]
         }
       }
     },
@@ -11152,6 +15038,28 @@
         },
         "it": {
           "w": "il maglione"
+        },
+        "vi": {
+          "w": "áo len",
+          "a": "cái áo len",
+          "alt": [
+            "cái áo len",
+            "chiếc áo len",
+            "áo ấm",
+            "cái áo ấm",
+            "áo nỉ",
+            "cái áo nỉ"
+          ]
+        },
+        "ne": {
+          "w": "स्वेटर",
+          "r": "swetar",
+          "alt": [
+            "स्वीटर",
+            "स्वेटर्",
+            "जम्पर",
+            "ज्याम्पर"
+          ]
         }
       }
     },
@@ -11209,6 +15117,25 @@
         },
         "it": {
           "w": "la giacca"
+        },
+        "vi": {
+          "w": "áo khoác",
+          "a": "cái áo khoác",
+          "alt": [
+            "cái áo khoác",
+            "chiếc áo khoác",
+            "áo jacket"
+          ]
+        },
+        "ne": {
+          "w": "ज्याकेट",
+          "r": "jyaaket",
+          "alt": [
+            "ज्याकट",
+            "जेकेट",
+            "जाकेट",
+            "ज्याकेट्"
+          ]
         }
       }
     },
@@ -11265,6 +15192,27 @@
         },
         "it": {
           "w": "gli stivali"
+        },
+        "vi": {
+          "w": "ủng",
+          "a": "đôi ủng",
+          "alt": [
+            "đôi ủng",
+            "giày ủng",
+            "đôi giày ủng",
+            "bốt",
+            "đôi bốt",
+            "giày bốt",
+            "đôi giày bốt"
+          ]
+        },
+        "ne": {
+          "w": "बुट",
+          "r": "but",
+          "alt": [
+            "बूट",
+            "बुट्स"
+          ]
         }
       }
     },
@@ -11321,6 +15269,30 @@
         },
         "it": {
           "w": "le infradito"
+        },
+        "vi": {
+          "w": "dép xỏ ngón",
+          "a": "đôi dép xỏ ngón",
+          "alt": [
+            "đôi dép xỏ ngón",
+            "dép tông",
+            "đôi dép tông",
+            "dép lê",
+            "đôi dép lê",
+            "dép kẹp",
+            "đôi dép kẹp"
+          ]
+        },
+        "ne": {
+          "w": "चप्पल",
+          "r": "chappal",
+          "alt": [
+            "हवाई चप्पल",
+            "फ्लिप फ्लप",
+            "फ्लिपफ्लप",
+            "चप्पली",
+            "स्लिपर"
+          ]
         }
       }
     },
@@ -11375,6 +15347,27 @@
         },
         "it": {
           "w": "la sciarpa"
+        },
+        "vi": {
+          "w": "khăn quàng cổ",
+          "a": "cái khăn quàng cổ",
+          "alt": [
+            "cái khăn quàng cổ",
+            "chiếc khăn quàng cổ",
+            "khăn choàng cổ",
+            "cái khăn choàng cổ",
+            "khăn quàng",
+            "khăn choàng"
+          ]
+        },
+        "ne": {
+          "w": "मफलर",
+          "r": "maphalar",
+          "alt": [
+            "मफ्लर",
+            "स्कार्फ",
+            "स्कर्फ"
+          ]
         }
       }
     },
@@ -11425,6 +15418,29 @@
         },
         "it": {
           "w": "i guanti"
+        },
+        "vi": {
+          "w": "găng tay",
+          "a": "đôi găng tay",
+          "alt": [
+            "đôi găng tay",
+            "bao tay",
+            "đôi bao tay",
+            "găng",
+            "đôi găng"
+          ]
+        },
+        "ne": {
+          "w": "पन्जा",
+          "r": "panjaa",
+          "alt": [
+            "पञ्जा",
+            "पंजा",
+            "ग्लोभ्स",
+            "ग्लोभ",
+            "ग्लोब्स",
+            "दस्ताना"
+          ]
         }
       }
     },
@@ -11477,6 +15493,30 @@
         },
         "it": {
           "w": "gli occhiali"
+        },
+        "vi": {
+          "w": "kính",
+          "a": "cái kính",
+          "alt": [
+            "cái kính",
+            "chiếc kính",
+            "kính mắt",
+            "cái kính mắt",
+            "chiếc kính mắt",
+            "mắt kính",
+            "kiếng",
+            "cái kiếng",
+            "kiếng mắt",
+            "kính đeo mắt"
+          ]
+        },
+        "ne": {
+          "w": "चस्मा",
+          "r": "chasmaa",
+          "alt": [
+            "चश्मा",
+            "चशमा"
+          ]
         }
       }
     },
@@ -11532,6 +15572,33 @@
         },
         "it": {
           "w": "gli occhiali da sole"
+        },
+        "vi": {
+          "w": "kính râm",
+          "a": "cái kính râm",
+          "alt": [
+            "cái kính râm",
+            "chiếc kính râm",
+            "kính mát",
+            "cái kính mát",
+            "chiếc kính mát",
+            "kiếng mát",
+            "cái kiếng mát",
+            "kính đen"
+          ]
+        },
+        "ne": {
+          "w": "कालो चस्मा",
+          "r": "kaalo chasmaa",
+          "alt": [
+            "कालो चश्मा",
+            "घामको चस्मा",
+            "घामको चश्मा",
+            "घाम चस्मा",
+            "सनग्लास",
+            "सनग्लासेस",
+            "सन ग्लास"
+          ]
         }
       }
     },
@@ -11589,6 +15656,29 @@
         },
         "it": {
           "w": "lo zaino"
+        },
+        "vi": {
+          "w": "ba lô",
+          "a": "cái ba lô",
+          "alt": [
+            "cái ba lô",
+            "chiếc ba lô",
+            "balo",
+            "cái balo",
+            "ba-lô",
+            "cặp sách",
+            "cái cặp sách"
+          ]
+        },
+        "ne": {
+          "w": "ब्याग",
+          "r": "byaag",
+          "alt": [
+            "ब्याकप्याक",
+            "स्कुल ब्याग",
+            "स्कूल ब्याग",
+            "झोला"
+          ]
         }
       }
     },
@@ -11640,6 +15730,28 @@
         },
         "it": {
           "w": "l'ombrello"
+        },
+        "vi": {
+          "w": "ô",
+          "a": "cái ô",
+          "alt": [
+            "cái ô",
+            "chiếc ô",
+            "dù",
+            "cái dù",
+            "chiếc dù",
+            "ô dù",
+            "cây dù"
+          ]
+        },
+        "ne": {
+          "w": "छाता",
+          "r": "chhaataa",
+          "alt": [
+            "छातो",
+            "छत्री",
+            "अम्ब्रेला"
+          ]
         }
       }
     },
@@ -11690,6 +15802,29 @@
         },
         "it": {
           "w": "il pigiama"
+        },
+        "vi": {
+          "w": "đồ ngủ",
+          "a": "bộ đồ ngủ",
+          "alt": [
+            "bộ đồ ngủ",
+            "quần áo ngủ",
+            "bộ quần áo ngủ",
+            "pijama",
+            "bộ pijama",
+            "pyjama",
+            "đồ bộ",
+            "bộ đồ bộ"
+          ]
+        },
+        "ne": {
+          "w": "पाजामा",
+          "r": "paajaamaa",
+          "alt": [
+            "पजामा",
+            "पाइजामा",
+            "पायजामा"
+          ]
         }
       }
     },
@@ -11741,6 +15876,29 @@
         },
         "it": {
           "w": "l'orologio da polso"
+        },
+        "vi": {
+          "w": "đồng hồ đeo tay",
+          "a": "chiếc đồng hồ đeo tay",
+          "alt": [
+            "chiếc đồng hồ đeo tay",
+            "cái đồng hồ đeo tay",
+            "đồng hồ tay",
+            "chiếc đồng hồ tay",
+            "đồng hồ",
+            "chiếc đồng hồ"
+          ]
+        },
+        "ne": {
+          "w": "हातघडी",
+          "r": "haatghadee",
+          "alt": [
+            "हातको घडी",
+            "घडी",
+            "रिस्टवाच",
+            "रिस्ट वाच",
+            "वाच"
+          ]
         }
       }
     },
@@ -11794,6 +15952,27 @@
         },
         "it": {
           "w": "la cintura"
+        },
+        "vi": {
+          "w": "thắt lưng",
+          "a": "chiếc thắt lưng",
+          "alt": [
+            "chiếc thắt lưng",
+            "cái thắt lưng",
+            "dây lưng",
+            "cái dây lưng",
+            "dây nịt",
+            "cái dây nịt",
+            "nịt"
+          ]
+        },
+        "ne": {
+          "w": "बेल्ट",
+          "r": "belt",
+          "alt": [
+            "पेटी",
+            "पेटि"
+          ]
         }
       }
     },
@@ -11859,6 +16038,26 @@
         },
         "it": {
           "w": "il pallone"
+        },
+        "vi": {
+          "w": "bóng",
+          "a": "quả bóng",
+          "alt": [
+            "quả bóng",
+            "trái bóng",
+            "banh",
+            "quả banh",
+            "trái banh"
+          ]
+        },
+        "ne": {
+          "w": "बल",
+          "r": "bal",
+          "alt": [
+            "बाल",
+            "गेन्द",
+            "भकुन्डो"
+          ]
         }
       }
     },
@@ -11917,6 +16116,30 @@
         },
         "it": {
           "w": "l'orsacchiotto"
+        },
+        "vi": {
+          "w": "gấu bông",
+          "a": "con gấu bông",
+          "alt": [
+            "con gấu bông",
+            "gấu teddy",
+            "con gấu teddy",
+            "gấu nhồi bông",
+            "con gấu nhồi bông",
+            "teddy"
+          ]
+        },
+        "ne": {
+          "w": "टेडी बियर",
+          "r": "tedee biyar",
+          "alt": [
+            "टेडीबियर",
+            "टेडि बियर",
+            "टेडी बेयर",
+            "टेडीबेयर",
+            "टेडी भालु",
+            "टेडि भालु"
+          ]
         }
       }
     },
@@ -11967,6 +16190,25 @@
         },
         "it": {
           "w": "la bambola"
+        },
+        "vi": {
+          "w": "búp bê",
+          "a": "con búp bê",
+          "alt": [
+            "con búp bê",
+            "em búp bê",
+            "cái búp bê"
+          ]
+        },
+        "ne": {
+          "w": "गुडिया",
+          "r": "gudiyaa",
+          "alt": [
+            "गुडीया",
+            "गुड्डी",
+            "गुड्डा",
+            "डल"
+          ]
         }
       }
     },
@@ -12014,6 +16256,32 @@
         },
         "it": {
           "w": "i mattoncini"
+        },
+        "vi": {
+          "w": "khối xếp hình",
+          "a": "bộ khối xếp hình",
+          "alt": [
+            "bộ khối xếp hình",
+            "khối xây dựng",
+            "bộ khối xây dựng",
+            "khối gỗ",
+            "xếp gỗ",
+            "bộ xếp gỗ",
+            "lego",
+            "bộ lego",
+            "đồ chơi xếp hình",
+            "khối lắp ghép",
+            "bộ lắp ghép"
+          ]
+        },
+        "ne": {
+          "w": "ब्लक",
+          "r": "blak",
+          "alt": [
+            "ब्लक्स",
+            "ब्लोक्स",
+            "लेगो"
+          ]
         }
       }
     },
@@ -12063,6 +16331,30 @@
         },
         "it": {
           "w": "il puzzle"
+        },
+        "vi": {
+          "w": "tranh ghép hình",
+          "a": "bộ tranh ghép hình",
+          "alt": [
+            "bộ tranh ghép hình",
+            "tranh ghép",
+            "xếp hình",
+            "bộ xếp hình",
+            "ghép hình",
+            "trò chơi ghép hình",
+            "trò chơi xếp hình",
+            "mảnh ghép",
+            "puzzle",
+            "bộ puzzle"
+          ]
+        },
+        "ne": {
+          "w": "पजल",
+          "r": "pajal",
+          "alt": [
+            "पज्जल",
+            "पजल्"
+          ]
         }
       }
     },
@@ -12116,6 +16408,26 @@
         },
         "it": {
           "w": "il palloncino"
+        },
+        "vi": {
+          "w": "bóng bay",
+          "a": "quả bóng bay",
+          "alt": [
+            "quả bóng bay",
+            "trái bóng bay",
+            "cái bóng bay",
+            "quả bong bóng",
+            "trái bong bóng"
+          ]
+        },
+        "ne": {
+          "w": "बेलुन",
+          "r": "belun",
+          "alt": [
+            "बेलून",
+            "बलुन",
+            "बलून"
+          ]
         }
       }
     },
@@ -12165,6 +16477,28 @@
         },
         "it": {
           "w": "l'aquilone"
+        },
+        "vi": {
+          "w": "diều",
+          "a": "con diều",
+          "alt": [
+            "con diều",
+            "cái diều",
+            "chiếc diều",
+            "cánh diều",
+            "diều giấy",
+            "con diều giấy"
+          ]
+        },
+        "ne": {
+          "w": "चङ्गा",
+          "r": "changaa",
+          "alt": [
+            "चंगा",
+            "पतङ्ग",
+            "पतंग",
+            "काइट"
+          ]
         }
       }
     },
@@ -12212,6 +16546,25 @@
         },
         "it": {
           "w": "il dinosauro"
+        },
+        "vi": {
+          "w": "khủng long",
+          "a": "con khủng long",
+          "alt": [
+            "con khủng long",
+            "chú khủng long"
+          ]
+        },
+        "ne": {
+          "w": "डाइनोसर",
+          "r": "daainosar",
+          "alt": [
+            "डाइनोसोर",
+            "डायनोसर",
+            "डायनोसोर",
+            "डाइनासोर",
+            "डायनासोर"
+          ]
         }
       }
     },
@@ -12262,6 +16615,28 @@
         },
         "it": {
           "w": "il robot"
+        },
+        "vi": {
+          "w": "robot",
+          "a": "con robot",
+          "alt": [
+            "con robot",
+            "rô bốt",
+            "rô-bốt",
+            "con rô bốt",
+            "người máy",
+            "con người máy",
+            "chú robot",
+            "rô bô"
+          ]
+        },
+        "ne": {
+          "w": "रोबोट",
+          "r": "robot",
+          "alt": [
+            "रोबट",
+            "रोबोट्"
+          ]
         }
       }
     },
@@ -12312,6 +16687,25 @@
         },
         "it": {
           "w": "il tamburo"
+        },
+        "vi": {
+          "w": "trống",
+          "a": "cái trống",
+          "alt": [
+            "cái trống",
+            "chiếc trống",
+            "cái trống đồ chơi"
+          ]
+        },
+        "ne": {
+          "w": "ड्रम",
+          "r": "dram",
+          "alt": [
+            "ड्रम्",
+            "ढोल",
+            "मादल",
+            "नगरा"
+          ]
         }
       }
     },
@@ -12361,6 +16755,29 @@
         },
         "it": {
           "w": "la chitarra"
+        },
+        "vi": {
+          "w": "ghi ta",
+          "a": "cây đàn ghi ta",
+          "alt": [
+            "cây đàn ghi ta",
+            "đàn ghi ta",
+            "cây ghi ta",
+            "guitar",
+            "cây guitar",
+            "đàn guitar",
+            "cây đàn guitar",
+            "ghita",
+            "đàn ghita"
+          ]
+        },
+        "ne": {
+          "w": "गिटार",
+          "r": "gitaar",
+          "alt": [
+            "गितार",
+            "गिटार्"
+          ]
         }
       }
     },
@@ -12410,6 +16827,29 @@
           "w": "il pianoforte",
           "alt": [
             "il piano"
+          ]
+        },
+        "vi": {
+          "w": "đàn piano",
+          "a": "cây đàn piano",
+          "alt": [
+            "cây đàn piano",
+            "piano",
+            "cây piano",
+            "đàn dương cầm",
+            "cây đàn dương cầm",
+            "dương cầm",
+            "cái đàn piano",
+            "pi a nô",
+            "đàn pi a nô"
+          ]
+        },
+        "ne": {
+          "w": "पियानो",
+          "r": "piyaano",
+          "alt": [
+            "प्यानो",
+            "पियाना"
           ]
         }
       }
@@ -12462,6 +16902,27 @@
         },
         "it": {
           "w": "lo scivolo"
+        },
+        "vi": {
+          "w": "cầu trượt",
+          "a": "cái cầu trượt",
+          "alt": [
+            "cái cầu trượt",
+            "cầu tuột",
+            "cái cầu tuột",
+            "máng trượt",
+            "cái máng trượt"
+          ]
+        },
+        "ne": {
+          "w": "चिप्लेटी",
+          "r": "chipletee",
+          "alt": [
+            "चिप्लेटि",
+            "स्लाइड",
+            "स्लाइडर",
+            "स्लाइड्"
+          ]
         }
       }
     },
@@ -12512,6 +16973,26 @@
         },
         "it": {
           "w": "l'altalena"
+        },
+        "vi": {
+          "w": "xích đu",
+          "a": "cái xích đu",
+          "alt": [
+            "cái xích đu",
+            "chiếc xích đu",
+            "cái đu",
+            "đu xích đu"
+          ]
+        },
+        "ne": {
+          "w": "पिङ",
+          "r": "ping",
+          "alt": [
+            "पिंग",
+            "झुला",
+            "स्विङ",
+            "स्विंग"
+          ]
         }
       }
     },
@@ -12561,6 +17042,30 @@
         },
         "it": {
           "w": "il trampolino"
+        },
+        "vi": {
+          "w": "bạt nhún",
+          "a": "cái bạt nhún",
+          "alt": [
+            "cái bạt nhún",
+            "tấm bạt nhún",
+            "bạt nhún lò xo",
+            "bạt lò xo",
+            "trampoline",
+            "cái trampoline",
+            "nệm nhún",
+            "sàn nhún"
+          ]
+        },
+        "ne": {
+          "w": "ट्राम्पोलिन",
+          "r": "traampolin",
+          "alt": [
+            "ट्रम्पोलिन",
+            "ट्राम्पोलीन",
+            "ट्रम्पोलीन",
+            "ट्रामपोलिन"
+          ]
         }
       }
     },
@@ -12609,6 +17114,28 @@
         },
         "it": {
           "w": "il monopattino"
+        },
+        "vi": {
+          "w": "xe scooter",
+          "a": "chiếc xe scooter",
+          "alt": [
+            "chiếc xe scooter",
+            "scooter",
+            "xe trượt scooter",
+            "chiếc xe trượt scooter",
+            "xe trượt",
+            "chiếc xe trượt",
+            "xe trượt hai bánh"
+          ]
+        },
+        "ne": {
+          "w": "स्कुटर",
+          "r": "skutar",
+          "alt": [
+            "स्कूटर",
+            "स्कुटी",
+            "स्कूटी"
+          ]
         }
       }
     },
@@ -12658,6 +17185,26 @@
         },
         "it": {
           "w": "lo skateboard"
+        },
+        "vi": {
+          "w": "ván trượt",
+          "a": "cái ván trượt",
+          "alt": [
+            "cái ván trượt",
+            "tấm ván trượt",
+            "skateboard",
+            "cái skateboard",
+            "ván trượt skateboard"
+          ]
+        },
+        "ne": {
+          "w": "स्केटबोर्ड",
+          "r": "sketbord",
+          "alt": [
+            "स्केट बोर्ड",
+            "स्केटिङ बोर्ड",
+            "स्केटिङबोर्ड"
+          ]
         }
       }
     },
@@ -12710,6 +17257,28 @@
         },
         "it": {
           "w": "le bolle di sapone"
+        },
+        "vi": {
+          "w": "bong bóng xà phòng",
+          "alt": [
+            "bong bóng",
+            "bóng xà phòng",
+            "bọt xà phòng",
+            "những bong bóng",
+            "bong bóng nước",
+            "bong bóng thổi"
+          ]
+        },
+        "ne": {
+          "w": "बबल",
+          "r": "babal",
+          "alt": [
+            "बबल्स",
+            "बुलबुला",
+            "बुलबुले",
+            "फोका",
+            "साबुनको फोका"
+          ]
         }
       }
     },
@@ -12757,6 +17326,27 @@
         },
         "it": {
           "w": "la tenda da campeggio"
+        },
+        "vi": {
+          "w": "lều",
+          "a": "cái lều",
+          "alt": [
+            "cái lều",
+            "chiếc lều",
+            "lều trại",
+            "cái lều trại",
+            "lều cắm trại",
+            "cái lều cắm trại"
+          ]
+        },
+        "ne": {
+          "w": "टेन्ट",
+          "r": "tent",
+          "alt": [
+            "टेण्ट",
+            "टेंट",
+            "पाल"
+          ]
         }
       }
     },
@@ -12808,6 +17398,31 @@
         },
         "it": {
           "w": "il secchio"
+        },
+        "vi": {
+          "w": "xô",
+          "a": "cái xô",
+          "alt": [
+            "cái xô",
+            "chiếc xô",
+            "xô nhựa",
+            "cái xô nhựa",
+            "thùng",
+            "cái thùng",
+            "thùng nhựa",
+            "cái thùng nhựa",
+            "gàu",
+            "cái gàu"
+          ]
+        },
+        "ne": {
+          "w": "बाल्टी",
+          "r": "baaltee",
+          "alt": [
+            "बाल्टिन",
+            "बाल्टि",
+            "बकेट"
+          ]
         }
       }
     },
@@ -12860,6 +17475,29 @@
         },
         "it": {
           "w": "la paletta"
+        },
+        "vi": {
+          "w": "xẻng",
+          "a": "cái xẻng",
+          "alt": [
+            "cái xẻng",
+            "chiếc xẻng",
+            "xẻng xúc cát",
+            "cái xẻng xúc cát",
+            "xẻng nhỏ",
+            "cái xẻng nhỏ",
+            "xẻng đồ chơi",
+            "xuổng",
+            "cái xuổng"
+          ]
+        },
+        "ne": {
+          "w": "बेल्चा",
+          "r": "belchaa",
+          "alt": [
+            "बेल्चो",
+            "स्पेड"
+          ]
         }
       }
     },
@@ -12911,6 +17549,28 @@
         },
         "it": {
           "w": "il casco"
+        },
+        "vi": {
+          "w": "mũ bảo hiểm",
+          "a": "cái mũ bảo hiểm",
+          "alt": [
+            "cái mũ bảo hiểm",
+            "chiếc mũ bảo hiểm",
+            "nón bảo hiểm",
+            "cái nón bảo hiểm",
+            "chiếc nón bảo hiểm",
+            "mũ bảo hộ",
+            "nón bảo hộ"
+          ]
+        },
+        "ne": {
+          "w": "हेल्मेट",
+          "r": "helmet",
+          "alt": [
+            "हेलमेट",
+            "हेल्मट",
+            "हेलमट"
+          ]
         }
       }
     },
@@ -12961,6 +17621,32 @@
         },
         "it": {
           "w": "il baule dei giocattoli"
+        },
+        "vi": {
+          "w": "hộp đồ chơi",
+          "a": "cái hộp đồ chơi",
+          "alt": [
+            "cái hộp đồ chơi",
+            "thùng đồ chơi",
+            "cái thùng đồ chơi",
+            "rương đồ chơi",
+            "cái rương đồ chơi",
+            "hòm đồ chơi",
+            "cái hòm đồ chơi",
+            "hộp đựng đồ chơi"
+          ]
+        },
+        "ne": {
+          "w": "खेलौनाको बाकस",
+          "r": "khelaunaako baakas",
+          "alt": [
+            "खेलौना बाकस",
+            "खेलौनाको बक्स",
+            "खेलौना बक्स",
+            "खेलौनाको बाक्स",
+            "खेलौना राख्ने बाकस",
+            "टोय बक्स"
+          ]
         }
       }
     },
@@ -13011,6 +17697,28 @@
         },
         "it": {
           "w": "la corda per saltare"
+        },
+        "vi": {
+          "w": "dây nhảy",
+          "a": "sợi dây nhảy",
+          "alt": [
+            "sợi dây nhảy",
+            "cái dây nhảy",
+            "dây nhảy dây",
+            "sợi dây nhảy dây",
+            "nhảy dây"
+          ]
+        },
+        "ne": {
+          "w": "स्किपिङ रोप",
+          "r": "skiping rop",
+          "alt": [
+            "स्किपिङ्ग रोप",
+            "स्किपिङ",
+            "डोरी कुद",
+            "डोरी खेल",
+            "डोरी"
+          ]
         }
       }
     },
@@ -13062,6 +17770,22 @@
         },
         "it": {
           "w": "il libro"
+        },
+        "vi": {
+          "w": "sách",
+          "a": "cuốn sách",
+          "alt": [
+            "cuốn sách",
+            "quyển sách"
+          ]
+        },
+        "ne": {
+          "w": "किताब",
+          "r": "kitaab",
+          "alt": [
+            "पुस्तक",
+            "बुक"
+          ]
         }
       }
     },
@@ -13108,6 +17832,27 @@
         },
         "it": {
           "w": "la matita"
+        },
+        "vi": {
+          "w": "bút chì",
+          "a": "cái bút chì",
+          "alt": [
+            "cái bút chì",
+            "cây bút chì",
+            "chiếc bút chì",
+            "viết chì",
+            "cây viết chì",
+            "cái viết chì"
+          ]
+        },
+        "ne": {
+          "w": "पेन्सिल",
+          "r": "pensil",
+          "alt": [
+            "पेन्सील",
+            "पेंसिल",
+            "पेन्सिल्"
+          ]
         }
       }
     },
@@ -13162,6 +17907,33 @@
         },
         "it": {
           "w": "la penna"
+        },
+        "vi": {
+          "w": "bút bi",
+          "a": "cái bút bi",
+          "alt": [
+            "cái bút bi",
+            "cây bút bi",
+            "chiếc bút bi",
+            "bút",
+            "cái bút",
+            "cây bút",
+            "viết",
+            "cây viết",
+            "cái viết",
+            "viết bi",
+            "cây viết bi",
+            "bút mực",
+            "cái bút mực"
+          ]
+        },
+        "ne": {
+          "w": "कलम",
+          "r": "kalam",
+          "alt": [
+            "पेन",
+            "बलपेन"
+          ]
         }
       }
     },
@@ -13209,6 +17981,31 @@
         },
         "it": {
           "w": "il pastello a cera"
+        },
+        "vi": {
+          "w": "bút sáp",
+          "a": "cây bút sáp",
+          "alt": [
+            "cây bút sáp",
+            "cái bút sáp",
+            "bút sáp màu",
+            "cây bút sáp màu",
+            "sáp màu",
+            "viết sáp",
+            "cây viết sáp",
+            "bút chì sáp"
+          ]
+        },
+        "ne": {
+          "w": "क्रेयोन",
+          "r": "kreyon",
+          "alt": [
+            "क्रेयोन्स",
+            "क्रेयन",
+            "क्रयोन",
+            "कलर पेन्सिल",
+            "रङ्गीन पेन्सिल"
+          ]
         }
       }
     },
@@ -13261,6 +18058,32 @@
         },
         "it": {
           "w": "il pennello"
+        },
+        "vi": {
+          "w": "cọ vẽ",
+          "a": "cái cọ vẽ",
+          "alt": [
+            "cái cọ vẽ",
+            "cây cọ vẽ",
+            "cọ",
+            "cái cọ",
+            "bút lông",
+            "cây bút lông",
+            "cái bút lông",
+            "cọ tô màu",
+            "cọ màu"
+          ]
+        },
+        "ne": {
+          "w": "पेन्ट ब्रस",
+          "r": "pent bras",
+          "alt": [
+            "पेन्ट ब्रश",
+            "पेन्टब्रस",
+            "पेन्टब्रश",
+            "कुची",
+            "रङ्गको ब्रस"
+          ]
         }
       }
     },
@@ -13311,6 +18134,27 @@
         },
         "it": {
           "w": "le forbici"
+        },
+        "vi": {
+          "w": "kéo",
+          "a": "cái kéo",
+          "alt": [
+            "cái kéo",
+            "chiếc kéo",
+            "cây kéo",
+            "kéo cắt giấy",
+            "cái kéo cắt giấy"
+          ]
+        },
+        "ne": {
+          "w": "कैँची",
+          "r": "kainchee",
+          "alt": [
+            "कैंची",
+            "कैची",
+            "कैँचि",
+            "कैचि"
+          ]
         }
       }
     },
@@ -13364,6 +18208,25 @@
           "alt": [
             "la carta"
           ]
+        },
+        "vi": {
+          "w": "giấy",
+          "a": "tờ giấy",
+          "alt": [
+            "tờ giấy",
+            "mảnh giấy",
+            "giấy trắng",
+            "tờ giấy trắng",
+            "giấy A4"
+          ]
+        },
+        "ne": {
+          "w": "कागज",
+          "r": "kaagaj",
+          "alt": [
+            "कागत",
+            "पेपर"
+          ]
         }
       }
     },
@@ -13412,6 +18275,32 @@
         },
         "it": {
           "w": "la colla"
+        },
+        "vi": {
+          "w": "keo dán",
+          "alt": [
+            "hồ dán",
+            "keo",
+            "hồ",
+            "lọ keo dán",
+            "lọ hồ dán",
+            "tuýp keo dán",
+            "thỏi keo dán",
+            "keo sữa",
+            "keo hồ",
+            "keo thỏi",
+            "keo khô",
+            "hồ khô"
+          ]
+        },
+        "ne": {
+          "w": "गम",
+          "r": "gam",
+          "alt": [
+            "ग्लु",
+            "ग्लू",
+            "फेभिकोल"
+          ]
         }
       }
     },
@@ -13463,6 +18352,28 @@
         },
         "it": {
           "w": "il righello"
+        },
+        "vi": {
+          "w": "thước kẻ",
+          "a": "cái thước kẻ",
+          "alt": [
+            "cái thước kẻ",
+            "cây thước kẻ",
+            "chiếc thước kẻ",
+            "thước",
+            "cái thước",
+            "cây thước"
+          ]
+        },
+        "ne": {
+          "w": "स्केल",
+          "r": "skel",
+          "alt": [
+            "रुलर",
+            "रूलर",
+            "रुल",
+            "फुटा"
+          ]
         }
       }
     },
@@ -13514,6 +18425,29 @@
         },
         "it": {
           "w": "la gomma"
+        },
+        "vi": {
+          "w": "tẩy",
+          "a": "cục tẩy",
+          "alt": [
+            "cục tẩy",
+            "cái tẩy",
+            "gôm",
+            "cục gôm",
+            "cái gôm",
+            "tẩy bút chì",
+            "cục tẩy bút chì"
+          ]
+        },
+        "ne": {
+          "w": "रबर",
+          "r": "rabar",
+          "alt": [
+            "इरेजर",
+            "इरेसर",
+            "मेट्ने रबर",
+            "मेटाउने रबर"
+          ]
         }
       }
     },
@@ -13565,6 +18499,33 @@
         },
         "it": {
           "w": "il quaderno"
+        },
+        "vi": {
+          "w": "vở",
+          "a": "quyển vở",
+          "alt": [
+            "quyển vở",
+            "cuốn vở",
+            "sổ",
+            "quyển sổ",
+            "cuốn sổ",
+            "sổ tay",
+            "tập",
+            "quyển tập",
+            "cuốn tập",
+            "vở viết"
+          ]
+        },
+        "ne": {
+          "w": "कापी",
+          "r": "kaapee",
+          "alt": [
+            "कपी",
+            "कपि",
+            "नोटबुक",
+            "नोट बुक",
+            "नोटबुक्"
+          ]
         }
       }
     },
@@ -13616,6 +18577,33 @@
         },
         "it": {
           "w": "la lavagna"
+        },
+        "vi": {
+          "w": "bảng trắng",
+          "a": "cái bảng trắng",
+          "alt": [
+            "cái bảng trắng",
+            "tấm bảng trắng",
+            "bảng từ",
+            "cái bảng từ",
+            "tấm bảng từ",
+            "whiteboard",
+            "bảng whiteboard",
+            "bảng",
+            "cái bảng"
+          ]
+        },
+        "ne": {
+          "w": "ह्वाइटबोर्ड",
+          "r": "hwaaitbord",
+          "alt": [
+            "व्हाइटबोर्ड",
+            "व्हाइट बोर्ड",
+            "ह्वाइट बोर्ड",
+            "सेतो पाटी",
+            "सेतोपाटी",
+            "बोर्ड"
+          ]
         }
       }
     },
@@ -13666,6 +18654,23 @@
         },
         "it": {
           "w": "il mappamondo"
+        },
+        "vi": {
+          "w": "quả địa cầu",
+          "alt": [
+            "địa cầu",
+            "trái địa cầu",
+            "quả cầu địa lý",
+            "mô hình trái đất",
+            "cái địa cầu"
+          ]
+        },
+        "ne": {
+          "w": "ग्लोब",
+          "r": "glob",
+          "alt": [
+            "ग्लोब्"
+          ]
         }
       }
     },
@@ -13716,6 +18721,28 @@
         },
         "it": {
           "w": "la calcolatrice"
+        },
+        "vi": {
+          "w": "máy tính bỏ túi",
+          "a": "cái máy tính bỏ túi",
+          "alt": [
+            "cái máy tính bỏ túi",
+            "máy tính cầm tay",
+            "cái máy tính cầm tay",
+            "máy tính điện tử",
+            "cái máy tính điện tử",
+            "calculator",
+            "cái calculator"
+          ]
+        },
+        "ne": {
+          "w": "क्यालकुलेटर",
+          "r": "kyaalkuletar",
+          "alt": [
+            "क्याल्कुलेटर",
+            "क्यालकुलटर",
+            "केल्कुलेटर"
+          ]
         }
       }
     },
@@ -13765,6 +18792,31 @@
         },
         "it": {
           "w": "il mouse"
+        },
+        "vi": {
+          "w": "chuột máy tính",
+          "a": "con chuột máy tính",
+          "alt": [
+            "con chuột máy tính",
+            "chuột",
+            "con chuột",
+            "chuột vi tính",
+            "con chuột vi tính",
+            "chuột máy",
+            "con chuột máy",
+            "mouse",
+            "chuột quang"
+          ]
+        },
+        "ne": {
+          "w": "माउस",
+          "r": "maaus",
+          "alt": [
+            "माउज",
+            "मौस",
+            "कम्प्युटर माउस",
+            "कम्प्युटरको माउस"
+          ]
         }
       }
     },
@@ -13811,6 +18863,27 @@
         },
         "it": {
           "w": "la tastiera"
+        },
+        "vi": {
+          "w": "bàn phím",
+          "a": "cái bàn phím",
+          "alt": [
+            "cái bàn phím",
+            "chiếc bàn phím",
+            "bàn phím máy tính",
+            "cái bàn phím máy tính",
+            "keyboard",
+            "bàn phím vi tính"
+          ]
+        },
+        "ne": {
+          "w": "किबोर्ड",
+          "r": "kibord",
+          "alt": [
+            "कीबोर्ड",
+            "की बोर्ड",
+            "की-बोर्ड"
+          ]
         }
       }
     },
@@ -13857,6 +18930,29 @@
         },
         "it": {
           "w": "la busta"
+        },
+        "vi": {
+          "w": "phong bì",
+          "a": "cái phong bì",
+          "alt": [
+            "cái phong bì",
+            "chiếc phong bì",
+            "bì thư",
+            "cái bì thư",
+            "phong bì thư",
+            "bao thư",
+            "cái bao thư"
+          ]
+        },
+        "ne": {
+          "w": "खाम",
+          "r": "khaam",
+          "alt": [
+            "इन्भेलप",
+            "एन्भेलप",
+            "लिफाफा",
+            "पत्रको खाम"
+          ]
         }
       }
     },
@@ -13909,6 +19005,31 @@
         },
         "it": {
           "w": "il nastro adesivo"
+        },
+        "vi": {
+          "w": "băng dính",
+          "a": "cuộn băng dính",
+          "alt": [
+            "cuộn băng dính",
+            "băng keo",
+            "cuộn băng keo",
+            "băng dính trong",
+            "băng keo trong",
+            "băng dính trong suốt",
+            "băng keo trong suốt"
+          ]
+        },
+        "ne": {
+          "w": "टेप",
+          "r": "tep",
+          "alt": [
+            "स्कच टेप",
+            "स्कोच टेप",
+            "सेलो टेप",
+            "सेलोटेप",
+            "स्टिकी टेप",
+            "टाँस्ने टेप"
+          ]
         }
       }
     },
@@ -13957,6 +19078,26 @@
         },
         "it": {
           "w": "il gesso"
+        },
+        "vi": {
+          "w": "phấn",
+          "a": "viên phấn",
+          "alt": [
+            "viên phấn",
+            "cục phấn",
+            "cây phấn",
+            "thanh phấn",
+            "phấn viết bảng",
+            "phấn màu"
+          ]
+        },
+        "ne": {
+          "w": "चक",
+          "r": "chak",
+          "alt": [
+            "खरी",
+            "चक्"
+          ]
         }
       }
     },
@@ -14007,6 +19148,31 @@
         },
         "it": {
           "w": "l'adesivo"
+        },
+        "vi": {
+          "w": "hình dán",
+          "alt": [
+            "nhãn dán",
+            "sticker",
+            "miếng dán",
+            "miếng hình dán",
+            "tờ hình dán",
+            "miếng sticker",
+            "hình sticker",
+            "miếng nhãn dán",
+            "tem dán",
+            "tờ sticker"
+          ]
+        },
+        "ne": {
+          "w": "स्टिकर",
+          "r": "stikar",
+          "alt": [
+            "स्टीकर",
+            "स्टिकर्स",
+            "स्टीकर्स",
+            "स्टिकर्"
+          ]
         }
       }
     },
@@ -14055,6 +19221,32 @@
         },
         "it": {
           "w": "la lente d'ingrandimento"
+        },
+        "vi": {
+          "w": "kính lúp",
+          "a": "cái kính lúp",
+          "alt": [
+            "cái kính lúp",
+            "chiếc kính lúp",
+            "kính phóng đại",
+            "cái kính phóng đại",
+            "chiếc kính phóng đại",
+            "kiếng lúp",
+            "cái kiếng lúp",
+            "kiếng phóng đại"
+          ]
+        },
+        "ne": {
+          "w": "म्याग्निफाइङ ग्लास",
+          "r": "myaagniphaaing glaas",
+          "alt": [
+            "म्याग्निफाइङग्लास",
+            "म्याग्निफाइङ्ग ग्लास",
+            "म्यागनिफाइङ ग्लास",
+            "लेन्स",
+            "आतिशी सिसा",
+            "ठूलो देखाउने सिसा"
+          ]
         }
       }
     },
@@ -14101,6 +19293,25 @@
         },
         "it": {
           "w": "l'albero"
+        },
+        "vi": {
+          "w": "cây",
+          "a": "cái cây",
+          "alt": [
+            "cái cây",
+            "cây xanh",
+            "cây to"
+          ]
+        },
+        "ne": {
+          "w": "रूख",
+          "r": "rukh",
+          "alt": [
+            "रुख",
+            "रुँख",
+            "रूँख",
+            "बोट"
+          ]
         }
       }
     },
@@ -14152,6 +19363,25 @@
         },
         "it": {
           "w": "il fiore"
+        },
+        "vi": {
+          "w": "hoa",
+          "a": "bông hoa",
+          "alt": [
+            "bông hoa",
+            "bông",
+            "đóa hoa",
+            "đoá hoa",
+            "cành hoa",
+            "nhành hoa"
+          ]
+        },
+        "ne": {
+          "w": "फूल",
+          "r": "phul",
+          "alt": [
+            "फुल"
+          ]
         }
       }
     },
@@ -14205,6 +19435,26 @@
         },
         "it": {
           "w": "l'erba"
+        },
+        "vi": {
+          "w": "cỏ",
+          "alt": [
+            "bãi cỏ",
+            "đám cỏ",
+            "cỏ xanh",
+            "thảm cỏ",
+            "cọng cỏ",
+            "ngọn cỏ",
+            "bụi cỏ"
+          ]
+        },
+        "ne": {
+          "w": "घाँस",
+          "r": "ghaans",
+          "alt": [
+            "घास",
+            "घांस"
+          ]
         }
       }
     },
@@ -14257,6 +19507,24 @@
         },
         "it": {
           "w": "la foglia"
+        },
+        "vi": {
+          "w": "lá",
+          "a": "chiếc lá",
+          "alt": [
+            "chiếc lá",
+            "cái lá",
+            "lá cây",
+            "chiếc lá cây",
+            "lá xanh"
+          ]
+        },
+        "ne": {
+          "w": "पात",
+          "r": "paat",
+          "alt": [
+            "पत्ता"
+          ]
         }
       }
     },
@@ -14307,6 +19575,22 @@
         },
         "it": {
           "w": "il cielo"
+        },
+        "vi": {
+          "w": "bầu trời",
+          "alt": [
+            "trời",
+            "bầu trời xanh",
+            "trời xanh"
+          ]
+        },
+        "ne": {
+          "w": "आकाश",
+          "r": "aakaash",
+          "alt": [
+            "आकास",
+            "गगन"
+          ]
         }
       }
     },
@@ -14358,6 +19642,22 @@
         },
         "it": {
           "w": "la nuvola"
+        },
+        "vi": {
+          "w": "mây",
+          "a": "đám mây",
+          "alt": [
+            "đám mây",
+            "đám mây trắng",
+            "cụm mây",
+            "áng mây",
+            "mây trắng",
+            "vầng mây"
+          ]
+        },
+        "ne": {
+          "w": "बादल",
+          "r": "baadal"
         }
       }
     },
@@ -14412,6 +19712,22 @@
         },
         "it": {
           "w": "il sole"
+        },
+        "vi": {
+          "w": "mặt trời",
+          "alt": [
+            "ông mặt trời"
+          ]
+        },
+        "ne": {
+          "w": "सूर्य",
+          "r": "surya",
+          "alt": [
+            "सुर्य",
+            "घाम",
+            "सूरज",
+            "सन"
+          ]
         }
       }
     },
@@ -14463,6 +19779,25 @@
         },
         "it": {
           "w": "la luna"
+        },
+        "vi": {
+          "w": "mặt trăng",
+          "alt": [
+            "trăng",
+            "vầng trăng",
+            "ông trăng"
+          ]
+        },
+        "ne": {
+          "w": "जुन",
+          "r": "jun",
+          "alt": [
+            "जून",
+            "चन्द्रमा",
+            "चन्द्र",
+            "चन्दा",
+            "चाँद"
+          ]
         }
       }
     },
@@ -14513,6 +19848,26 @@
         },
         "it": {
           "w": "la stella"
+        },
+        "vi": {
+          "w": "sao",
+          "a": "ngôi sao",
+          "alt": [
+            "ngôi sao",
+            "vì sao",
+            "ngôi sao sáng",
+            "vì sao sáng",
+            "ngôi sao năm cánh",
+            "sao sáng"
+          ]
+        },
+        "ne": {
+          "w": "तारा",
+          "r": "taaraa",
+          "alt": [
+            "सितारा",
+            "स्टार"
+          ]
         }
       }
     },
@@ -14559,6 +19914,25 @@
         },
         "it": {
           "w": "l'arcobaleno"
+        },
+        "vi": {
+          "w": "cầu vồng",
+          "alt": [
+            "cái cầu vồng",
+            "chiếc cầu vồng",
+            "cầu vồng bảy sắc"
+          ]
+        },
+        "ne": {
+          "w": "इन्द्रेणी",
+          "r": "indrenee",
+          "alt": [
+            "इन्द्रेनी",
+            "इन्द्रेणि",
+            "इन्द्रधनुष",
+            "इन्द्रधनु",
+            "रेनबो"
+          ]
         }
       }
     },
@@ -14613,6 +19987,27 @@
         },
         "it": {
           "w": "il sasso"
+        },
+        "vi": {
+          "w": "đá",
+          "a": "hòn đá",
+          "alt": [
+            "hòn đá",
+            "viên đá",
+            "tảng đá",
+            "đá tảng",
+            "hòn đá nhỏ"
+          ]
+        },
+        "ne": {
+          "w": "ढुङ्गा",
+          "r": "dhungaa",
+          "alt": [
+            "ढुंगा",
+            "ढुङ्गो",
+            "ढुंगो",
+            "चट्टान"
+          ]
         }
       }
     },
@@ -14668,6 +20063,33 @@
           "alt": [
             "il ramo"
           ]
+        },
+        "vi": {
+          "w": "cành cây",
+          "alt": [
+            "que",
+            "cái que",
+            "cây que",
+            "que gỗ",
+            "nhánh cây",
+            "cành",
+            "cành khô",
+            "cành cây khô",
+            "gậy",
+            "cây gậy",
+            "cái gậy",
+            "khúc cây"
+          ]
+        },
+        "ne": {
+          "w": "लौरो",
+          "r": "lauro",
+          "alt": [
+            "लौरा",
+            "लठ्ठी",
+            "लट्ठी",
+            "काठी"
+          ]
         }
       }
     },
@@ -14718,6 +20140,26 @@
         },
         "it": {
           "w": "la sabbia"
+        },
+        "vi": {
+          "w": "cát",
+          "alt": [
+            "cát vàng",
+            "hạt cát",
+            "cát biển",
+            "đống cát",
+            "nắm cát",
+            "cát trắng"
+          ]
+        },
+        "ne": {
+          "w": "बालुवा",
+          "r": "baaluwaa",
+          "alt": [
+            "बालुआ",
+            "बालु",
+            "बालू"
+          ]
         }
       }
     },
@@ -14769,6 +20211,27 @@
         },
         "it": {
           "w": "la spiaggia"
+        },
+        "vi": {
+          "w": "bãi biển",
+          "alt": [
+            "bờ biển",
+            "bãi tắm",
+            "bãi cát",
+            "bờ cát",
+            "bãi tắm biển"
+          ]
+        },
+        "ne": {
+          "w": "बिच",
+          "r": "bich",
+          "alt": [
+            "बीच",
+            "समुद्र तट",
+            "समुद्री किनार",
+            "समुद्रको किनार",
+            "तट"
+          ]
         }
       }
     },
@@ -14816,6 +20279,24 @@
         },
         "it": {
           "w": "il mare"
+        },
+        "vi": {
+          "w": "biển",
+          "alt": [
+            "biển cả",
+            "mặt biển",
+            "nước biển",
+            "biển xanh"
+          ]
+        },
+        "ne": {
+          "w": "समुद्र",
+          "r": "samudra",
+          "alt": [
+            "समुन्द्र",
+            "समुन्दर",
+            "सागर"
+          ]
         }
       }
     },
@@ -14865,6 +20346,25 @@
         },
         "it": {
           "w": "la pozzanghera"
+        },
+        "vi": {
+          "w": "vũng nước",
+          "alt": [
+            "vũng nước mưa",
+            "vũng nước đọng",
+            "vũng nước nhỏ",
+            "vũng"
+          ]
+        },
+        "ne": {
+          "w": "डबरो",
+          "r": "dabaro",
+          "alt": [
+            "डबरा",
+            "पानीको डबरो",
+            "पानीको खाल्डो",
+            "पानी जमेको खाल्डो"
+          ]
         }
       }
     },
@@ -14920,6 +20420,25 @@
           "alt": [
             "la staccionata"
           ]
+        },
+        "vi": {
+          "w": "hàng rào",
+          "alt": [
+            "cái hàng rào",
+            "hàng rào gỗ",
+            "hàng rào sắt",
+            "tường rào",
+            "bờ rào"
+          ]
+        },
+        "ne": {
+          "w": "बार",
+          "r": "baar",
+          "alt": [
+            "घेरा",
+            "घेराबार",
+            "फेन्स"
+          ]
         }
       }
     },
@@ -14973,6 +20492,27 @@
         },
         "it": {
           "w": "il cancello"
+        },
+        "vi": {
+          "w": "cổng",
+          "a": "cái cổng",
+          "alt": [
+            "cái cổng",
+            "cánh cổng",
+            "cổng rào",
+            "cổng sắt",
+            "cổng nhà",
+            "cổng vườn"
+          ]
+        },
+        "ne": {
+          "w": "गेट",
+          "r": "get",
+          "alt": [
+            "फाटक",
+            "मूल ढोका",
+            "मूलढोका"
+          ]
         }
       }
     },
@@ -15023,6 +20563,30 @@
         },
         "it": {
           "w": "la panchina"
+        },
+        "vi": {
+          "w": "ghế dài",
+          "a": "cái ghế dài",
+          "alt": [
+            "cái ghế dài",
+            "chiếc ghế dài",
+            "ghế đá",
+            "cái ghế đá",
+            "ghế băng",
+            "cái ghế băng",
+            "băng ghế",
+            "cái băng ghế",
+            "ghế công viên",
+            "cái ghế công viên"
+          ]
+        },
+        "ne": {
+          "w": "बेन्च",
+          "r": "bench",
+          "alt": [
+            "बेञ्च",
+            "बेंच"
+          ]
         }
       }
     },
@@ -15070,6 +20634,33 @@
         },
         "it": {
           "w": "il tubo dell'acqua"
+        },
+        "vi": {
+          "w": "vòi tưới cây",
+          "a": "cái vòi tưới cây",
+          "alt": [
+            "cái vòi tưới cây",
+            "vòi tưới",
+            "cái vòi tưới",
+            "ống tưới cây",
+            "cái ống tưới cây",
+            "ống nước",
+            "cái ống nước",
+            "vòi xịt nước",
+            "cái vòi xịt nước",
+            "ống cao su",
+            "cái ống cao su"
+          ]
+        },
+        "ne": {
+          "w": "पाइप",
+          "r": "paaip",
+          "alt": [
+            "पानीको पाइप",
+            "पानी पाइप",
+            "होज",
+            "होस"
+          ]
         }
       }
     },
@@ -15123,6 +20714,31 @@
         },
         "it": {
           "w": "la carriola"
+        },
+        "vi": {
+          "w": "xe cút kít",
+          "a": "chiếc xe cút kít",
+          "alt": [
+            "chiếc xe cút kít",
+            "cái xe cút kít",
+            "xe cút-kít",
+            "xe rùa",
+            "chiếc xe rùa",
+            "cái xe rùa",
+            "xe đẩy một bánh"
+          ]
+        },
+        "ne": {
+          "w": "ठेलागाडा",
+          "r": "thelaagaadaa",
+          "alt": [
+            "ठेला",
+            "ठेलागाडी",
+            "ठेलागाडो",
+            "व्हीलब्यारो",
+            "ह्विलब्यारो",
+            "ह्वीलब्यारो"
+          ]
         }
       }
     },
@@ -15171,6 +20787,29 @@
         },
         "it": {
           "w": "la conchiglia"
+        },
+        "vi": {
+          "w": "vỏ sò",
+          "a": "cái vỏ sò",
+          "alt": [
+            "cái vỏ sò",
+            "vỏ ốc",
+            "cái vỏ ốc",
+            "vỏ ốc biển",
+            "vỏ sò biển",
+            "vỏ hến",
+            "vỏ sò điệp"
+          ]
+        },
+        "ne": {
+          "w": "सिपी",
+          "r": "sipee",
+          "alt": [
+            "सिप",
+            "सिपि",
+            "शङ्ख",
+            "शंख"
+          ]
         }
       }
     },
@@ -15218,6 +20857,27 @@
         },
         "it": {
           "w": "la piuma"
+        },
+        "vi": {
+          "w": "lông vũ",
+          "a": "chiếc lông vũ",
+          "alt": [
+            "chiếc lông vũ",
+            "sợi lông vũ",
+            "lông chim",
+            "chiếc lông chim",
+            "sợi lông chim",
+            "cọng lông chim",
+            "chiếc lông"
+          ]
+        },
+        "ne": {
+          "w": "प्वाँख",
+          "r": "pwaankh",
+          "alt": [
+            "प्वाख",
+            "फेदर"
+          ]
         }
       }
     },
@@ -15272,6 +20932,32 @@
         },
         "it": {
           "w": "la cassetta delle lettere"
+        },
+        "vi": {
+          "w": "hộp thư",
+          "a": "cái hộp thư",
+          "alt": [
+            "cái hộp thư",
+            "hòm thư",
+            "cái hòm thư",
+            "thùng thư",
+            "cái thùng thư",
+            "hộp thư nhà",
+            "hòm thư nhà"
+          ]
+        },
+        "ne": {
+          "w": "लेटरबक्स",
+          "r": "letarbaks",
+          "alt": [
+            "लेटर बक्स",
+            "हुलाक बाकस",
+            "चिठी बाकस",
+            "पत्र पेटिका",
+            "पत्रपेटिका",
+            "पोस्ट बक्स",
+            "पोष्ट बक्स"
+          ]
         }
       }
     },
@@ -15327,6 +21013,33 @@
         },
         "it": {
           "w": "il barbecue"
+        },
+        "vi": {
+          "w": "bếp nướng",
+          "a": "cái bếp nướng",
+          "alt": [
+            "cái bếp nướng",
+            "bếp nướng ngoài trời",
+            "bếp nướng than",
+            "bếp nướng bbq",
+            "bếp bbq",
+            "barbecue",
+            "bbq",
+            "lò nướng than",
+            "vỉ nướng",
+            "bếp than"
+          ]
+        },
+        "ne": {
+          "w": "बार्बेक्यु",
+          "r": "baarbekyu",
+          "alt": [
+            "बार्बेक्यू",
+            "बारबेक्यु",
+            "बारबेक्यू",
+            "बीबीक्यू",
+            "बार्बीक्यू"
+          ]
         }
       }
     },
@@ -15380,6 +21093,30 @@
         },
         "it": {
           "w": "la piscina"
+        },
+        "vi": {
+          "w": "bể bơi",
+          "a": "cái bể bơi",
+          "alt": [
+            "cái bể bơi",
+            "hồ bơi",
+            "cái hồ bơi",
+            "bể bơi ngoài trời",
+            "hồ bơi ngoài trời",
+            "bể bơi gia đình",
+            "hồ bơi gia đình"
+          ]
+        },
+        "ne": {
+          "w": "स्विमिङ पुल",
+          "r": "swiming pul",
+          "alt": [
+            "स्विमिङपुल",
+            "स्विमिङ पूल",
+            "पौडी पोखरी",
+            "पौडीपोखरी",
+            "पौडी खेल्ने पोखरी"
+          ]
         }
       }
     },
@@ -15429,6 +21166,30 @@
         },
         "it": {
           "w": "il parco giochi"
+        },
+        "vi": {
+          "w": "sân chơi",
+          "alt": [
+            "khu vui chơi",
+            "sân chơi trẻ em",
+            "khu vui chơi trẻ em",
+            "sân chơi ngoài trời",
+            "khu vui chơi ngoài trời",
+            "sân vui chơi"
+          ]
+        },
+        "ne": {
+          "w": "खेल मैदान",
+          "r": "khel maidaan",
+          "alt": [
+            "खेलमैदान",
+            "खेल्ने मैदान",
+            "प्लेग्राउन्ड",
+            "प्ले ग्राउन्ड",
+            "प्लेग्राउण्ड",
+            "पार्क",
+            "बालउद्यान"
+          ]
         }
       }
     },
@@ -15490,6 +21251,31 @@
           "alt": [
             "l'auto"
           ]
+        },
+        "vi": {
+          "w": "ô tô",
+          "a": "chiếc ô tô",
+          "alt": [
+            "chiếc ô tô",
+            "cái ô tô",
+            "xe ô tô",
+            "chiếc xe ô tô",
+            "xe hơi",
+            "chiếc xe hơi",
+            "cái xe hơi",
+            "xe con",
+            "ôtô",
+            "chiếc ôtô"
+          ]
+        },
+        "ne": {
+          "w": "कार",
+          "r": "kaar",
+          "alt": [
+            "गाडी",
+            "गाडि",
+            "मोटर"
+          ]
         }
       }
     },
@@ -15542,6 +21328,26 @@
         },
         "it": {
           "w": "l'autobus"
+        },
+        "vi": {
+          "w": "xe buýt",
+          "a": "chiếc xe buýt",
+          "alt": [
+            "chiếc xe buýt",
+            "xe bus",
+            "chiếc xe bus",
+            "xe khách",
+            "chiếc xe khách",
+            "buýt",
+            "bus"
+          ]
+        },
+        "ne": {
+          "w": "बस",
+          "r": "bas",
+          "alt": [
+            "बस्"
+          ]
         }
       }
     },
@@ -15595,6 +21401,27 @@
         },
         "it": {
           "w": "il camion"
+        },
+        "vi": {
+          "w": "xe tải",
+          "a": "chiếc xe tải",
+          "alt": [
+            "chiếc xe tải",
+            "cái xe tải",
+            "xe vận tải",
+            "chiếc xe vận tải",
+            "xe tải chở hàng",
+            "xe hàng",
+            "chiếc xe hàng"
+          ]
+        },
+        "ne": {
+          "w": "ट्रक",
+          "r": "trak",
+          "alt": [
+            "ट्रक्",
+            "लरी"
+          ]
         }
       }
     },
@@ -15646,6 +21473,33 @@
         },
         "it": {
           "w": "il treno"
+        },
+        "vi": {
+          "w": "tàu hỏa",
+          "a": "chiếc tàu hỏa",
+          "alt": [
+            "chiếc tàu hỏa",
+            "con tàu hỏa",
+            "đoàn tàu",
+            "đoàn tàu hỏa",
+            "tàu lửa",
+            "chiếc tàu lửa",
+            "xe lửa",
+            "chiếc xe lửa",
+            "xe hỏa",
+            "chiếc xe hỏa",
+            "tàu hoả"
+          ]
+        },
+        "ne": {
+          "w": "रेल",
+          "r": "rel",
+          "alt": [
+            "ट्रेन",
+            "रेलगाडी",
+            "रेल गाडी",
+            "रेलगाडि"
+          ]
         }
       }
     },
@@ -15697,6 +21551,32 @@
         },
         "it": {
           "w": "l'aereo"
+        },
+        "vi": {
+          "w": "máy bay",
+          "a": "chiếc máy bay",
+          "alt": [
+            "chiếc máy bay",
+            "cái máy bay",
+            "máy bay chở khách",
+            "chiếc máy bay chở khách",
+            "phi cơ",
+            "chiếc phi cơ"
+          ]
+        },
+        "ne": {
+          "w": "हवाईजहाज",
+          "r": "hawaaijahaaj",
+          "alt": [
+            "हवाई जहाज",
+            "हवाइजहाज",
+            "हवाइ जहाज",
+            "जहाज",
+            "प्लेन",
+            "एरोप्लेन",
+            "एयरोप्लेन",
+            "विमान"
+          ]
         }
       }
     },
@@ -15743,6 +21623,27 @@
         },
         "it": {
           "w": "l'elicottero"
+        },
+        "vi": {
+          "w": "trực thăng",
+          "a": "chiếc trực thăng",
+          "alt": [
+            "chiếc trực thăng",
+            "cái trực thăng",
+            "máy bay trực thăng",
+            "chiếc máy bay trực thăng",
+            "helicopter"
+          ]
+        },
+        "ne": {
+          "w": "हेलिकप्टर",
+          "r": "helikaptar",
+          "alt": [
+            "हेलिकोप्टर",
+            "हेलीकप्टर",
+            "हेलीकोप्टर",
+            "हेलिकप्टर्"
+          ]
         }
       }
     },
@@ -15799,6 +21700,34 @@
           "alt": [
             "la nave"
           ]
+        },
+        "vi": {
+          "w": "thuyền",
+          "a": "chiếc thuyền",
+          "alt": [
+            "chiếc thuyền",
+            "con thuyền",
+            "cái thuyền",
+            "ghe",
+            "chiếc ghe",
+            "cái ghe",
+            "con ghe",
+            "tàu thủy",
+            "chiếc tàu thủy",
+            "xuồng",
+            "chiếc xuồng"
+          ]
+        },
+        "ne": {
+          "w": "डुङ्गा",
+          "r": "dungaa",
+          "alt": [
+            "डुंगा",
+            "डुङ्गो",
+            "डुंगो",
+            "नाउ",
+            "बोट"
+          ]
         }
       }
     },
@@ -15852,6 +21781,24 @@
         },
         "it": {
           "w": "la bicicletta"
+        },
+        "vi": {
+          "w": "xe đạp",
+          "a": "chiếc xe đạp",
+          "alt": [
+            "chiếc xe đạp",
+            "cái xe đạp"
+          ]
+        },
+        "ne": {
+          "w": "साइकल",
+          "r": "saaikal",
+          "alt": [
+            "साइकिल",
+            "सायकल",
+            "सायकिल",
+            "बाइसाइकल"
+          ]
         }
       }
     },
@@ -15906,6 +21853,32 @@
         },
         "it": {
           "w": "la moto"
+        },
+        "vi": {
+          "w": "xe máy",
+          "a": "chiếc xe máy",
+          "alt": [
+            "chiếc xe máy",
+            "cái xe máy",
+            "xe gắn máy",
+            "chiếc xe gắn máy",
+            "xe mô tô",
+            "chiếc xe mô tô",
+            "mô tô",
+            "xe moto"
+          ]
+        },
+        "ne": {
+          "w": "बाइक",
+          "r": "baaik",
+          "alt": [
+            "मोटरसाइकल",
+            "मोटरसाइकिल",
+            "मोटर साइकल",
+            "मोटरबाइक",
+            "मोटर बाइक",
+            "बाइक्"
+          ]
         }
       }
     },
@@ -15952,6 +21925,32 @@
         },
         "it": {
           "w": "il trattore"
+        },
+        "vi": {
+          "w": "máy kéo",
+          "a": "chiếc máy kéo",
+          "alt": [
+            "chiếc máy kéo",
+            "cái máy kéo",
+            "xe máy kéo",
+            "máy cày",
+            "chiếc máy cày",
+            "xe cày",
+            "chiếc xe cày",
+            "tractor",
+            "xe tractor"
+          ]
+        },
+        "ne": {
+          "w": "ट्र्याक्टर",
+          "r": "tryaaktar",
+          "alt": [
+            "ट्याक्टर",
+            "ट्रयाक्टर",
+            "ट्रेक्टर",
+            "ट्राक्टर",
+            "ट्रैक्टर"
+          ]
         }
       }
     },
@@ -16002,6 +22001,31 @@
         },
         "it": {
           "w": "il camion dei pompieri"
+        },
+        "vi": {
+          "w": "xe cứu hỏa",
+          "a": "chiếc xe cứu hỏa",
+          "alt": [
+            "chiếc xe cứu hỏa",
+            "cái xe cứu hỏa",
+            "xe chữa cháy",
+            "chiếc xe chữa cháy",
+            "cái xe chữa cháy",
+            "xe cứu hoả",
+            "chiếc xe cứu hoả"
+          ]
+        },
+        "ne": {
+          "w": "दमकल",
+          "r": "damakal",
+          "alt": [
+            "दमकल गाडी",
+            "दमकलको गाडी",
+            "फायर ट्रक",
+            "फायरट्रक",
+            "फायर ब्रिगेड",
+            "फायरब्रिगेड"
+          ]
         }
       }
     },
@@ -16048,6 +22072,28 @@
         },
         "it": {
           "w": "l'ambulanza"
+        },
+        "vi": {
+          "w": "xe cứu thương",
+          "a": "chiếc xe cứu thương",
+          "alt": [
+            "chiếc xe cứu thương",
+            "cái xe cứu thương",
+            "xe cấp cứu",
+            "chiếc xe cấp cứu",
+            "cái xe cấp cứu",
+            "ambulance"
+          ]
+        },
+        "ne": {
+          "w": "एम्बुलेन्स",
+          "r": "embulens",
+          "alt": [
+            "एम्बुलेन्स्",
+            "एम्बुलेंस",
+            "एम्बुलेनस",
+            "एम्बुलेन्स गाडी"
+          ]
         }
       }
     },
@@ -16100,6 +22146,33 @@
         },
         "it": {
           "w": "l'auto della polizia"
+        },
+        "vi": {
+          "w": "xe cảnh sát",
+          "a": "chiếc xe cảnh sát",
+          "alt": [
+            "chiếc xe cảnh sát",
+            "cái xe cảnh sát",
+            "xe công an",
+            "chiếc xe công an",
+            "ô tô cảnh sát",
+            "chiếc ô tô cảnh sát",
+            "xe tuần tra",
+            "chiếc xe tuần tra"
+          ]
+        },
+        "ne": {
+          "w": "प्रहरी गाडी",
+          "r": "praharee gaadee",
+          "alt": [
+            "प्रहरीको गाडी",
+            "प्रहरीगाडी",
+            "पुलिस गाडी",
+            "पुलिसको गाडी",
+            "पुलिस कार",
+            "प्रहरी कार",
+            "पुलिसकार"
+          ]
         }
       }
     },
@@ -16152,6 +22225,28 @@
         },
         "it": {
           "w": "il tram"
+        },
+        "vi": {
+          "w": "tàu điện",
+          "a": "chiếc tàu điện",
+          "alt": [
+            "chiếc tàu điện",
+            "tàu điện mặt đất",
+            "chiếc tàu điện mặt đất",
+            "xe điện",
+            "chiếc xe điện",
+            "xe điện mặt đất",
+            "tram"
+          ]
+        },
+        "ne": {
+          "w": "ट्राम",
+          "r": "traam",
+          "alt": [
+            "ट्रम",
+            "ट्रामगाडी",
+            "ट्राम गाडी"
+          ]
         }
       }
     },
@@ -16211,6 +22306,38 @@
         },
         "it": {
           "w": "l'escavatore"
+        },
+        "vi": {
+          "w": "máy xúc",
+          "a": "chiếc máy xúc",
+          "alt": [
+            "chiếc máy xúc",
+            "cái máy xúc",
+            "máy đào",
+            "chiếc máy đào",
+            "xe xúc",
+            "xe múc",
+            "chiếc xe múc",
+            "máy múc",
+            "chiếc máy múc",
+            "xe cuốc",
+            "chiếc xe cuốc",
+            "máy xúc đất",
+            "xe đào"
+          ]
+        },
+        "ne": {
+          "w": "जेसीबी",
+          "r": "jesibee",
+          "alt": [
+            "जे सी बी",
+            "जेसिबी",
+            "जेसिबि",
+            "एक्स्काभेटर",
+            "एक्सकाभेटर",
+            "खन्ने मेसिन",
+            "डिगर"
+          ]
         }
       }
     },
@@ -16266,6 +22393,32 @@
         },
         "it": {
           "w": "il semaforo"
+        },
+        "vi": {
+          "w": "đèn giao thông",
+          "a": "cái đèn giao thông",
+          "alt": [
+            "cái đèn giao thông",
+            "cột đèn giao thông",
+            "đèn tín hiệu giao thông",
+            "đèn tín hiệu",
+            "cái đèn tín hiệu",
+            "đèn xanh đèn đỏ",
+            "cái đèn xanh đèn đỏ"
+          ]
+        },
+        "ne": {
+          "w": "ट्राफिक बत्ती",
+          "r": "traaphik battee",
+          "alt": [
+            "ट्राफिकबत्ती",
+            "ट्राफिक बत्ति",
+            "ट्राफिक लाइट",
+            "ट्राफिक लाईट",
+            "ट्रफिक बत्ती",
+            "ट्राफिक सिग्नल",
+            "सिग्नल बत्ती"
+          ]
         }
       }
     },
@@ -16320,6 +22473,36 @@
         },
         "it": {
           "w": "il segnale di stop"
+        },
+        "vi": {
+          "w": "biển báo dừng",
+          "a": "cái biển báo dừng",
+          "alt": [
+            "cái biển báo dừng",
+            "biển dừng",
+            "cái biển dừng",
+            "biển báo dừng lại",
+            "biển dừng lại",
+            "biển báo stop",
+            "biển stop",
+            "cái biển báo stop",
+            "bảng dừng",
+            "cái bảng dừng",
+            "bảng stop",
+            "cái bảng stop"
+          ]
+        },
+        "ne": {
+          "w": "स्टप साइन",
+          "r": "stap saain",
+          "alt": [
+            "स्टोप साइन",
+            "स्टप साइनबोर्ड",
+            "रोक्ने सङ्केत",
+            "रोक्ने संकेत",
+            "स्टप",
+            "स्टोप"
+          ]
         }
       }
     },
@@ -16371,6 +22554,29 @@
         },
         "it": {
           "w": "la strada"
+        },
+        "vi": {
+          "w": "đường",
+          "a": "con đường",
+          "alt": [
+            "con đường",
+            "đường phố",
+            "đường lộ",
+            "con lộ",
+            "mặt đường",
+            "lòng đường",
+            "đường đi",
+            "đường xá"
+          ]
+        },
+        "ne": {
+          "w": "सडक",
+          "r": "sadak",
+          "alt": [
+            "बाटो",
+            "बाटा",
+            "रोड"
+          ]
         }
       }
     },
@@ -16420,6 +22626,23 @@
         },
         "it": {
           "w": "il ponte"
+        },
+        "vi": {
+          "w": "cầu",
+          "a": "cây cầu",
+          "alt": [
+            "cây cầu",
+            "chiếc cầu",
+            "cái cầu"
+          ]
+        },
+        "ne": {
+          "w": "पुल",
+          "r": "pul",
+          "alt": [
+            "पूल",
+            "ब्रिज"
+          ]
         }
       }
     },
@@ -16474,6 +22697,28 @@
         },
         "it": {
           "w": "la casa"
+        },
+        "vi": {
+          "w": "nhà",
+          "a": "ngôi nhà",
+          "alt": [
+            "ngôi nhà",
+            "căn nhà",
+            "cái nhà",
+            "nhà ở",
+            "nhà cửa",
+            "ngôi nhà nhỏ",
+            "căn nhà nhỏ",
+            "nhà riêng"
+          ]
+        },
+        "ne": {
+          "w": "घर",
+          "r": "ghar",
+          "alt": [
+            "मकान",
+            "हाउस"
+          ]
         }
       }
     },
@@ -16529,6 +22774,29 @@
           "alt": [
             "il palazzo"
           ]
+        },
+        "vi": {
+          "w": "tòa nhà",
+          "alt": [
+            "toà nhà",
+            "tòa nhà cao tầng",
+            "toà nhà cao tầng",
+            "nhà cao tầng",
+            "cao ốc",
+            "tòa cao ốc",
+            "toà cao ốc",
+            "building"
+          ]
+        },
+        "ne": {
+          "w": "बिल्डिङ",
+          "r": "bilding",
+          "alt": [
+            "बिल्डिङ्ग",
+            "बिल्डिंग",
+            "बिल्डीङ",
+            "भवन"
+          ]
         }
       }
     },
@@ -16582,6 +22850,31 @@
         },
         "it": {
           "w": "il lampione"
+        },
+        "vi": {
+          "w": "đèn đường",
+          "a": "cái đèn đường",
+          "alt": [
+            "cái đèn đường",
+            "cây đèn đường",
+            "cột đèn",
+            "cái cột đèn",
+            "cột đèn đường",
+            "đèn đường phố",
+            "đèn cột"
+          ]
+        },
+        "ne": {
+          "w": "सडक बत्ती",
+          "r": "sadak battee",
+          "alt": [
+            "सडकबत्ती",
+            "सडकको बत्ती",
+            "बाटोको बत्ती",
+            "स्ट्रिट लाइट",
+            "स्ट्रीट लाइट",
+            "स्ट्रिट ल्याम्प"
+          ]
         }
       }
     },
@@ -16629,6 +22922,24 @@
         },
         "it": {
           "w": "il razzo"
+        },
+        "vi": {
+          "w": "tên lửa",
+          "alt": [
+            "quả tên lửa",
+            "chiếc tên lửa",
+            "cái tên lửa",
+            "tên lửa vũ trụ",
+            "tên lửa không gian"
+          ]
+        },
+        "ne": {
+          "w": "रकेट",
+          "r": "raket",
+          "alt": [
+            "रोकेट",
+            "रकट"
+          ]
         }
       }
     },
@@ -16677,6 +22988,21 @@
         },
         "it": {
           "w": "la mano"
+        },
+        "vi": {
+          "w": "bàn tay",
+          "alt": [
+            "tay",
+            "cái tay",
+            "đôi tay"
+          ]
+        },
+        "ne": {
+          "w": "हात",
+          "r": "haat",
+          "alt": [
+            "हाथ"
+          ]
         }
       }
     },
@@ -16728,6 +23054,24 @@
         },
         "it": {
           "w": "il piede"
+        },
+        "vi": {
+          "w": "bàn chân",
+          "alt": [
+            "chân",
+            "cái bàn chân",
+            "cái chân"
+          ]
+        },
+        "ne": {
+          "w": "खुट्टा",
+          "r": "khuttaa",
+          "alt": [
+            "खुट्टो",
+            "पाउ",
+            "पाऊ",
+            "पैताला"
+          ]
         }
       }
     },
@@ -16779,6 +23123,23 @@
         },
         "it": {
           "w": "l'occhio"
+        },
+        "vi": {
+          "w": "mắt",
+          "alt": [
+            "con mắt",
+            "đôi mắt",
+            "cặp mắt"
+          ]
+        },
+        "ne": {
+          "w": "आँखा",
+          "r": "aankhaa",
+          "alt": [
+            "आंखा",
+            "आखा",
+            "आँखो"
+          ]
         }
       }
     },
@@ -16829,6 +23190,19 @@
         },
         "it": {
           "w": "l'orecchio"
+        },
+        "vi": {
+          "w": "tai",
+          "alt": [
+            "cái tai",
+            "đôi tai",
+            "vành tai",
+            "lỗ tai"
+          ]
+        },
+        "ne": {
+          "w": "कान",
+          "r": "kaan"
         }
       }
     },
@@ -16880,6 +23254,16 @@
         },
         "it": {
           "w": "il naso"
+        },
+        "vi": {
+          "w": "mũi",
+          "alt": [
+            "cái mũi"
+          ]
+        },
+        "ne": {
+          "w": "नाक",
+          "r": "naak"
         }
       }
     },
@@ -16931,6 +23315,22 @@
         },
         "it": {
           "w": "la bocca"
+        },
+        "vi": {
+          "w": "miệng",
+          "alt": [
+            "cái miệng",
+            "mồm",
+            "cái mồm"
+          ]
+        },
+        "ne": {
+          "w": "मुख",
+          "r": "mukh",
+          "alt": [
+            "माउथ",
+            "मुँह"
+          ]
         }
       }
     },
@@ -16986,6 +23386,25 @@
         },
         "it": {
           "w": "i denti"
+        },
+        "vi": {
+          "w": "răng",
+          "alt": [
+            "hàm răng",
+            "chiếc răng",
+            "cái răng",
+            "những chiếc răng",
+            "những cái răng",
+            "bộ răng"
+          ]
+        },
+        "ne": {
+          "w": "दाँत",
+          "r": "daant",
+          "alt": [
+            "दात",
+            "दांत"
+          ]
         }
       }
     },
@@ -17039,6 +23458,21 @@
         },
         "it": {
           "w": "la lingua"
+        },
+        "vi": {
+          "w": "lưỡi",
+          "alt": [
+            "cái lưỡi"
+          ]
+        },
+        "ne": {
+          "w": "जिब्रो",
+          "r": "jibro",
+          "alt": [
+            "जिब्रा",
+            "जिव्रो",
+            "जिभ"
+          ]
         }
       }
     },
@@ -17090,6 +23524,22 @@
         },
         "it": {
           "w": "i capelli"
+        },
+        "vi": {
+          "w": "tóc",
+          "alt": [
+            "mái tóc",
+            "đầu tóc",
+            "lọn tóc"
+          ]
+        },
+        "ne": {
+          "w": "कपाल",
+          "r": "kapaal",
+          "alt": [
+            "केश",
+            "बाल"
+          ]
         }
       }
     },
@@ -17138,6 +23588,23 @@
         },
         "it": {
           "w": "il dito"
+        },
+        "vi": {
+          "w": "ngón tay",
+          "alt": [
+            "cái ngón tay",
+            "những ngón tay"
+          ]
+        },
+        "ne": {
+          "w": "औँला",
+          "r": "aunlaa",
+          "alt": [
+            "औंला",
+            "औला",
+            "औँलो",
+            "औंलो"
+          ]
         }
       }
     },
@@ -17189,6 +23656,23 @@
         },
         "it": {
           "w": "il braccio"
+        },
+        "vi": {
+          "w": "cánh tay",
+          "alt": [
+            "cái cánh tay",
+            "tay",
+            "cái tay"
+          ]
+        },
+        "ne": {
+          "w": "पाखुरा",
+          "r": "paakhuraa",
+          "alt": [
+            "पाखुरो",
+            "बाहु",
+            "हात"
+          ]
         }
       }
     },
@@ -17241,6 +23725,22 @@
         },
         "it": {
           "w": "la gamba"
+        },
+        "vi": {
+          "w": "chân",
+          "alt": [
+            "cái chân",
+            "cẳng chân"
+          ]
+        },
+        "ne": {
+          "w": "गोडा",
+          "r": "godaa",
+          "alt": [
+            "गोडो",
+            "खुट्टा",
+            "खुट्टो"
+          ]
         }
       }
     },
@@ -17291,6 +23791,23 @@
         },
         "it": {
           "w": "il ginocchio"
+        },
+        "vi": {
+          "w": "đầu gối",
+          "alt": [
+            "cái đầu gối"
+          ]
+        },
+        "ne": {
+          "w": "घुँडा",
+          "r": "ghundaa",
+          "alt": [
+            "घुँडो",
+            "घुडा",
+            "घुडो",
+            "घुंडा",
+            "घुंडो"
+          ]
         }
       }
     },
@@ -17341,6 +23858,21 @@
         },
         "it": {
           "w": "la testa"
+        },
+        "vi": {
+          "w": "đầu",
+          "alt": [
+            "cái đầu",
+            "đầu người"
+          ]
+        },
+        "ne": {
+          "w": "टाउको",
+          "r": "taauko",
+          "alt": [
+            "टाउका",
+            "शिर"
+          ]
         }
       }
     },
@@ -17399,6 +23931,27 @@
           "alt": [
             "il viso"
           ]
+        },
+        "vi": {
+          "w": "mặt",
+          "alt": [
+            "khuôn mặt",
+            "gương mặt",
+            "cái mặt",
+            "mặt mũi",
+            "mặt người",
+            "gương mặt người",
+            "khuôn mặt người",
+            "mặt mày"
+          ]
+        },
+        "ne": {
+          "w": "अनुहार",
+          "r": "anuhaar",
+          "alt": [
+            "मुहार",
+            "फेस"
+          ]
         }
       }
     },
@@ -17456,6 +24009,21 @@
         },
         "it": {
           "w": "la pancia"
+        },
+        "vi": {
+          "w": "bụng",
+          "alt": [
+            "cái bụng",
+            "bụng bé"
+          ]
+        },
+        "ne": {
+          "w": "पेट",
+          "r": "pet",
+          "alt": [
+            "भुँडी",
+            "भुडी"
+          ]
         }
       }
     },
@@ -17507,6 +24075,26 @@
         },
         "it": {
           "w": "le dita dei piedi"
+        },
+        "vi": {
+          "w": "ngón chân",
+          "alt": [
+            "các ngón chân",
+            "những ngón chân",
+            "cái ngón chân"
+          ]
+        },
+        "ne": {
+          "w": "खुट्टाको औँला",
+          "r": "khuttaako aunlaa",
+          "alt": [
+            "खुट्टाका औँला",
+            "खुट्टाको औंला",
+            "खुट्टाका औंला",
+            "खुट्टाको औला",
+            "खुट्टाका औँलाहरू",
+            "खुट्टाका औंलाहरू"
+          ]
         }
       }
     },
@@ -17557,6 +24145,23 @@
         },
         "it": {
           "w": "il gomito"
+        },
+        "vi": {
+          "w": "khuỷu tay",
+          "alt": [
+            "cái khuỷu tay",
+            "cùi chỏ",
+            "cái cùi chỏ",
+            "cùi chõ"
+          ]
+        },
+        "ne": {
+          "w": "कुहिनो",
+          "r": "kuhino",
+          "alt": [
+            "कुइनो",
+            "कुहुनो"
+          ]
         }
       }
     }

@@ -1,7 +1,7 @@
 // The game's own recorder: raw microphone PCM through Web Audio (AudioWorklet, ScriptProcessor on older Safari),
 // simple energy-based endpointing, resampled to 16 kHz mono PCM16 WAV, and playback through the shared AudioContext.
 // No recorder API, no audio element, nothing is stored or logged except levels.
-import { audioContext } from './speech.js';
+import { audioContext, sharedAudioElement } from './speech.js';
 
 export const TARGET_RATE = 16000;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -57,16 +57,9 @@ export function encodeWav(x, rate = TARGET_RATE) {
 const setSession = (type) => { try { if (navigator.audioSession) navigator.audioSession.type = type; } catch { /* ignore */ } };
 const sessionType = () => { try { return navigator.audioSession ? String(navigator.audioSession.type) : 'n/a'; } catch { return 'n/a'; } };
 
-let playEl = null;
 let silentUrl = null;
-function sharedElement() {
-  if (!playEl) {
-    playEl = new Audio();
-    playEl.setAttribute('playsinline', '');
-    playEl.preload = 'auto';
-  }
-  return playEl;
-}
+// The element lives in speech.js: the pre-recorded voice clips (Nepali) are played through this very same element.
+const sharedElement = sharedAudioElement;
 // Call synchronously inside the tap (record() does): start the shared element on a tiny silent clip, then pause it.
 function primePlayback() {
   try {

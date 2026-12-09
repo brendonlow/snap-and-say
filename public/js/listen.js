@@ -196,8 +196,39 @@ export function forgetMode() {
   sayState.probe = false;
 }
 
+// ---- languages this phone cannot recognise (kept per language, never touches snapsay.sayMode) ----
+// Apple WebKit (iPhone, iPad, Safari and Home Screen apps; every iOS browser) has no Nepali speech recognition, so ne-NP is treated as
+// unsupported from the first try. Anywhere else it is learned: when the recogniser answers `language-not-supported` for a language,
+// that language is remembered as unsupported (snapsay.noRecog.<bcp47>). Either way the child gets the record -> hear-yourself turn.
+const NORECOG = 'snapsay.noRecog.';
+const APPLE_NO_RECOG = new Set(['ne-NP']);
+export const isAppleWebKit = () => {
+  const nav = typeof navigator === 'undefined' ? {} : navigator;
+  // iPadOS Safari announces itself as a Mac by default, so a Mac with a touch screen counts as an iPad
+  return /iPhone|iPad|iPod/.test(nav.userAgent || '') || (nav.platform === 'MacIntel' && (nav.maxTouchPoints || 0) > 1);
+};
+export function langNoRecog(bcp47) {
+  if (!bcp47) return false;
+  if (APPLE_NO_RECOG.has(bcp47) && isAppleWebKit()) return true;
+  try { return !!localStorage.getItem(NORECOG + bcp47); } catch { return false; }
+}
+export function markLangNoRecog(bcp47) {
+  try { localStorage.setItem(NORECOG + bcp47, JSON.stringify({ at: new Date().toISOString() })); } catch { /* ignore */ }
+}
+export function forgetLangNoRecog() {
+  try {
+    const keys = [];
+    for (let i = 0; i < localStorage.length; i++) keys.push(localStorage.key(i));
+    for (const k of keys) if (k && k.startsWith(NORECOG)) localStorage.removeItem(k);
+  } catch { /* ignore */ }
+}
+// the recogniser's way of saying "I do not know this language"
+export const langUnsupportedError = (code) => code === 'language-not-supported';
+
 // What to do on the next tap: this page's session choice, else what is remembered, else try everything.
-export function planMode() {
+// A language the phone cannot recognise always plays back only, whatever was learned for other languages.
+export function planMode(lang) {
+  if (langNoRecog(lang)) return { mode: 'record-only', order: 'rec-first', probe: false, learned: true, langNoRecog: true };
   let mode;
   let order = 'rec-first';
   const m = readMode();

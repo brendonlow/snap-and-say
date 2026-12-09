@@ -8,9 +8,14 @@ import { dirname, resolve } from 'node:path';
 const here = dirname(fileURLToPath(import.meta.url));
 const file = process.argv[2] ? resolve(process.argv[2]) : resolve(here, '..', 'data', 'vocab.json');
 
-const LANGS = ['yue', 'zh', 'en', 'es', 'fr', 'ja', 'ko', 'it'];
-const NEEDS_R = new Set(['yue', 'zh', 'ja', 'ko']);
-const BCP47 = { yue: 'zh-HK', zh: 'zh-CN', en: 'en-AU', es: 'es-ES', fr: 'fr-FR', ja: 'ja-JP', ko: 'ko-KR', it: 'it-IT' };
+const LANGS = ['yue', 'zh', 'en', 'es', 'fr', 'ja', 'ko', 'it', 'vi', 'ne'];
+const NEEDS_R = new Set(['yue', 'zh', 'ja', 'ko', 'ne']);
+// en and vi share the optional `a` field (the form used inside a sentence: "a dog", "con chó"; phrase() fills {a} with it, else with w) and have no r
+const HAS_A = new Set(['en', 'vi']);
+const BCP47 = { yue: 'zh-HK', zh: 'zh-CN', en: 'en-AU', es: 'es-ES', fr: 'fr-FR', ja: 'ja-JP', ko: 'ko-KR', it: 'it-IT', vi: 'vi-VN', ne: 'ne-NP' };
+// Nepali: w / alt in Devanagari (U+0900-U+097F) plus space and hyphen; r is plain lowercase ASCII romanisation
+const NE_DEV = /^[\u0900-\u097F \-]+$/;
+const NE_ROM = /^[a-z]+(?:[ '\-][a-z]+)*$/;
 // Jyutping: one syllable = initial? + final + tone 1-6 (stop finals p/t/k never take 4 or 5; tone 2 is the colloquial changed tone, e.g. dip2)
 const JP_INIT = '(?:ng|gw|kw|b|p|m|f|d|t|n|l|g|k|h|w|z|c|s|j)?';
 const JP_FINALS = ['aai', 'aau', 'aam', 'aan', 'aang', 'aap', 'aat', 'aak', 'aa', 'ai', 'au', 'am', 'an', 'ang', 'ap', 'at', 'ak', 'a',
@@ -73,8 +78,20 @@ const checkT = (label, t, { isWord = false } = {}) => {
       if (isWord && !isStr(x.a)) err(`${label}: t.en.a missing`);
       if (x.a !== undefined && !isStr(x.a)) err(`${label}: t.en.a must be a non-empty string`);
     }
+    if (l === 'vi') {
+      if (x.r !== undefined) err(`${label}: t.vi must not have r`);
+      if (x.a !== undefined && !isStr(x.a)) err(`${label}: t.vi.a must be a non-empty string`);
+      for (const [k, v] of [['w', x.w], ['a', x.a], ...(Array.isArray(x.alt) ? x.alt.map((a) => ['alt', a]) : [])]) {
+        if (typeof v === 'string' && v !== v.normalize('NFC')) err(`${label}: t.vi.${k} "${v}" is not NFC-normalised`);
+      }
+    }
+    if (l === 'ne') {
+      if (isStr(x.w) && !NE_DEV.test(x.w)) err(`${label}: t.ne.w "${x.w}" must be Devanagari (U+0900-U+097F, space, hyphen)`);
+      if (Array.isArray(x.alt)) for (const a of x.alt) if (isStr(a) && !NE_DEV.test(a)) err(`${label}: t.ne.alt "${a}" must be Devanagari (U+0900-U+097F, space, hyphen)`);
+      if (isStr(x.r) && !NE_ROM.test(x.r)) err(`${label}: t.ne.r "${x.r}" must be plain lowercase ASCII (letters, single spaces, hyphens)`);
+    }
     if (x.alt !== undefined && (!Array.isArray(x.alt) || !x.alt.every(isStr))) err(`${label}: t.${l}.alt must be an array of strings`);
-    const allowed = l === 'en' ? ['w', 'a', 'alt'] : ['w', 'r', 'alt'];
+    const allowed = HAS_A.has(l) ? ['w', 'a', 'alt'] : ['w', 'r', 'alt'];
     for (const k of Object.keys(x)) if (!allowed.includes(k)) err(`${label}: t.${l} has unknown field ${k}`);
   }
   for (const k of Object.keys(t)) if (!LANGS.includes(k)) err(`${label}: unknown language ${k} in t`);
@@ -85,10 +102,10 @@ const ph = data.phrases || {};
 for (const l of LANGS) {
   const p = ph[l];
   if (!p) { err(`phrases.${l} missing`); continue; }
-  if (l === 'en') {
+  if (HAS_A.has(l)) {
     for (const k of ['itIs', 'find']) if (!isStr(p[k]) || !(p[k].includes('{w}') || p[k].includes('{a}'))) err(`phrases.${l}.${k} must contain {w} or {a}`);
     if (!isStr(p.yourTurn) || !p.yourTurn.includes('{w}')) err(`phrases.${l}.yourTurn must contain {w}`);
-    if (p.r !== undefined) err('phrases.en must not have r');
+    if (p.r !== undefined) err(`phrases.${l} must not have r`);
   } else {
     for (const k of ['itIs', 'yourTurn', 'find']) {
       if (!isStr(p[k]) || !p[k].includes('{w}')) err(`phrases.${l}.${k} must contain {w}`);

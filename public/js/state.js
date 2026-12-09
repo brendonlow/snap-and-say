@@ -1,6 +1,6 @@
 // Shared app state and vocab helpers.
 import { api, isLocal } from './api.js';
-import { speak } from './speech.js';
+import { speak, prepareSpeech } from './speech.js';
 import { notice } from './ui.js';
 
 const KEY = 'snapsay.profile';
@@ -45,6 +45,7 @@ export async function ensureProfile(fresh = false) {
   if (!fresh && S.profile && S.profile.id === S.profileId) return S.profile;
   try {
     S.profile = await api.getProfile(S.profileId);
+    prepareSpeech(S.langs.get(S.profile && S.profile.lang)?.bcp47); // a language with pre-recorded clips: load them, prime the audio element
   } catch (e) {
     if (e.status === 404) { setProfile(null); return null; }
     if (S.profile && S.profile.id === S.profileId) return S.profile; // keep going with what we have

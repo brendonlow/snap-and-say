@@ -1,18 +1,17 @@
 # Snap & Say
 
-A kids' language game: photograph something, hear its word in Cantonese, Mandarin, English and five other languages, say it back, and collect stickers.
+A kids' language game: photograph something, hear its word in Cantonese, Mandarin, English, Vietnamese, Nepali and five other languages, say it back, and collect stickers.
 
 **Play:** https://brendonlow.github.io/snap-and-say/ (runs in the phone's browser; photos and progress stay on the phone. Say it uses the phone's built-in speech recognition, so speech may go to Apple or Google to be recognised).
 
 The published site is the static build (`node tools/build-static.mjs` writes `dist/`, which is pushed to the `gh-pages` branch). The rest of this README covers the optional Node server mode.
 
 ---
-
 # Snap & Say server
 
 Node server for the Snap & Say kids' language game. It serves the phone client from `public/`, stores per-child
 profiles and album photos under `data/store/`, and recognises what a phone photo shows with a locally run
-zero-shot image model (SigLIP via `@huggingface/transformers`, onnxruntime-node). No photo leaves the Mac.
+zero-shot image model (SigLIP via `@huggingface/transformers`, onnxruntime-node). In this server mode no photo leaves the Mac; see Privacy below.
 
 ## Start
 
@@ -21,6 +20,18 @@ zero-shot image model (SigLIP via `@huggingface/transformers`, onnxruntime-node)
 Binds `127.0.0.1:8211` (`PORT` overrides; `STORE_DIR`, `VOCAB_PATH`, `MODEL`, `DTYPE`, `GRADER_MODEL`, `GRADER_DTYPE` ("enc/dec", e.g. `fp32/q4f16`), `SPEECH=off` also honoured). The model loads in
 the background: `/api/health` reports `ready:false` and `/api/recognise` answers 503 until it is up. First run downloads
 the model into `.models/` (about 210 MB); text embeddings for the vocab are cached there too.
+
+## Languages
+
+Ten: Cantonese (`yue`), Mandarin (`zh`), English (`en`), Spanish (`es`), French (`fr`), Japanese (`ja`), Korean (`ko`), Italian (`it`),
+Vietnamese (`vi`, vi-VN) and Nepali (`ne`, ne-NP). Translations live in `data/vocab.json`; `node tools/merge-lang.mjs <lang.json>` adds a
+language from a standalone file and `node tools/check-vocab.mjs` validates the result. Vietnamese is graded by syllable with its tones
+(right letters in the wrong tone earn 2 stars; classifier forms such as "con chó" count). Nepali is compared in Devanagari with the usual
+spelling variants folded (ि/ी, ु/ू, ँ/ं), and shows its romanisation under the word.
+
+On Apple devices (iPhone, iPad) there is no Nepali speech recognition, so in phone-only mode a Nepali child gets the listen, record and
+hear-yourself turn with no stars and no error screen (Chrome on Android grades Nepali normally). A device that reports
+`language-not-supported` for a language is remembered for that language only (`snapsay.noRecog.<bcp47>`); other languages keep their stars.
 
 ## API
 
@@ -230,6 +241,60 @@ on desktop Chrome, down from 684 MB), and the hidden-page release (iOS freezes h
 Local mode (`js/local-api.js`) runs the on-device recogniser, stores profiles in IndexedDB (photos as ArrayBuffer) and has no
 grading: Say it plays the child back and says "Great talking!". `sw.js` (network-first app shell, registered only in local mode)
 and `manifest.webmanifest` + `icons/` (regenerate with `node tools/make-icons.mjs`) make it installable and offline-capable.
+
+## Privacy
+
+- No accounts, no tracking and no ads.
+- On the GitHub Pages version (on-device mode), photos and progress stay on the phone, in the browser. The page itself is hosted on
+  GitHub, which can see ordinary web-visit details such as IP address, like any website host.
+- Say it: the phone's own speech recognition (Apple's or Google's) handles the audio when a child says a word.
+- Laptop (server) mode: photos and recordings go from the phone to the server on the laptop over the home network, and are stored
+  and recognised there. They are not sent to any other service.
+
+## Nepali voice clips
+
+Many phones have no Nepali text-to-speech voice, so every Nepali string the game can say is pre-generated and shipped as a short
+clip in `public/audio/ne/` (`<first 16 hex of sha1(voice settings + text)>.m4a` + `index.json`, which maps the exact spoken text to its
+file). The file name depends on the voice as well as the text because the service worker caches clips by URL: a clip from a different
+voice must never reuse an old name. `speak()` in `public/js/speech.js` looks the text up and plays the clip through the one shared,
+tap-primed `<audio>` element (the same one that plays back the child's recording); if the text is not in the index, or the clip fails to
+load or play, that one utterance falls back to the device voice, and the "no voice on this device" notice is not shown for Nepali.
+Other languages never fetch the index. The index is loaded only when a Nepali profile is active (`prepareSpeech()`, called from `state.js`).
+
+What is spoken (1,289 clips, about 9.2 MB at 28 kbps mono AAC, 22.05 kHz): each word, each colour, `praise` x3 and `tryAgain`,
+and the `itIs`, `yourTurn` and `find` sentences for every word plus `findColour` for every colour.
+
+- **Voice:** [Piper](https://github.com/OHF-Voice/piper1-gpl) (offline, GPL-3.0; only the generated audio is shipped) with the
+  `ne_NP-google-medium` voice from [rhasspy/piper-voices](https://huggingface.co/rhasspy/piper-voices/tree/main/ne/ne_NP/google/medium),
+  speaker id 3 (of 18), `length_scale` 1.0. Chosen over `ne_NP-chitwan-medium` because a local Nepali speech recogniser
+  (wav2vec2 XLS-R Nepali) understood it much better (19 vs 5 of 70 words at 3 stars, 16 vs 7 of 30 sentences); nobody has yet
+  confirmed by ear. The previous chitwan set is kept outside the repo and `--model ne_NP-chitwan-medium` reproduces it.
+- **Licence of the files in `public/audio/ne/`: CC BY-SA 4.0** (Creative Commons Attribution-ShareAlike 4.0 International,
+  <https://creativecommons.org/licenses/by-sa/4.0/>). The voice model card says: dataset <http://www.openslr.org/43/>, licence
+  CC-BY-SA-4.0. That dataset is OpenSLR SLR43, "High quality TTS data for Nepali", Copyright 2016, 2017, 2018 Google LLC. The voice
+  was fine-tuned from the Piper `hifi_tts_92` English base voice (Hi-Fi TTS, reader 92). Anyone reusing the clips must give this credit
+  and share adaptations under the same licence. `public/audio/ne/NOTICE.txt` and `index.json` (`voice`, `dataset`, `licence`,
+  `attribution`) say the same. The rest of the app is not covered by this licence.
+- **Service worker (static build):** `/audio/` is cache-first in its own cache, never precached; when a Nepali profile becomes active
+  and the device is online the worker downloads all clips in the background (two at a time) and deletes cached clips that are no longer
+  in the current index. Range requests (Safari sends them for media) are answered with a proper 206 from the cached full file. The Node
+  server answers Range requests for static files too.
+
+Regenerate after the Nepali text or the voice changes (re-runnable; only new or changed clips are synthesised, files not in the new
+index are deleted):
+
+    python3 -m venv .tts/venv && .tts/venv/bin/pip install piper-tts          # once; .tts/ is git-ignored
+    # download ne_NP-google-medium.onnx and .onnx.json from the Hugging Face link above into .tts/models/
+    node tools/build-audio.mjs                          # Nepali text from data/vocab.json, default voice = the shipped one
+    node tools/build-audio.mjs --from path/to/ne.json   # or from a standalone ne.json
+    node tools/build-audio.mjs --out /tmp/new-ne        # build somewhere else first, then swap the folder in
+    node tools/build-audio.mjs --force                  # regenerate everything (also automatic when the voice settings change)
+    node tools/build-static.mjs                         # dist/ gets audio/, and the build fails if index.json and the files disagree
+
+`--model`, `--speaker`, `--length-scale`, `--bitrate`, `--venv`, `--models` (or `SNAPSAY_TTS_VENV` / `SNAPSAY_TTS_MODELS`), `--max-mb`
+(size budget, default 10; the lowest-priority sentence kinds are dropped first: words, colours, fixed phrases, `itIs`, `yourTurn`,
+`find`, `findColour`) and `--dry-run` are also available. Needs macOS (`afconvert` encodes the AAC). Test:
+`node ../.context/audio-clips-e2e.mjs` (needs `dist/`).
 
 ## Speech grading
 

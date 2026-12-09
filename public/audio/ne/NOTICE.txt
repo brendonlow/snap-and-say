@@ -1,0 +1,10 @@
+Nepali voice clips (*.m4a) in this folder
+
+These audio files are generated speech and are distributed under the licence CC-BY-SA-4.0 (Creative Commons Attribution-ShareAlike 4.0 International, https://creativecommons.org/licenses/by-sa/4.0/).
+If you copy, adapt or redistribute them you must give the credit below and share your adaptations under the same licence.
+
+Voice: Piper "ne_NP-google-medium" (rhasspy/piper-voices), trained on OpenSLR SLR43 "High quality TTS data for Nepali", Copyright 2016-2018 Google LLC, licensed CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). The voice model was fine-tuned from the Piper hifi_tts_92 English base voice (Hi-Fi TTS, reader 92).
+
+Dataset: OpenSLR SLR43, "High quality TTS data for Nepali", Copyright 2016-2018 Google LLC (http://www.openslr.org/43/)
+Synthesis: Piper (https://github.com/OHF-Voice/piper1-gpl), settings: Piper ne_NP-google-medium speaker 3, length_scale 1.
+The app's own code is not covered by this notice.
