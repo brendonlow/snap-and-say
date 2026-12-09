@@ -9,7 +9,7 @@ import { S, ensureProfile, cachedProfile, lang, wordT, showEn, phrase, say, sayW
 import { speak, cancelSpeech, reviveAudio, chime } from './speech.js';
 import { record, playRecording, recorderSupported, testHooks } from './recorder.js';
 import { startAttempt } from './diag.js';
-import { startTurn, planMode, rememberMode, sayState, setupError, listenSupported } from './listen.js';
+import { startTurn, planMode, rememberMode, sayState, setupError, listenSupported, markLangNoRecog, langUnsupportedError } from './listen.js';
 import { gradeSpeech, loadReadings } from './score.js';
 
 // Grown-up notes shown once (per page load for the Dictation card, once ever for the no-recognition note).
@@ -168,11 +168,12 @@ export async function sayScreen(el, wordId) {
   // Everything that needs a gesture (recogniser start, getUserMedia, priming the audio element, AudioContext resume) happens
   // synchronously in this tap, inside startTurn().
   function onTapLocal() {
-    const plan = planMode();
+    const plan = planMode(l.bcp47);
     if (!att || !att.open) att = startAttempt({ lang: l.id, wordId: word.id, hasApi: listenSupported() });
     const a = att;
-    a.set({ mode: plan.mode, order: plan.mode === 'both' ? plan.order : null, probe: plan.probe, recognition: listenSupported() });
+    a.set({ mode: plan.mode, order: plan.mode === 'both' ? plan.order : null, probe: plan.probe, recognition: listenSupported() && !plan.langNoRecog, ...(plan.langNoRecog ? { langNoRecog: l.bcp47 } : {}) });
     if (!listenSupported() && noteOnce('snapsay.note.noapi')) notes.push(card('say-noapi', NOAPI_NOTE));
+    if (plan.langNoRecog) langNote();
     const ring = h('span', { class: 'lvl-ring' });
     const tStart = performance.now();
     let lvl = 0;
@@ -190,6 +191,8 @@ export async function sayScreen(el, wordId) {
 
   const notes = []; // grown-up cards waiting to be shown on the next screen
   const takeNotes = () => notes.splice(0);
+  // A language this phone cannot recognise (Nepali on iPhone/iPad): the child records and hears themselves, no stars. One quiet note for grown-ups, once per language.
+  const langNote = () => { if (noteOnce('snapsay.note.noRecog.' + l.bcp47)) notes.push(card('say-lang-norecog', `Stars for ${l.name} need Chrome on an Android phone. On this device your child can still say the word and hear themselves.`)); };
 
   const micProblem = (res, a) => {
     a.ev('permission', { result: res.error, name: res.name });
@@ -213,6 +216,17 @@ export async function sayScreen(el, wordId) {
       a.ev(R.error ? 'permission' : 'recorded', R.error ? { result: R.error, name: R.name } : { ms: R.ms, peak: +R.peak.toFixed(3), rms: +R.rms.toFixed(3), reason: R.reason, heard: R.heardSpeech });
     }
     if (L) a.set({ recogniser: { ok: L.ok, error: L.error || null, why: L.why, ms: L.ms, alts: L.alts } });
+
+    // The recogniser does not know this language: remember that for this language only (never the phone-wide say mode), and play back only.
+    if (L && !words && langUnsupportedError(L.error)) {
+      markLangNoRecog(l.bcp47);
+      langNote();
+      a.set({ decision: 'lang-no-recog' });
+      if (R && R.error && R.error !== 'cancelled') return micProblem(R, a);
+      if (rHeard) return localFlow(R, a, 'lang-no-recog');
+      if (!R) { a.end('lang-no-recog'); return tapStage('Tap and say it!', takeNotes()); }
+      return silentRound(a);
+    }
 
     // The recogniser says this phone is not set up for it: explain once, then play back only (re-probed on the next visit).
     if (L && !words && setupError(L.error)) {

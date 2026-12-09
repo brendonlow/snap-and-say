@@ -488,6 +488,7 @@ h1, h2, p { margin: 0; }
   .avbtn { min-height: clamp(76px, 9vmin, 96px); font-size: clamp(44px, 5.6vmin, 58px); }
   .langs { grid-template-columns: repeat(auto-fill, minmax(clamp(210px, 28vmin, 260px), 1fr)); gap: 14px; }
   .langbtn { min-height: clamp(84px, 9.6vmin, 104px); padding: 8px 18px; }
+  .langbtn:last-child:nth-child(3n+1) { grid-column: 2; } /* 10 languages in 3 columns: centre the one left over instead of leaving it in the corner */
   .flag { font-size: 44px; }
   .lname { font-size: 26px; }
   .lsub { font-size: 16px; padding-left: 56px; margin-top: -8px; }

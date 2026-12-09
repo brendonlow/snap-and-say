@@ -5,7 +5,7 @@ import { S, wordT } from './state.js';
 import { chosenVoice, cancelSpeech, reviveAudio } from './speech.js';
 import { record, playRecording, recorderSupported } from './recorder.js';
 import { startAttempt, readDiag } from './diag.js';
-import { startTurn, listenSupported, rememberMode, forgetMode, readMode, setupError } from './listen.js';
+import { startTurn, listenSupported, rememberMode, forgetMode, readMode, setupError, langNoRecog, markLangNoRecog, forgetLangNoRecog, langUnsupportedError } from './listen.js';
 import { gradeSpeech, loadReadings } from './score.js';
 
 const hhmmss = (iso) => { try { return new Date(iso).toTimeString().slice(0, 8); } catch { return '?'; } };
@@ -202,7 +202,8 @@ function localSpeechCheck(body, p, onBack) {
     report = [];
     verdictBox.replaceChildren();
     note.textContent = '';
-    const supported = listenSupported();
+    const noLang = langNoRecog(l.bcp47); // this language cannot be recognised here: test recording only, and never touch the phone-wide mode
+    const supported = listenSupported() && !noLang;
     const canRec = recorderSupported();
     const queue = PLAN.filter((c) => (supported || c.mode === 'record-only') && (canRec || c.mode === 'recognise-only'));
     let n = 0;
@@ -212,11 +213,12 @@ function localSpeechCheck(body, p, onBack) {
       n++;
       const r = await stepWithRetries(cfg, n, queue.length);
       report.push(r);
-      if (r.outcome === 'dictation') finished = 'C-dictation';
+      if (r.outcome === 'lang-unsupported') finished = 'C-lang';
+      else if (r.outcome === 'dictation') finished = 'C-dictation';
       else if (r.outcome === 'both-ok') finished = cfg.order === 'mic-first' ? 'A2' : 'A1';
       else if (r.outcome === 'words' && cfg.mode === 'recognise-only') finished = 'B';
     }
-    conclude(finished, supported);
+    conclude(finished, supported, noLang);
   }
 
   // Up to three taps per way of listening: if the phone heard something else than the prompted word, say so and let them retry.
@@ -259,7 +261,7 @@ function localSpeechCheck(body, p, onBack) {
           const words = heardAny && grade.stars >= 2;
           const rHeard = !!(R && !R.error && R.heardSpeech);
           let outcome;
-          if (L && !heardAny && setupError(L.error)) outcome = 'dictation';
+          if (L && !heardAny && langUnsupportedError(L.error)) { markLangNoRecog(l.bcp47); outcome = 'lang-unsupported'; } else if (L && !heardAny && setupError(L.error)) outcome = 'dictation';
           else if (heardAny && !words) outcome = 'wrong-word';
           else if (cfg.mode === 'both') outcome = words && rHeard ? 'both-ok' : words ? 'words-no-recording' : rHeard ? 'recording-no-words' : 'nothing';
           else if (cfg.mode === 'recognise-only') outcome = words ? 'words' : 'nothing';
@@ -286,14 +288,15 @@ function localSpeechCheck(body, p, onBack) {
     });
   }
 
-  function conclude(code, supported) {
+  function conclude(code, supported, noLang = false) {
     reviveAudio();
     const last = (o) => report.find((r) => r.outcome === o);
     const played = report.some((r) => r.playback && r.playback !== 'failed');
     const playFailed = report.some((r) => r.playback === 'failed');
     const heardAny = report.some((r) => r.outcome !== 'nothing');
     let v;
-    if (code === 'C-dictation') v = { code, text: 'Stars: no — turn on Dictation', use: 'listening is off for now (play back only); this phone is re-tested next time', detail: DICTATION, keep: 'forget' };
+    if (code === 'C-lang' || noLang) v = { code: 'C-lang', text: `Stars: no — this phone cannot listen for ${l.name} (Apple devices have no ${l.name} listening; Chrome on Android does) · Hear your own voice: ${played ? 'yes' : 'no'}`, use: `record only for ${l.name}; other languages are unchanged`, keep: 'none' };
+    else if (code === 'C-dictation') v = { code, text: 'Stars: no — turn on Dictation', use: 'listening is off for now (play back only); this phone is re-tested next time', detail: DICTATION, keep: 'forget' };
     else if (code === 'A1' || code === 'A2') {
       const order = code === 'A2' ? 'mic-first' : 'rec-first';
       v = { code, text: playFailed && !played ? 'Stars: yes · Hear your own voice: no (playback failed — check the phone is not on silent)' : 'Stars: yes · Hear your own voice: yes', use: modeText({ mode: 'both', order }), keep: { mode: 'both', order } };
@@ -331,6 +334,7 @@ function localSpeechCheck(body, p, onBack) {
   };
   const forget = () => {
     forgetMode();
+    forgetLangNoRecog();
     report = [];
     verdict = null;
     log.replaceChildren();

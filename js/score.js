@@ -234,6 +234,12 @@ function scoreText(transcripts, t, langId) {
 // 3 = match, 2 = close, 1 = any attempt. Never 0.
 export function scoreSpeech(transcripts, t, langId) {
   if (langId === 'zh' || langId === 'yue') return scoreSound(transcripts, t, langId);
+  if (langId === 'vi' || langId === 'ne') {
+    // Tone-aware (vi) / spelling-tolerant (ne) via the strict grader, floored at 1 because this scorer never gives 0.
+    // Nepali keeps the lenient text scorer as well, so a transcript that merely contains the word still counts as close.
+    const strict = Math.max(1, ...(transcripts || []).map((x) => gradeSpeech([x], t, langId).stars));
+    return langId === 'ne' ? Math.max(strict, scoreText(transcripts, t, langId)) : strict;
+  }
   return scoreText(transcripts, t, langId);
 }
 
@@ -445,13 +451,148 @@ function gradeSound(x, t, langId) {
   return best;
 }
 
+// ---- Vietnamese: per syllable, with tones ----
+// A syllable is (base, tone): the five tone marks are lifted off, the vowel-quality marks (â ă ê ô ơ ư) and đ stay in the base.
+// That also makes old-style and new-style tone placement (hoà / hòa) the same thing.
+const VI_TONES = { '́': 'acute', '̀': 'grave', '̉': 'hook', '̃': 'tilde', '̣': 'dot' };
+const VI_VOWELS = 'aeiouyâăêôơư';
+const viSyllables = (s) => String(s || '').toLowerCase().replace(/[\p{P}\p{S}]+/gu, ' ').split(/\s+/).filter(Boolean);
+function viSyll(s) {
+  let base = '';
+  let tone = '';
+  for (const ch of s.normalize('NFD')) { if (VI_TONES[ch]) tone = VI_TONES[ch]; else base += ch; }
+  base = base.normalize('NFC');
+  // sĩ / sỹ, kĩ / kỹ: a lone y after a consonant is the same vowel as i (never uy/ui, ay/ai: those are different words)
+  const folded = new RegExp(`^([^${VI_VOWELS}]+)y$`, 'u').test(base) ? base.slice(0, -1) + 'i' : base;
+  return { b: folded, tone };
+}
+const viSeq = (s) => viSyllables(s).map(viSyll);
+const viKey = (y) => y.b + '|' + y.tone;
+const viPlain = (seq) => seq.map((y) => y.b).join('').normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/g, 'd');
+// Carrier phrases ("this is", "one", classifiers), as syllable lists, longest first. Compared with the tone, so cải is not cái.
+const VI_CARRIERS = ['đây là', 'đó là', 'kia là', 'là', 'một', 'con', 'cái', 'quả', 'trái', 'chiếc', 'bông', 'cây', 'quyển', 'cuốn', 'tờ', 'đôi', 'bức', 'ngôi', 'củ', 'hạt']
+  .map((p) => viSeq(p).map(viKey)).sort((a, b) => b.length - a.length);
+
+// Heard syllables with leading carriers taken off, one pass at a time. A carrier is never taken off when a target form itself
+// starts with that syllable, and something must be left over.
+function viStripped(H, forms) {
+  const guard = new Set(forms.map((f) => viKey(f[0])));
+  const out = [];
+  let cur = H;
+  for (let pass = 0; pass < 3; pass++) {
+    const hit = VI_CARRIERS.find((c) => c.length < cur.length && !guard.has(c[0]) && c.every((k, i) => viKey(cur[i]) === k));
+    if (!hit) break;
+    cur = cur.slice(hit.length);
+    out.push(cur);
+  }
+  return out;
+}
+
+const viCore = (seq) => {
+  let cur = seq;
+  for (let pass = 0; pass < 3; pass++) {
+    const hit = VI_CARRIERS.find((c) => c.length < cur.length && c.every((k, i) => viKey(cur[i]) === k));
+    if (!hit) break;
+    cur = cur.slice(hit.length);
+  }
+  return cur;
+};
+
+function gradeVi(x, t) {
+  const forms = [t.w, t.a, ...(t.alt || [])].filter(Boolean).map(viSeq).filter((s) => s.length);
+  const H = viSeq(x);
+  if (!H.length) return { stars: 0, reason: 'nothing' };
+  if (!forms.length) return { stars: 0, reason: 'off' };
+  const cands = [{ seq: H, carrier: false }, ...viStripped(H, forms).map((seq) => ({ seq, carrier: true }))];
+  let best = { stars: 0, reason: 'off' };
+  for (const c of cands) {
+    for (const G of forms) {
+      if (c.seq.length !== G.length || !c.seq.every((y, i) => y.b === G[i].b)) continue;
+      if (c.seq.every((y, i) => y.tone === G[i].tone)) return { stars: 3, reason: c.carrier ? 'carrier' : 'exact' };
+      if (best.stars < 2) best = { stars: 2, reason: 'tone-off' };
+    }
+  }
+  if (best.stars >= 2) return best;
+  // Not the right syllables: at most one star, for the same letters once every mark is gone (vowel quality or đ wrong), or a close spelling.
+  // The target side is compared without its classifier, or a shared "con" would make unrelated animals look alike.
+  for (const c of cands) {
+    const a = [...viPlain(c.seq)];
+    for (const G of forms) {
+      const b = [...viPlain(viCore(G))];
+      if (!a.length || !b.length) continue;
+      if (a.join('') === b.join('')) return { stars: 1, reason: 'marks-off' };
+      const d = editDistance(a, b) / Math.max(a.length, b.length);
+      if (d <= 0.34 && (b.length > 4 || a[0] === b[0] || a[a.length - 1] === b[b.length - 1])) best = { stars: 1, reason: 'attempt' };
+    }
+  }
+  return best;
+}
+
+// ---- Nepali: Devanagari compared on a folded key ----
+// Recognisers and writers differ on exactly these: ZWJ/ZWNJ, chandrabindu vs anusvara, short vs long i and u, the nukta.
+// Consonants are never folded (ब and व stay different). Danda and punctuation go.
+const neDev = (s) => String(s || '').normalize('NFD').replace(/[‌‍़]/g, '')
+  .replace(/ँ/g, 'ं').replace(/ि/g, 'ी').replace(/इ/g, 'ई').replace(/ु/g, 'ू').replace(/उ/g, 'ऊ');
+const neKey = (s) => neDev(String(s || '').toLowerCase()).replace(/[\p{P}\p{S}\s]/gu, '');
+const neLatin = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/[^a-z0-9]/g, '');
+const neTokens = (s) => String(s || '').replace(/[\p{P}\p{S}]+/gu, ' ').split(/\s+/).filter(Boolean);
+const NE_LEAD = ['यो', 'एउटा'];
+const NE_TRAIL = ['हो'];
+const NE_LEAD_LATIN = ['yo', 'euta', 'uta'];
+const NE_TRAIL_LATIN = ['ho'];
+
+// "यो कुकुर हो" -> the keys of: all of it, without यो/एउटा in front, without हो behind, both. A carrier is kept when a target form
+// itself starts (or ends) with it.
+function neVariants(tokens, key, lead, trail, forms) {
+  const leadK = new Set(lead.map(key));
+  const trailK = new Set(trail.map(key));
+  const ks = tokens.map(key);
+  const out = new Set();
+  const maxLead = (() => { let n = 0; while (n < ks.length - 1 && leadK.has(ks[n]) && !forms.some((f) => f.startsWith(ks[n]))) n++; return n; })();
+  const canTrail = ks.length > 1 && trailK.has(ks[ks.length - 1]) && !forms.some((f) => f.endsWith(ks[ks.length - 1]));
+  for (let a = 0; a <= maxLead; a++) {
+    for (const b of canTrail ? [0, 1] : [0]) {
+      const part = ks.slice(a, ks.length - b);
+      if (part.length) out.add(part.join(''));
+    }
+  }
+  return [...out];
+}
+
+function gradeNe(x, t) {
+  const text = String(x || '');
+  if (!neKey(text) && !neLatin(text)) return { stars: 0, reason: 'nothing' };
+  if (/\p{Script=Devanagari}/u.test(text)) {
+    const forms = [...new Set([t.w, t.a, ...(t.alt || [])].filter(Boolean).map(neKey).filter(Boolean))];
+    const vs = neVariants(neTokens(text), neKey, NE_LEAD, NE_TRAIL, forms);
+    const whole = neKey(text);
+    if (forms.includes(whole)) return { stars: 3, reason: 'exact' };
+    for (const v of vs) if (forms.includes(v)) return { stars: 3, reason: 'carrier' };
+    // near miss on code points, one star at most: one matra changes a Nepali word, so "close" is never enough for 2
+    for (const v of [whole, ...vs]) {
+      const A = [...v];
+      for (const g of forms) {
+        const B = [...g];
+        if (editDistance(A, B) / Math.max(A.length, B.length) <= 0.34 && (B.length > 4 || A[0] === B[0] || A[A.length - 1] === B[B.length - 1])) return { stars: 1, reason: 'attempt' };
+      }
+    }
+    return { stars: 0, reason: 'off' };
+  }
+  // Latin letters: a recogniser that answered in romanised Nepali. Matched against `r`.
+  const r = neLatin(t.r);
+  if (!r) return { stars: 0, reason: 'off' };
+  if (neLatin(text) === r) return { stars: 3, reason: 'romanised' };
+  for (const v of neVariants(neTokens(text), neLatin, NE_LEAD_LATIN, NE_TRAIL_LATIN, [r])) if (v === r) return { stars: 3, reason: 'romanised' };
+  return { stars: 0, reason: 'off' };
+}
+
 export function gradeSpeech(result, t, langId) {
   const r = Array.isArray(result) ? { final: result } : result || {};
   const list = (r.final && r.final.length ? r.final : r.last) || [];
   let best = { stars: 0, reason: 'nothing', heard: String(list[0] || '') };
   const chinese = langId === 'zh' || langId === 'yue';
   for (const x of list) {
-    const g = chinese ? gradeSound(x, t, langId) : gradeText(x, t, langId);
+    const g = chinese ? gradeSound(x, t, langId) : langId === 'vi' ? gradeVi(x, t) : langId === 'ne' ? gradeNe(x, t) : gradeText(x, t, langId);
     if (g.stars > best.stars || (best.reason === 'nothing' && g.reason !== 'nothing')) best = { ...g, heard: String(x) };
   }
   if (chinese && best.heard) {
