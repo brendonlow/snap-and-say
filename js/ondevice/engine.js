@@ -57,9 +57,24 @@ export async function load(cfg, onProgress = () => {}) {
   };
   const track = (key) => (l, t) => { parts[key] = [l, t]; report(key === 'wasm' ? 'runtime' : 'model'); };
   report('start');
+  // The model is checked against the sha256 embeddings.json records for it before it is cached or used. A mismatch usually means
+  // a stale CDN/HTTP copy of the file, so it is fetched once more past every cache; if it is still wrong the load fails.
+  const fetchModel = async () => {
+    const key = cfg.modelUrl;
+    for (let attempt = 0; ; attempt++) {
+      const u = new URL(key);
+      if (attempt) u.searchParams.set('r', String(Date.now()));
+      try { return await fetchBytes(u.href, { declared: cfg.modelBytes, onBytes: track('model'), cacheName: cfg.cacheName, sha256: cfg.modelSha256, keyUrl: key }); }
+      catch (e) {
+        if (e?.code !== 'SHA_MISMATCH') throw e;
+        if (attempt) throw new Error('the picture brain file on the server is out of step with its list: reload in a minute');
+        parts.model = [0, cfg.modelBytes || 0];
+      }
+    }
+  };
   let [wasmBinary, modelBytes] = await Promise.all([
     fetchBytes(cfg.wasmUrl, { declared: cfg.wasmBytes, onBytes: track('wasm'), cacheName: cfg.cacheName }),
-    fetchBytes(cfg.modelUrl, { declared: cfg.modelBytes, onBytes: track('model'), cacheName: cfg.cacheName }),
+    fetchModel(),
   ]);
   const tFetch = performance.now();
   await settle('bytes-fetched', { modelBytesHeld: modelBytes.byteLength, wasmBytesHeld: wasmBinary.byteLength });
@@ -80,7 +95,7 @@ export async function load(cfg, onProgress = () => {}) {
   let eps = ['wasm'];
   if (cfg.backend === 'webgpu') eps = ['webgpu', 'wasm'];
   // 'basic' instead of the default 'all': the extra layout/fusion passes of 'all' keep a second copy of the weights while the
-  // session is built (WASM heap 216 MB vs 150 MB for S1, same accuracy and speed). enableCpuMemArena/enableMemPattern are
+  // session is built, which raises peak memory with no accuracy or speed gain (README, Memory). enableCpuMemArena/enableMemPattern are
   // already off in onnxruntime-web unless asked for; turning them on made things worse (see README memory table).
   const opts = { executionProviders: eps, graphOptimizationLevel: 'basic', ...(tune.opts || {}) };
   if (tune.stopAt === 'runtime') { // a 1-node Identity model: starts the WASM runtime without any real model

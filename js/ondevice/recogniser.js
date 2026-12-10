@@ -6,7 +6,7 @@
 // Only the VISION encoder runs here. Word/colour text embeddings were precomputed on the Mac
 // (tools/build-embeddings.mjs -> model/embeddings.{bin,json}). Everything loads by URLs relative to this file, so it
 // works from any subpath; nothing is fetched from a CDN or Hugging Face.
-import { fetchBytes, CACHE_PREFIX, META_CACHE, modelCacheName, pruneCaches } from './fetchcache.js';
+import { fetchBytes, sha256Hex, CACHE_PREFIX, META_CACHE, modelCacheName, pruneCaches } from './fetchcache.js';
 import { prepare } from './preprocess.js';
 
 const MODEL_BASE = new URL('../../model/', import.meta.url);
@@ -67,10 +67,6 @@ async function buildTag() {
 // embeddings.bin, checked against the sha256 in embeddings.json: a file from another model has the same size and would score
 // garbage with no error. On a mismatch the cached copy is dropped and the file re-fetched past every cache; if it is still
 // wrong the app says so (retry card) instead of quietly asking every child to pick from a list.
-async function sha256Hex(bytes) {
-  const d = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
-  return Array.from(d, (b) => b.toString(16).padStart(2, '0')).join('');
-}
 async function loadRows(meta, modelBase, metaCache, fresh) {
   const want = meta.bin.sha256;
   const canHash = !!(want && typeof crypto !== 'undefined' && crypto.subtle);
@@ -89,6 +85,13 @@ async function loadRows(meta, modelBase, metaCache, fresh) {
   throw new Error('embeddings.bin does not belong to this model (stale file on the server): reload in a minute');
 }
 
+// The model's URL carries the first 16 hex digits of its sha256, so an HTTP/CDN cache can never answer with another file.
+function modelUrl(meta, modelBase) {
+  const u = new URL(meta.vision.file, modelBase);
+  if (meta.vision.sha256) u.searchParams.set('v', meta.vision.sha256.slice(0, 16));
+  return u.href;
+}
+
 async function doInit({ onProgress = () => {}, modelBase = MODEL_BASE, backend = 'wasm' } = {}) {
   modelBase = new URL(modelBase, location.href);
   // embeddings.json / .bin are small but can change at a fixed URL, so their cache is tied to the build: version.json (written by
@@ -103,7 +106,9 @@ async function doInit({ onProgress = () => {}, modelBase = MODEL_BASE, backend =
   if (!RUNTIMES[backend] || (backend === 'webgpu' && !(typeof navigator !== 'undefined' && navigator.gpu && await navigator.gpu.requestAdapter().catch(() => null)))) backend = 'wasm';
   const rt = RUNTIMES[backend];
   // One cache per model build; everything else this app cached for the recogniser earlier (older models) is deleted.
-  const cacheName = modelCacheName(`${meta.model}|${meta.vision.file}|${meta.vision.dtype}|${meta.vision.bytes}|${rt.wasm}|${rt.bytes}`);
+  // The identity includes the vision file's sha256: a model is only ever stored under (and read back from) the cache that
+  // belongs to the embeddings.json that names it, so a model and embeddings from two different builds are never paired.
+  const cacheName = modelCacheName(`${meta.model}|${meta.vision.file}|${meta.vision.dtype}|${meta.vision.sha256 || ''}|${meta.vision.bytes}|${rt.wasm}|${rt.bytes}`);
   await pruneCaches([metaCache, cacheName]);
   const rows = await loadRows(meta, modelBase, metaCache, !tag);
 
@@ -112,8 +117,9 @@ async function doInit({ onProgress = () => {}, modelBase = MODEL_BASE, backend =
     mjsUrl: new URL(rt.mjs, VENDOR_BASE).href,
     wasmUrl: new URL(rt.wasm, VENDOR_BASE).href,
     wasmBytes: rt.bytes,
-    modelUrl: new URL(meta.vision.file, modelBase).href,
+    modelUrl: modelUrl(meta, modelBase),
     modelBytes: meta.vision.bytes,
+    modelSha256: meta.vision.sha256 || '',
     backend,
     cacheName,
     size: meta.vision.preprocess.size,
@@ -122,7 +128,7 @@ async function doInit({ onProgress = () => {}, modelBase = MODEL_BASE, backend =
   // Test-only: ?memtrace=1 records WASM memory per stage; ?memtrace={"tune":{...}} also overrides session options (see engine.js).
   try {
     const mt = new URLSearchParams(location.search).get('memtrace');
-    if (mt) { cfg.trace = true; const o = mt.startsWith('{') ? JSON.parse(mt) : {}; if (o.tune) { cfg.tune = o.tune; if (o.tune.modelUrl) cfg.modelUrl = new URL(o.tune.modelUrl, location.href).href; } }
+    if (mt) { cfg.trace = true; const o = mt.startsWith('{') ? JSON.parse(mt) : {}; if (o.tune) { cfg.tune = o.tune; if (o.tune.modelUrl) { cfg.modelUrl = new URL(o.tune.modelUrl, location.href).href; cfg.modelSha256 = ''; } } }
   } catch { /* ignore a malformed test parameter */ }
 
   let engine = null, worker = null, ready;

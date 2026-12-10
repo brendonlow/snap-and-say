@@ -1,0 +1,3 @@
+Model notice
+
+The picture recogniser in this folder is OpenAI's CLIP ViT-B/32 (https://github.com/openai/CLIP, MIT licence, copyright (c) 2021 OpenAI; the licence text is in LICENSE-CLIP.txt). The vision encoder file (vision_clip_vit_b32_q4.onnx) is the 4-bit quantised ONNX export of openai/clip-vit-base-patch32 published by Xenova at https://huggingface.co/Xenova/clip-vit-base-patch32 (model card licence: MIT), copied unmodified. embeddings.bin holds the text-side vectors for this game's word and colour lists, computed with the same repository's text encoder by tools/build-embeddings.mjs; embeddings.json records which vision file (name and sha256) they belong to. preprocessor_config.json is the image preprocessing configuration from the same Hugging Face repository.

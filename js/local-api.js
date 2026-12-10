@@ -227,7 +227,7 @@ export function createLocalApi() {
     async health() {
       const S = await ids();
       const st = recogniserStatus();
-      return { ok: true, model: st.model || 'Xenova/mobileclip_s1 fp16', words: S.vocab.words.length, ready: st.ready, grader: { ready: false, model: null } };
+      return { ok: true, model: st.model || 'Xenova/clip-vit-base-patch32 q4', words: S.vocab.words.length, ready: st.ready, grader: { ready: false, model: null } };
     },
     async vocab() { return (await ids()).vocab; },
     async recognise(blob) {
