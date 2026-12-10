@@ -3,8 +3,8 @@
 // it silently degrades to a normal fetch.
 // Cache names: one small "meta" cache (embeddings.json / .bin, always fetched network-first so it can never go stale) and one
 // cache per model build that holds the model + wasm runtime. The model cache name is derived from the model identity
-// (embeddings.json model id, dtype, byte size, runtime size), so shipping a different model gives a different name and
-// pruneCaches() then deletes every superseded cache (including the old "snap-and-say-ondevice-v1"): no dead 43 MB copies.
+// (embeddings.json model id, file name, sha256, byte size, runtime size), so shipping a different model gives a different name and
+// pruneCaches() then deletes every superseded cache (the old "snap-and-say-ondevice-m-..." ones): no dead copies of a replaced model.
 export const CACHE_PREFIX = 'snap-and-say-ondevice-';
 export const META_CACHE = CACHE_PREFIX + 'meta';
 export function modelCacheName(identity) {
@@ -28,10 +28,19 @@ async function openCache(name) {
 // The cache key carries the declared size so a replaced file at the same URL is not served stale.
 const keyFor = (url, declared) => `${url}${url.includes('?') ? '&' : '?'}sz=${declared || 0}`;
 
+export async function sha256Hex(bytes) {
+  const d = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
+  return Array.from(d, (b) => b.toString(16).padStart(2, '0')).join('');
+}
+
 // fresh: network first (revalidated), the cached copy only when the network fails: for small files that can change at a fixed URL.
-export async function fetchBytes(url, { declared = 0, onBytes, cacheName = META_CACHE, fresh = false } = {}) {
+// sha256: the expected digest (hex, full or a prefix of at least 32 characters). A download that does not match is thrown away
+// (error.code 'SHA_MISMATCH') and never cached, so a cache entry is always the file its name says it is. Skipped where
+// crypto.subtle does not exist (plain-http pages, which have no Cache API either). keyUrl: cache under this URL instead of `url`
+// (lets a retry add a cache-busting query without changing where the file is stored).
+export async function fetchBytes(url, { declared = 0, onBytes, cacheName = META_CACHE, fresh = false, sha256 = '', keyUrl = url } = {}) {
   const cache = await openCache(cacheName);
-  const key = keyFor(url, declared);
+  const key = keyFor(keyUrl, declared);
   const fromCache = async () => {
     const hit = await cache.match(key);
     if (!hit) return null;
@@ -74,6 +83,10 @@ export async function fetchBytes(url, { declared = 0, onBytes, cacheName = META_
   } else {
     buf = new Uint8Array(await res.arrayBuffer());
     onBytes?.(buf.length, buf.length, false);
+  }
+  if (sha256 && typeof crypto !== 'undefined' && crypto.subtle) {
+    const got = await sha256Hex(buf);
+    if (!got.startsWith(sha256.slice(0, 32))) throw Object.assign(new Error(`downloaded ${new URL(url, 'http://x/').pathname.split('/').pop()} is not the expected file`), { code: 'SHA_MISMATCH' });
   }
   if (cache) {
     try {

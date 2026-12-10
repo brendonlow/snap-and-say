@@ -56,7 +56,16 @@ if (hash !== meta.vocabHash) problems.push(`vocab fingerprint ${hash} does not m
 const binSha = createHash('sha256').update(await readFile(path.join(PUBLIC, 'model', meta.bin.file))).digest('hex').slice(0, 32);
 if (!meta.bin.sha256) problems.push('embeddings.json has no bin.sha256 (rebuild: node tools/build-embeddings.mjs)');
 else if (binSha !== meta.bin.sha256) problems.push(`${meta.bin.file} (sha ${binSha}) is not the file embeddings.json describes (${meta.bin.sha256})`);
-try { const vs = (await stat(path.join(PUBLIC, 'model', meta.vision.file))).size; if (vs !== meta.vision.bytes) problems.push(`${meta.vision.file} is ${vs} bytes, embeddings.json says ${meta.vision.bytes}`); } catch { problems.push(`${meta.vision.file} is missing from public/model`); }
+// The vision model must be the very file these embeddings were built for (the browser checks the same sha256 before it uses the model),
+// and it must be the only model in public/model (a leftover older model would ship, and be downloaded by nobody).
+try {
+  const vbytes = await readFile(path.join(PUBLIC, 'model', meta.vision.file));
+  if (vbytes.length !== meta.vision.bytes) problems.push(`${meta.vision.file} is ${vbytes.length} bytes, embeddings.json says ${meta.vision.bytes}`);
+  if (!meta.vision.sha256) problems.push('embeddings.json has no vision.sha256 (rebuild: node tools/build-embeddings.mjs)');
+  else if (createHash('sha256').update(vbytes).digest('hex') !== meta.vision.sha256) problems.push(`${meta.vision.file} is not the model file embeddings.json describes (vision.sha256 differs): the embeddings and the model are from different builds`);
+} catch { problems.push(`${meta.vision.file} is missing from public/model`); }
+for (const f of await readdir(path.join(PUBLIC, 'model'))) if (/\.onnx$/i.test(f) && f !== meta.vision.file) problems.push(`public/model/${f} is a model that embeddings.json does not use: delete it`);
+for (const f of ['LICENSE-CLIP.txt', 'NOTICE.txt']) { try { await stat(path.join(PUBLIC, 'model', f)); } catch { problems.push(`public/model/${f} is missing (the model's licence must ship with it)`); } }
 if (problems.length) fail(`the on-device embeddings are out of date with data/vocab.json:\n  - ${problems.join('\n  - ')}\n  Fix: node tools/build-embeddings.mjs   (then build again)`);
 console.log(`embeddings match vocab: ${meta.words.length} words, ${meta.colours.length} colours, fingerprint ${hash}`);
 

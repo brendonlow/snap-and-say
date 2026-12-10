@@ -92,6 +92,8 @@ window.ondeviceTest = {
     for (const u of urls) out.push({ url: u, ...(await this.runAppUrl(u)) });
     return out;
   },
+  // The raw image embedding (not normalised), to compare the browser preprocessing against a reference pipeline.
+  async embedUrl(url) { return Array.from((await rec.embedImage(await (await fetch(url)).blob())).emb); },
   async recogniseUrl(url) { return rec.recognise(await (await fetch(url)).blob()); },
   async runAll(urls) {
     const out = [];

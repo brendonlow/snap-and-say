@@ -1,18 +1,20 @@
 // Precompute the text side of the on-device recogniser, on the Mac, so the phone only needs the VISION encoder.
 //
 //   node tools/build-embeddings.mjs                      # chosen model -> public/model/ (embeddings.bin + embeddings.json + vision files)
-//   node tools/build-embeddings.mjs --model Xenova/mobileclip_s2 --vision-dtype fp16 --out /tmp/emb-x --no-copy
+//   node tools/build-embeddings.mjs --model Xenova/clip-vit-base-patch16 --vision-dtype q8 --out /tmp/emb-x --no-copy
 //
 // Options (all optional):
 //   --model <hf id>          text+vision model family (default: DEFAULT_MODEL below)
 //   --vision-dtype <dtype>   vision ONNX variant the phone will run: fp32|fp16|q8|int8|uint8|q4|q4f16|bnb4
+//   --word-templates <name|json>   prompt templates for words: "default" (2 templates) | "imagenet80" (OpenAI's 80 ImageNet
+//                            templates) | a JSON array of strings containing {x}
 //   --text-dtype <dtype>     text model dtype used here on the Mac (default fp32, the reference)
 //   --out <dir>              output directory (default public/model)
 //   --vocab <file>           default data/vocab.json
 //   --scale/--min-score/--min-margin   softmax scale and "confident" rule; if omitted they are kept from the
 //                            existing embeddings.json in --out, else taken from the table below
 //   --no-copy                do not copy the vision .onnx and preprocessor config next to the embeddings
-//   (the copy is renamed vision_<model>_<dtype>.onnx, e.g. vision_mobileclip_s0_fp16.onnx)
+//   (the copy is renamed vision_<short model name>_<dtype>.onnx, e.g. vision_clip_vit_b32_q4.onnx)
 //
 // Output rows: one L2-normalised Float32 row per word (vocab order), then one per colour. Prompt templates are the
 // same ones server/recogniser.mjs uses; prompts for a word are averaged then re-normalised.
@@ -30,27 +32,28 @@ env.cacheDir = MODEL_CACHE_DIR;
 env.allowLocalModels = false;
 
 // ---- Defaults (the chosen model; see README "On-device recogniser") ---------------------------------------------
-const DEFAULT_MODEL = 'Xenova/mobileclip_s0';
-const DEFAULT_VISION_DTYPE = 'fp16';
-const DEFAULT_RULE = { scale: 50, minScore: 0.6, minMargin: 0.5 }; // starting point; the shipped values were recalibrated for S0 with ../.context/ondevice-bench.mjs --junk (README)
-// kind: tokenizer/model family. padLen: pad to fixed length (SigLIP needs 64; the MobileCLIP graph wants 77).
+const DEFAULT_MODEL = 'Xenova/clip-vit-base-patch32';
+const DEFAULT_VISION_DTYPE = 'q4';
+const DEFAULT_RULE = { scale: 50, minScore: 0.5, minMargin: 0.35 }; // starting point; the shipped values are calibrated with ../.context/ondevice-bench.mjs --junk (README)
+// kind: tokenizer/model family. padLen: pad to a fixed length (SigLIP needs 64). short: the name used in the shipped vision file.
 const FAMILY = {
-  'Xenova/clip-vit-base-patch32': { kind: 'clip' },
-  'Xenova/clip-vit-base-patch16': { kind: 'clip' },
-  'Xenova/mobileclip_s0': { kind: 'clip', padLen: 77 },
-  'Xenova/mobileclip_s1': { kind: 'clip', padLen: 77 },
-  'Xenova/mobileclip_s2': { kind: 'clip', padLen: 77 },
+  'Xenova/clip-vit-base-patch32': { kind: 'clip', short: 'clip_vit_b32' },
+  'Xenova/clip-vit-base-patch16': { kind: 'clip', short: 'clip_vit_b16' },
   'Xenova/siglip-base-patch16-224': { kind: 'siglip' },
   'onnx-community/siglip2-base-patch16-224-ONNX': { kind: 'siglip' },
   'onnx-community/siglip2-base-patch32-256-ONNX': { kind: 'siglip' },
 };
-const WORD_TEMPLATES = ['a photo of a {x}', 'a close-up photo of a {x}'];
+// OpenAI's 80 ImageNet prompt templates (CLIP repo, Prompt_Engineering_for_ImageNet.ipynb), with {} written as {x}.
+const IMAGENET80 = ['a bad photo of a {x}.', 'a photo of many {x}.', 'a sculpture of a {x}.', 'a photo of the hard to see {x}.', 'a low resolution photo of the {x}.', 'a rendering of a {x}.', 'graffiti of a {x}.', 'a bad photo of the {x}.', 'a cropped photo of the {x}.', 'a tattoo of a {x}.', 'the embroidered {x}.', 'a photo of a hard to see {x}.', 'a bright photo of a {x}.', 'a photo of a clean {x}.', 'a photo of a dirty {x}.', 'a dark photo of the {x}.', 'a drawing of a {x}.', 'a photo of my {x}.', 'the plastic {x}.', 'a photo of the cool {x}.', 'a close-up photo of a {x}.', 'a black and white photo of the {x}.', 'a painting of the {x}.', 'a painting of a {x}.', 'a pixelated photo of the {x}.', 'a sculpture of the {x}.', 'a bright photo of the {x}.', 'a cropped photo of a {x}.', 'a plastic {x}.', 'a photo of the dirty {x}.', 'a jpeg corrupted photo of a {x}.', 'a blurry photo of the {x}.', 'a photo of the {x}.', 'a good photo of the {x}.', 'a rendering of the {x}.', 'a {x} in a video game.', 'a photo of one {x}.', 'a doodle of a {x}.', 'a close-up photo of the {x}.', 'a photo of a {x}.', 'the origami {x}.', 'the {x} in a video game.', 'a sketch of a {x}.', 'a doodle of the {x}.', 'a origami {x}.', 'a low resolution photo of a {x}.', 'the toy {x}.', 'a rendition of the {x}.', 'a photo of the clean {x}.', 'a photo of a large {x}.', 'a rendition of a {x}.', 'a photo of a nice {x}.', 'a photo of a weird {x}.', 'a blurry photo of a {x}.', 'a cartoon {x}.', 'art of a {x}.', 'a sketch of the {x}.', 'a embroidered {x}.', 'a pixelated photo of a {x}.', 'itap of the {x}.', 'a jpeg corrupted photo of the {x}.', 'a good photo of a {x}.', 'a plushie {x}.', 'a photo of the nice {x}.', 'a photo of the small {x}.', 'a photo of the weird {x}.', 'the cartoon {x}.', 'art of the {x}.', 'a drawing of the {x}.', 'a photo of the large {x}.', 'a black and white photo of a {x}.', 'the plushie {x}.', 'a dark photo of a {x}.', 'itap of a {x}.', 'graffiti of the {x}.', 'a toy {x}.', 'itap of my {x}.', 'a photo of a cool {x}.', 'a photo of a small {x}.', 'a tattoo of the {x}.'];
+const TEMPLATE_SETS = { default: ['a photo of a {x}', 'a close-up photo of a {x}'], imagenet80: IMAGENET80 };
 const COLOUR_TEMPLATES = ['a {c} object', 'something {c}'];
 const SUFFIX = { fp32: '', fp16: '_fp16', q8: '_quantized', int8: '_int8', uint8: '_uint8', q4: '_q4', q4f16: '_q4f16', bnb4: '_bnb4' };
 // -----------------------------------------------------------------------------------------------------------------
 
 const arg = (n, d) => { const i = process.argv.indexOf(`--${n}`); return i > 0 ? process.argv[i + 1] : d; };
 const model = arg('model', DEFAULT_MODEL);
+const wt = arg('word-templates', 'default');
+const WORD_TEMPLATES = TEMPLATE_SETS[wt] || JSON.parse(wt);
 const visionDtype = arg('vision-dtype', DEFAULT_VISION_DTYPE);
 const textDtype = arg('text-dtype', 'fp32');
 const outDir = path.resolve(ROOT, arg('out', 'public/model'));
@@ -124,10 +127,12 @@ const preprocess = {
 };
 const srcName = `vision_model${SUFFIX[visionDtype]}.onnx`;
 const visionSrc = path.join(modelDir, 'onnx', srcName);
-// Shipped under a name that says which model it is (vision_mobileclip_s0_fp16.onnx), so two models never share a URL and a
-// stale HTTP/Cache copy of the old one can never be mistaken for the new one.
-const visionFile = `vision_${model.split('/').pop().replace(/[^\w.-]+/g, '_')}_${visionDtype}.onnx`;
+// Shipped under a name that says which model it is (vision_clip_vit_b32_q4.onnx), so two models never share a URL and a
+// stale HTTP/Cache copy of an older one can never be mistaken for the new one.
+const visionFile = `vision_${fam.short || model.split('/').pop().replace(/[^\w.-]+/g, '_')}_${visionDtype}.onnx`;
 const visionBytes = (await stat(visionSrc)).size;
+// The browser checks this before it trusts the file, so a model can never be paired with embeddings built for another one.
+const visionSha = createHash('sha256').update(await readFile(visionSrc)).digest('hex');
 
 const hash = createHash('sha256')
   .update(JSON.stringify({ wordItems, colourItems, WORD_TEMPLATES, COLOUR_TEMPLATES })).digest('hex').slice(0, 16);
@@ -146,7 +151,7 @@ const meta = {
   vocabHash: hash,
   // sha256 lets build-static.mjs and the browser refuse an embeddings.bin that does not belong to this json (same size, other model)
   bin: { file: 'embeddings.bin', dtype: 'float32', rows: wordItems.length + colourItems.length, wordRows: wordItems.length, sha256: createHash('sha256').update(Buffer.from(all.buffer)).digest('hex').slice(0, 32) },
-  vision: { file: visionFile, dtype: visionDtype, bytes: visionBytes, preprocess },
+  vision: { file: visionFile, dtype: visionDtype, bytes: visionBytes, sha256: visionSha, preprocess },
 };
 
 await mkdir(outDir, { recursive: true });
